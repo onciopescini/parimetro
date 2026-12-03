@@ -304,3 +304,29 @@ class TestVociPerComune:
         p.write_text("a;b;c\n1;2;3\n", encoding="latin-1")
         with pytest.raises(SystemExit):
             siope.voci_per_comune([str(p)])
+
+
+# --- Entrate e spese allo stesso mese (P6) --------------------------------------
+
+class TestMeseComune:
+    """Entrate e spese arrivano in file separati: a un comune non si confrontano mesi diversi."""
+
+    def test_si_prende_il_mese_piu_basso_tra_entrate_e_spese(self, siope, tmp_path):
+        # Entrate fino a dicembre, spese fino a ottobre: il riferimento e' ottobre
+        e = csv_siope(tmp_path, [("070", "001", "CO", "2024/12", "E1000000000", "900"),
+                                 ("070", "001", "CO", "2024/10", "E1000000000", "750")], "e.csv")
+        s = csv_siope(tmp_path, [("070", "001", "CO", "2024/10", "S1000000000", "400")], "s.csv")
+        rif = siope.mese_comune(siope.aggrega([e]), siope.aggrega([s]))
+        assert rif == {"070001": 10}
+        ent = siope.al_mese(siope.aggrega([e]), rif)["070001"]
+        assert ent["1"] == pytest.approx(750)   # non 900: dicembre non e' sulla spesa
+
+    def test_comune_in_un_solo_file_tiene_il_suo_mese(self, siope, tmp_path):
+        e = csv_siope(tmp_path, [("070", "001", "CO", "2024/09", "E1000000000", "5")], "e.csv")
+        rif = siope.mese_comune(siope.aggrega([e]), {})
+        assert rif == {"070001": 9}
+
+    def test_al_mese_non_prende_un_mese_oltre_il_riferimento(self, siope):
+        acc = {("070001", 6, "1"): 100.0, ("070001", 12, "1"): 300.0}
+        out = siope.al_mese(acc, {"070001": 9})
+        assert out["070001"]["1"] == pytest.approx(100)

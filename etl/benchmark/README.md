@@ -1,6 +1,6 @@
 # Banchi di prova a mano
 
-Piccoli insiemi di esempi veri, etichettati a mano da una sola persona, per confrontare metodi (parole chiave,
+Piccoli insiemi di esempi veri, etichettati da Claude (non da una persona, né da un revisore indipendente: vedi in fondo), per confrontare metodi (parole chiave,
 CPV, modelli di decisione come Laya) **prima** di metterne uno nel sito. Servono a vedere differenze grandi,
 non a stimare percentuali precise. Chi vuole migliorarli può aggiungere esempi o correggere le etichette.
 
@@ -46,7 +46,19 @@ le probabilita', circa 0,3 s a richiesta, 0,05 $ per milione di token in ingress
 
 Sulle notizie la differenza e' di due esempi: non basta per cambiare le regole. Sui lotti invece e' netta e regge su
 entrambi gli insiemi. Mettere insieme "parole chiave, poi Jev dove tacciono" **peggiora** (79%): conviene Jev da solo.
-Gli sbagli di Jev sono soprattutto lotti ambigui (incarichi tecnici, servizi vari). Come per Laya, le etichette sono di
-una persona sola. Non e' ancora usato nel sito: oggi non c'e' nessuna classificazione dei lotti per area di spesa.
+Gli sbagli di Jev sono soprattutto lotti ambigui (incarichi tecnici, servizi vari).
+Le etichette dei due banchi (lotti e notizie) le ha scritte Claude, non una persona: quindi il confronto tra metodi
+resta indicativo, ma le percentuali assolute vanno lette come stime con questa riserva. Non e' ancora usato nel sito: oggi non c'e' nessuna classificazione dei lotti per area di spesa.
 Per classificare tutti i lotti nel database (circa 1,25 milioni) servirebbero circa 100 ore in serie o poche ore in parallelo,
 e una dozzina di dollari: da decidere prima.
+
+## Riconciliazione dei lotti 2024 (aperta)
+
+Jev ha classificato **340.122** lotti del 2024 (conteggio riportato da una sessione precedente; non è salvato su disco né nel repo).
+Il sito ne attribuisce **343.665** ai comuni (somma di `appalti.anni.2024.n` nei file `dati/comune/`, su 7.608 comuni).
+La differenza è di 3.543 lotti (1%). Non si sa ancora da dove viene: possibili cause sono lotti senza oggetto, errori
+di chiamata riprovati senza salvare il risultato, o lotti aggiunti dopo la classificazione.
+
+Per chiuderla serve il database in marcia: contare `lotti_area` per anno e confrontarlo con `appalti_comuni` per lo
+stesso anno, poi guardare quali CIG mancano. Finché non è fatto, il numero del sito è quello sicuro e la classificazione
+per area va detta "sui lotti classificati".

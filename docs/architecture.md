@@ -4,15 +4,18 @@
 
 Everything the public sees is a pile of static JSON files plus a Next.js static export. The
 PostgreSQL/PostGIS database is a **workshop** on your own machine: you import the open data,
-compute the index and the per-category aggregates in SQL, export JSON, and publish. Nothing
-queries a database at request time.
+compute the index and the per-category aggregates in SQL, export JSON, and publish. The public
+pages read only that JSON. The only database the site queries at request time is the small
+Cloudflare D1 one for the optional sign-in and the daily counters.
 
 Why: hosting costs almost nothing (Cloudflare Pages free tier), there is no server to keep
 alive or attack, pages are fast, and anyone can reproduce the site from public sources.
 
-Limits you should know: Cloudflare Pages accepts at most 20,000 files per deployment (we use
-~14,000) and 25 MiB per file. If you add more data, group per-entity detail by province or
-region instead of one file per entity, or move bulky detail to object storage.
+Limits you should know: Cloudflare Pages accepts at most 20,000 files per deployment and 25 MiB per file. The 2024
+export is about 18,200 files; the 2025 classifications would push it past the limit, so the plan
+for that is in [docs/piano-file-2025.md](piano-file-2025.md). If you add more data, group
+per-entity detail by province or region instead of one file per entity, or move bulky detail to
+object storage.
 
 ## Pipeline
 
@@ -45,6 +48,12 @@ for when a source becomes available.
   It is relative, not an absolute health score.
 - A municipality with payments but no collections in a year has **missing** revenue (NULL),
   not zero.
+- **National average.** It is population-weighted: total spending (or revenue) divided by total
+  population, so it is what an average Italian resident pays. It is *not* the mean of the
+  municipalities' ratios, which would give a village of 300 people the same weight as Rome and
+  overstate the 2024 spending figure by about 43% (2,115 against 1,474 euro per inhabitant).
+  Defined in `db/migrations/20261203100000_media_nazionale_ponderata.sql`.
+  The comparison with *similar* towns uses medians (`get_peer_comparison`).
 - A single item above 40% of a year's payments is flagged as *concentrated spending*
   (typically a one-off investment): its per-capita figure is not comparable.
 - **Income (IRPEF).** The headline figure is the *taxable income per taxpayer*. Cells with few
@@ -98,7 +107,7 @@ a plain HTML page, `/comune/{name}-{ISTAT}`, composed on the fly by a Pages Func
 town, by region), `/sitemap.xml`, `/robots.txt` and `/llms.txt`.
 
 They are functions and not static files because Cloudflare Pages accepts 20,000 files per deployment and the data
-export already has about 18,000. Absolute URLs come from the request, so they follow whatever domain is attached.
+export already has about 18,000 (see the limit above). Absolute URLs come from the request, so they follow whatever domain is attached.
 A wrong name in the URL redirects (301) to the canonical one; an unknown code is a 404 with `noindex`. Free-plan
 limit to keep in mind: 100,000 function requests a day (shared with the chat), with a one-day edge cache in front.
 
@@ -143,7 +152,7 @@ tables: `web/tests/fixtures/{slug-cases,classifica-cases}.json` (read by vitest 
 
 ```
 dati/anni.json                      years available
-dati/nazionale.json                 national averages per year
+dati/nazionale.json                 national averages per year (population-weighted)
 dati/indice.json                    search index (code, name, province, population, lon, lat)
 dati/comuni-{year}.json             GeoJSON for the map
 dati/province-{year}.json           province aggregates

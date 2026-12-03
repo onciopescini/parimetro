@@ -130,11 +130,46 @@ def ultimo_mese(acc: dict) -> dict:
     return out
 
 
+def mese_comune(acc_ent: dict, acc_spe: dict) -> dict:
+    """Mese di riferimento di ogni comune per entrate e spese insieme.
+
+    Entrate e spese arrivano in file separati, e possono non avere lo stesso ultimo mese
+    (un comune che ha trasmesso le entrate fino a dicembre ma le spese fino a ottobre).
+    Confrontare le due cumulate a mesi diversi gonfia il saldo. Si prende il mese più
+    basso tra i due ultimi disponibili; se il comune compare in un solo file, vale quello.
+    """
+    def massimi(acc: dict) -> dict:
+        out: dict = {}
+        for (i, m, _t) in acc:
+            if m > out.get(i, 0):
+                out[i] = m
+        return out
+
+    me, ms = massimi(acc_ent), massimi(acc_spe)
+    return {i: min(me[i], ms[i]) if i in me and i in ms else me.get(i, ms.get(i))
+            for i in me.keys() | ms.keys()}
+
+
+def al_mese(acc: dict, riferimento: dict) -> dict:
+    """Come ultimo_mese, ma al mese comune di riferimento: il più alto non superiore a lui."""
+    migliore: dict = {}
+    for (i, m, _t) in acc:
+        if i in riferimento and m <= riferimento[i] and m > migliore.get(i, 0):
+            migliore[i] = m
+    out: dict = defaultdict(lambda: defaultdict(float))
+    for (i, m, t), v in acc.items():
+        if i in migliore and m == migliore[i]:
+            out[i][t] += v
+    return out
+
+
 CODICE_VOCE = re.compile(r"U\d{10}")
 
 
-def voci_per_comune(paths: list[str]) -> tuple[dict, dict, int]:
-    """Spesa per voce di ogni comune, all'ultimo mese disponibile.
+def voci_per_comune(paths: list[str], riferimento: dict | None = None) -> tuple[dict, dict, int]:
+    """Spesa per voce di ogni comune, al mese di riferimento comune (vedi mese_comune).
+
+    Senza riferimento ogni comune resta al proprio ultimo mese (come nei test per file).
 
     Ritorna ({istat: {codice: importo}}, {codice: descrizione}, voci_scartate).
 
@@ -185,7 +220,8 @@ def voci_per_comune(paths: list[str]) -> tuple[dict, dict, int]:
                 acc[(i, int(m), cod)] += float(v)
             for cod, des in df.drop_duplicates("c")[["c", "d"]].itertuples(index=False):
                 descrizioni.setdefault(cod, des)
-        risultato.update({i: dict(v) for i, v in ultimo_mese(acc).items()})
+        scelto = al_mese(acc, riferimento) if riferimento is not None else ultimo_mese(acc)
+        risultato.update({i: dict(v) for i, v in scelto.items()})
         print(f"   {os.path.basename(path):46s} {len(acc):>9,} (comune, mese, voce)".replace(",", "."))
     return risultato, descrizioni, scartate
 
@@ -306,9 +342,13 @@ def main() -> None:
         sys.exit(f"In {a.dir} servono sia entrate_*.csv sia spese_*.csv.")
 
     print(f"→ entrate: {len(f_ent)} file")
-    ent = fondi(ultimo_mese(aggrega(f_ent)))
+    acc_ent = aggrega(f_ent)
     print(f"→ spese: {len(f_spe)} file")
-    spe = fondi(ultimo_mese(aggrega(f_spe)))
+    acc_spe = aggrega(f_spe)
+    # Entrate e spese allo stesso mese per ogni comune (vedi mese_comune)
+    riferimento = mese_comune(acc_ent, acc_spe)
+    ent = fondi(al_mese(acc_ent, riferimento))
+    spe = fondi(al_mese(acc_spe, riferimento))
     print(f"  {len(ent)} comuni con entrate · {len(spe)} con spese")
 
     load_dotenv()
@@ -406,7 +446,7 @@ def main() -> None:
 
         if not a.senza_voci:
             print("→ dettaglio per voce (secondo passaggio sulle spese)…")
-            per_comune, descr, scartate = voci_per_comune(f_spe)
+            per_comune, descr, scartate = voci_per_comune(f_spe, riferimento)
             per_comune = fondi(per_comune)
             esito = importa_voci(cur, per_comune, descr, a.year)
             conn.commit()

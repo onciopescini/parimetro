@@ -421,7 +421,7 @@ export default function BudgetDrawer({
                       {(
                         [
                           ["simili", "Comuni simili"],
-                          ["nazionale", "Media nazionale"],
+                          ["nazionale", "Media nazionale (ponderata per abitanti)"],
                         ] as ["simili" | "nazionale", string][]
                       ).map(([v, label]) => (
                         <button
