@@ -179,7 +179,7 @@ export function confrontoRighe(a: DatoComune, b: DatoComune) {
     riga("Entrate per abitante", a.entrateSpesaPc, b.entrateSpesaPc, eur),
     riga("Autonomia finanziaria", a.autonomia, b.autonomia, pct),
     riga("Reddito medio dei contribuenti", a.reddito, b.reddito, eur),
-    riga("Rango nella fascia (0-100)", a.rango, b.rango, (n) => String(Math.round(n))),
+    riga("Percentile nel gruppo (0-100)", a.rango, b.rango, (n) => String(Math.round(n))),
   ];
 }
 

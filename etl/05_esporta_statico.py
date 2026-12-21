@@ -30,6 +30,12 @@ LIMITE_CLASSIFICA = 50
 # Cloudflare Pages accetta al massimo 20.000 file per deploy, e il resto del sito (pagine, JS, font) ne ha
 # circa 450. Oltre questo numero l'export si ferma: il deploy fallirebbe o, peggio, resterebbe a meta'.
 MAX_FILE_DATI = 19_000
+# Versione del metodo del percentile: va cambiata insieme a refresh_fhi() e annotata in
+# docs/metodo-versioni.md. Finisce in metodo.json e in ogni file comune, cosi' chi cita
+# un numero sa con quale metodo e' stato calcolato.
+METODO = {"versione": "2.0", "dal": "2026-12-21",
+          "percentile": "fascia di popolazione x regime regionale; servono autonomia e saldo di gestione",
+          "registro": "https://github.com/onciopescini/parimetro/blob/main/docs/metodo-versioni.md"}
 
 
 def conta_file(cartella: str) -> int:
@@ -116,6 +122,7 @@ def main() -> None:
         if not anni:
             sys.exit("Nessun esercizio in budget_records: prima l'ETL.")
         scrivi(f"{dest}/anni.json", anni)
+        scrivi(f"{dest}/metodo.json", METODO)
         print(f"→ esercizi: {anni}")
 
         scrivi(f"{dest}/nazionale.json",
@@ -160,6 +167,7 @@ def main() -> None:
     def esporta_comune(istat: str) -> None:
         with psycopg.connect(url) as c, c.cursor() as k:
             scrivi(f"{dest}/comune/{istat}.json", {
+                "metodo": METODO["versione"],
                 "history": scalare(k, "get_municipality_history", istat),
                 "peers": {str(y): scalare(k, "get_peer_comparison", istat, y) for y in anni},
                 # Spesa per area/natura/voce; null per gli anni senza dettaglio

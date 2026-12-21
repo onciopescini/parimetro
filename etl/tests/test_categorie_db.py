@@ -231,7 +231,10 @@ class TestRangoAlNettoDeiPrestiti:
     def _bilancio(self, k, surplus, loans_in, loans_out=0):
         istat = k.comune(2000)
         k.c.execute(
+            # Autonomia uguale per tutti (il punteggio richiede entrambe le componenti):
+            # l'ordine lo decide solo il saldo, che e' cio' che questi test verificano.
             "update budget_records set revenue_total = 1000, expenditure_total = %s, surplus_deficit = %s, "
+            "own_revenue = 500, revenue_current = 1000, "
             "loans_in = %s, loans_out = %s where municipality_id = (select id from municipalities where istat_code = %s)",
             (1000 - surplus, surplus, loans_in, loans_out, istat),
         )

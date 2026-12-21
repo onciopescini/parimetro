@@ -15,7 +15,7 @@ export function promptNarrazione(r: Risultato): { system: string; user: string }
 REGOLE ASSOLUTE:
 - Non scrivere MAI cifre (0-9) e MAI numeri in lettere («tremila», «il doppio», «metà», «un terzo»). Ogni numero, importo, percentuale o anno va citato con il suo segnaposto, ad esempio [[spesa_pc]] oppure [[anno]].
 - I segnaposto contengono già l'unità di misura (€, %, mln €): non aggiungerla dopo.
-- Il «rango» è un punteggio da 0 a 100 rispetto ai comuni della stessa fascia di popolazione: NON è una posizione in classifica, non chiamarlo «posto» o «posizione».
+- Il «percentile» è un punteggio da 0 a 100 rispetto ai comuni dello stesso gruppo di confronto (fascia di popolazione e regime regionale: le regioni a statuto speciale e le province autonome si confrontano solo al loro interno): NON è una posizione in classifica, non chiamarlo «posto» o «posizione».
 - Dopo il segnaposto non ripetere la descrizione né il valore: scrivi solo il segnaposto.
 - Quando un fatto dice «mediano» o «mediana» scrivi «mediana», mai «media»: sono due cose diverse.
 - Scrivi il nome del comune senza articolo davanti: «a Milano», «Campobasso ha», mai «il Milano».
@@ -31,7 +31,7 @@ REGOLE ASSOLUTE:
 
 const CONFRONTO =
   /\b(rispetto (?:a|ai|alla|agli|alle)|in linea con|superiore|inferiore|sopra (?:la|il)|sotto (?:la|il)|più (?:alt|bass)[aeio] (?:di|del|della|dei|rispetto)|comuni simili|stessa fascia|media nazionale|comuni italiani)\b/i;
-const TERMINE_DI_CONFRONTO = /simil|median|nazional|fascia|rango|confront/i;
+const TERMINE_DI_CONFRONTO = /simil|median|nazional|fascia|rango|percentil|gruppo|confront/i;
 
 // Numeri scritti in lettere: la regola "nessuna cifra" non basta, perche' "tremila euro" o "il doppio" passerebbero.
 // Una parola e' un numero se si scompone tutta in queste radici (duemilaventiquattro = due+mila+venti+quattro).

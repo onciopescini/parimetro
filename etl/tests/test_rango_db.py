@@ -87,3 +87,69 @@ def test_il_ricalcolo_di_un_anno_non_tocca_gli_altri(db):
     db.execute("select refresh_fhi(%s)", (ANNO,))
 
     assert rango(db, a[ALTRO_ANNO]) == prima
+
+
+# --- Metodo 2.0: gruppo di confronto per regime regionale -------------------
+
+def comune_in(c, n, regione, provincia, popolazione, proprie, correnti, avanzo):
+    """Comune di una regione data, con un bilancio nell'anno di prova. Ritorna l'id del bilancio."""
+    mid = c.execute(
+        "insert into municipalities (istat_code, name, region, province, population, geom) "
+        "values (%s, %s, %s, %s, %s, ST_GeomFromText(%s, 4326)) returning id",
+        (f"G{n:05d}", f"Comune G{n:05d}", regione, provincia, popolazione, POLIGONO),
+    ).fetchone()[0]
+    return c.execute(
+        "insert into budget_records (municipality_id, year, population, own_revenue, "
+        "revenue_current, revenue_total, surplus_deficit, loans_in, loans_out) "
+        "values (%s, %s, %s, %s, %s, 1200, %s, 0, 0) returning id",
+        (mid, ANNO, popolazione, proprie, correnti, avanzo),
+    ).fetchone()[0]
+
+
+def test_le_regioni_speciali_si_confrontano_fra_loro(db):
+    # Due comuni sardi con autonomia bassa (per legge) e due di una regione
+    # ordinaria con autonomia alta. Nel gruppo unico i sardi finivano in fondo.
+    s1 = comune_in(db, 1, "Sardegna", "Cagliari", 3000, 200, 1000, 100)
+    s2 = comune_in(db, 2, "Sardegna", "Cagliari", 3000, 300, 1000, 200)
+    o1 = comune_in(db, 3, "Prova", "Prova", 3000, 700, 1000, 100)
+    o2 = comune_in(db, 4, "Prova", "Prova", 3000, 800, 1000, 200)
+    db.execute("select refresh_fhi(%s)", (ANNO,))
+    # Il migliore di ciascun gruppo e' in cima al SUO gruppo
+    assert rango(db, s2) == 100 and rango(db, s1) == 0
+    assert rango(db, o2) == 100 and rango(db, o1) == 0
+
+
+def test_trento_e_bolzano_sono_gruppi_distinti(db):
+    gruppi = db.execute(
+        "select gruppo_confronto('Trentino-Alto Adige/Südtirol', 'Trento', 3000), "
+        "gruppo_confronto('Trentino-Alto Adige/Südtirol', 'Bolzano/Bozen', 3000), "
+        "gruppo_confronto('Valle d''Aosta/Vallée d''Aoste', 'Aosta', 34000), "
+        "gruppo_confronto('Lombardia', 'Milano', 34000)"
+    ).fetchone()
+    assert gruppi == (
+        "Provincia di Trento, da 1.000 a 5.000 abitanti",
+        "Provincia di Bolzano, sotto 5.000 abitanti",
+        "Valle d'Aosta, oltre 1.000 abitanti",
+        "statuto ordinario, da 20.000 a 60.000 abitanti",
+    )
+
+
+def test_senza_una_componente_non_c_e_punteggio(db):
+    # Prima, con il solo saldo, il comune riceveva quel percentile pieno:
+    # il dato mancante veniva premiato.
+    a = comune_in(db, 1, "Prova", "Prova", 3000, 500, 1000, 100)
+    b = comune_in(db, 2, "Prova", "Prova", 3000, 600, 1000, 200)
+    solo_saldo = comune_in(db, 3, "Prova", "Prova", 3000, None, None, 900)
+    db.execute("select refresh_fhi(%s)", (ANNO,))
+    assert rango(db, solo_saldo) is None
+    assert rango(db, a) == 0 and rango(db, b) == 100
+
+
+def test_il_confronto_dichiara_il_gruppo_del_percentile(db):
+    comune_in(db, 1, "Sicilia", "Palermo", 30000, 300, 1000, 100)
+    comune_in(db, 2, "Sicilia", "Palermo", 25000, 400, 1000, 100)
+    db.execute("select refresh_fhi(%s)", (ANNO,))
+    p = db.execute("select get_peer_comparison('G00001', %s)", (ANNO,)).fetchone()[0]
+    assert p["gruppo_percentile"] == "Sicilia, oltre 20.000 abitanti"
+    assert p["metodo"] == "2.0"
+    assert p["n_gruppo"] >= 2

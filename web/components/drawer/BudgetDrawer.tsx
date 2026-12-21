@@ -3,7 +3,7 @@
 // ============================================================
 // BudgetDrawer.tsx · Modulo 3
 // Drawer laterale glassmorphism (bottom-sheet su mobile):
-// header con badge del rango nella fascia demografica, KPI comparativi
+// header con badge del percentile nel gruppo di confronto, KPI comparativi
 // (vs comuni simili o vs media nazionale), grafici Recharts e alert
 // di Civic Intelligence.
 //
@@ -67,7 +67,7 @@ export interface BudgetYear {
   revenue_current: number | null;
   revenue_capital: number | null;
   own_revenue?: number | null;
-  /** Entrate proprie su entrate correnti, in %. Una delle due componenti del rango. */
+  /** Entrate proprie su entrate correnti, in %. Una delle due componenti del percentile. */
   autonomia?: number | null;
   debt_total: number | null;
   surplus_deficit: number | null;
@@ -106,6 +106,10 @@ export interface PeerComparison extends NationalAverages {
   pct_revenue: number | null;
   pct_expenditure: number | null;
   pct_fhi: number | null;
+  /** Metodo 2.0: gruppo in cui è calcolato il percentile (fascia × regime regionale) */
+  gruppo_percentile?: string;
+  /** Quanti comuni di quel gruppo hanno un percentile */
+  n_gruppo?: number;
 }
 
 interface BudgetDrawerProps {
@@ -162,6 +166,8 @@ export default function BudgetDrawer({
 
   const usaSimili = base === "simili" && !!peerAvg;
   const confronto: NationalAverages | null | undefined = usaSimili ? peerAvg : nationalAvg;
+  // Metodo 2.0: il percentile si calcola nel gruppo fascia × regime regionale
+  const gruppo = peerAvg?.gruppo_percentile ?? null;
   const etichettaBase = usaSimili ? "vs comuni simili" : "vs media nazionale";
 
   const current = useMemo(() => {
@@ -244,19 +250,19 @@ export default function BudgetDrawer({
     if ((current.fhi ?? 0) >= 75) {
       list.push({
         level: "ok",
-        // A rango 100 "meglio del 100%" si leggerebbe come "meglio di tutti,
+        // Al percentile 100 "meglio del 100%" si leggerebbe come "meglio di tutti,
         // sé compreso": meglio dirlo in chiaro.
         text:
           current.fhi === 100
-            ? "È il primo della sua fascia demografica per autonomia finanziaria e saldo di gestione (al netto dei prestiti)."
-            : `Fra i comuni della sua fascia demografica sta meglio del ${current.fhi}%, su autonomia finanziaria e saldo di gestione (al netto dei prestiti).`,
+            ? `È il primo del suo gruppo di confronto${gruppo ? ` (${gruppo})` : ""} per autonomia finanziaria e saldo di gestione (al netto dei prestiti).`
+            : `Nel suo gruppo di confronto${gruppo ? ` (${gruppo})` : ""} sta meglio del ${current.fhi}% dei comuni, su autonomia finanziaria e saldo di gestione (al netto dei prestiti).`,
       });
     }
     if (!list.length) {
       list.push({ level: "ok", text: "Nessuna anomalia rilevante sugli indicatori monitorati." });
     }
     return list;
-  }, [data, current, nationalAvg]);
+  }, [data, current, nationalAvg, gruppo]);
 
   // ---- Dataset per i grafici ----
   const trendData = useMemo(
@@ -328,9 +334,9 @@ export default function BudgetDrawer({
             <div className="flex items-center gap-2">
               <div
                 title={
-                  peerAvg
-                    ? `Posizione fra i ${num(peerAvg.n)} comuni della fascia ${peerAvg.fascia}: meglio del ${current.fhi ?? "—"}% di loro, su autonomia finanziaria e saldo di gestione (al netto dei prestiti).`
-                    : "Posizione del comune fra quelli della sua fascia demografica (0-100)."
+                  gruppo && peerAvg?.n_gruppo
+                    ? `Percentile fra i ${num(peerAvg.n_gruppo)} comuni del gruppo «${gruppo}»: meglio del ${current.fhi ?? "—"}% di loro, su autonomia finanziaria e saldo di gestione (al netto dei prestiti). Metodo 2.0.`
+                    : "Posizione del comune nel suo gruppo di confronto (fascia di popolazione e regime regionale), da 0 a 100."
                 }
                 // Neutro di proposito: un colore da semaforo farebbe leggere la posizione come un voto
                 className="rounded-md border border-[var(--color-bordo)] bg-carta px-3 py-1.5 text-center text-inchiostro"
@@ -459,7 +465,7 @@ export default function BudgetDrawer({
                     invert
                   />
                   {/* Senza debito la card sarebbe un "—" muto: al suo posto
-                      l'autonomia finanziaria, che è metà del rango e che
+                      l'autonomia finanziaria, che è metà del percentile e che
                       altrimenti non si vedrebbe da nessuna parte. */}
                   {haDebito ? (
                     <KpiCard
@@ -491,7 +497,7 @@ export default function BudgetDrawer({
                       Posizione nella fascia
                     </h3>
                     {(
-                      // Il rango non è in elenco: è già il badge in testata,
+                      // Il percentile non è in elenco: è già il badge in testata,
                       // che ORA è esattamente questo percentile.
                       [
                         ["Entrate pro capite", peerAvg.pct_revenue],
@@ -521,7 +527,7 @@ export default function BudgetDrawer({
                   <p className="rounded-3xl border border-limone bg-limone/30 p-3 text-sm leading-relaxed text-inchiostro">
                     Per il {current.year} SIOPE riporta i pagamenti di questo comune ma nessun
                     incasso (di solito il tesoriere non ha trasmesso le riscossioni). Entrate, saldo e
-                    rango non sono calcolabili: non sono zero, sono dati mancanti.
+                    percentile non sono calcolabili: non sono zero, sono dati mancanti.
                   </p>
                 )}
                 <RedditoResidenti

@@ -124,7 +124,7 @@ export default async function Confronto({ params }: { params: Promise<{ coppia: 
         </div>
 
         <p className="mt-10 text-sm text-grigio">
-          Dati di cassa (SIOPE): incassi e pagamenti, non il bilancio approvato. Il rango è una posizione da 0 a 100, non un voto.{" "}
+          Dati di cassa (SIOPE): incassi e pagamenti, non il bilancio approvato. Il percentile è una posizione da 0 a 100 nel gruppo di confronto (fascia di popolazione e regime regionale), non un voto.{" "}
           <Link href="/metodo" className="font-semibold text-mirtillo underline underline-offset-2">Come sono calcolati i numeri</Link>.
         </p>
       </div>

@@ -71,13 +71,13 @@ export const STRUMENTI: Strumento[] = [
   {
     name: "scheda_comune",
     description:
-      "Scheda di un comune: spesa e entrate pro capite, autonomia finanziaria, rango nella sua fascia demografica, confronto con i comuni simili. Dati di cassa (SIOPE).",
+      "Scheda di un comune: spesa e entrate pro capite, autonomia finanziaria, percentile nel gruppo di confronto (fascia di popolazione e regime regionale, metodo 2.0), confronto con i comuni simili. Dati di cassa (SIOPE).",
     inputSchema: schema({ ...SCHEMA_COMUNE, ...ANNO_SCHEMA }, ["comune"]),
     costruisci: (a) => ({ tipo: "scheda_comune", ...rifComune(a), anno: anno(a) }),
   },
   {
     name: "confronta_comuni",
-    description: "Confronto tra da due a quattro comuni: spesa, entrate, autonomia e rango.",
+    description: "Confronto tra da due a quattro comuni: spesa, entrate, autonomia e percentile.",
     inputSchema: schema(
       {
         comuni: {
@@ -105,7 +105,7 @@ export const STRUMENTI: Strumento[] = [
   {
     name: "classifica",
     description:
-      "Classifica dei comuni per una metrica (spesa o entrate pro capite, autonomia, rango, reddito medio, PNRR, opere), con filtri per fascia demografica e regione.",
+      "Classifica dei comuni per una metrica (spesa o entrate pro capite, autonomia, percentile, reddito medio, PNRR, opere), con filtri per fascia demografica e regione.",
     inputSchema: schema(
       {
         metrica: { type: "string", enum: [...METRICHE], description: "Metrica da ordinare." },

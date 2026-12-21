@@ -50,7 +50,7 @@ const vuoto = (titolo: string, riassunto: string, extra: Partial<Risultato> = {}
 
 export const CAPACITA =
   "Posso mostrarti la scheda di un comune, confrontare fino a quattro comuni, " +
-  "fare una classifica (rango, autonomia, spesa o entrate pro capite, anche per fascia di popolazione o regione), " +
+  "fare una classifica (percentile, autonomia, spesa o entrate pro capite, anche per fascia di popolazione o regione), " +
   "dirti quanto spende un comune in una certa area (rifiuti, strade, scuole…), come sono andati i suoi conti negli anni, quali progetti PNRR e opere pubbliche ha e come affida gli appalti. " +
   "Non faccio previsioni, non do giudizi politici e non conosco dati che non sono sul sito.";
 
@@ -149,7 +149,7 @@ async function schedaComune(
   };
   aggiungi("Entrate pro capite", b.revenue_pc, peers?.revenue_pc, fEur);
   aggiungi("Spesa pro capite", b.expenditure_pc, peers?.expenditure_pc, fEur);
-  aggiungi("Rango nella fascia (0-100)", b.fhi, peers?.fhi, fNum);
+  aggiungi("Percentile nel gruppo di confronto (0-100)", b.fhi, peers?.fhi, fNum);
   aggiungi("Autonomia finanziaria", b.autonomia, null, fPct);
   aggiungi("Avanzo/disavanzo di cassa", b.surplus_deficit, null, fEurBreve);
   const red = s.reddito?.[String(anno)] ?? null;
@@ -168,7 +168,7 @@ async function schedaComune(
     abitanti: { label: "Abitanti", valore: fNum(voce.population) },
     spesa_pc: { label: "Spesa pro capite", valore: fEur(b.expenditure_pc) },
     entrate_pc: { label: "Entrate pro capite", valore: fEur(b.revenue_pc) },
-    rango: { label: "punteggio del rango (da 0 a 100, rispetto ai comuni della stessa fascia di popolazione; non è una posizione in classifica)", valore: b.fhi == null ? "n.d." : `${fNum(b.fhi)} su 100` },
+    rango: { label: "percentile (da 0 a 100, rispetto ai comuni dello stesso gruppo di confronto: fascia di popolazione e regime regionale; non è una posizione in classifica)", valore: b.fhi == null ? "n.d." : `${fNum(b.fhi)} su 100` },
     n_simili: { label: "Comuni nella fascia", valore: fNum(peers?.n) },
     spesa_simili: { label: "Spesa pro capite mediana dei simili", valore: fEur(peers?.expenditure_pc) },
     ...(red?.medio != null
@@ -181,14 +181,14 @@ async function schedaComune(
   const note = [nota, notaConcentrazione(cat)].filter(Boolean) as string[];
   if (b.revenue_total == null) {
     note.push(
-      "Per quest'anno SIOPE non riporta gli incassi di questo comune: entrate, saldo e rango non sono calcolabili.",
+      "Per quest'anno SIOPE non riporta gli incassi di questo comune: entrate, saldo e percentile non sono calcolabili.",
     );
   }
   const riassunto =
     `${voce.name} (${voce.province}), ${fNum(voce.population)} abitanti, ${anno}: ` +
     `spesa pro capite ${fEur(b.expenditure_pc)}` +
     (peers?.expenditure_pc != null ? ` (mediana dei comuni simili ${fEur(peers.expenditure_pc)})` : "") +
-    (b.fhi != null ? `, rango ${fNum(b.fhi)} su 100 nella sua fascia` : "") +
+    (b.fhi != null ? `, percentile ${fNum(b.fhi)} su 100 nel suo gruppo di confronto` : "") +
     ".";
   return {
     ok: true,
@@ -256,7 +256,7 @@ async function confrontaComuni(
   }
   aggiungi("Entrate pro capite", "revenue_pc", fEur);
   aggiungi("Spesa pro capite", "expenditure_pc", fEur);
-  aggiungi("Rango nella fascia (0-100)", "fhi", fNum);
+  aggiungi("Percentile nel gruppo di confronto (0-100)", "fhi", fNum);
   aggiungi("Autonomia finanziaria", "autonomia", fPct);
   aggiungi("Avanzo/disavanzo di cassa", "surplus_deficit", fEurBreve);
   {
@@ -274,7 +274,7 @@ async function confrontaComuni(
   dati.forEach(({ v, b }, n) => {
     fatti[`nome${n}`] = { label: `Comune ${n + 1}`, valore: v.name };
     fatti[`spesa${n}`] = { label: `Spesa pro capite di ${v.name}`, valore: fEur(b?.expenditure_pc) };
-    fatti[`rango${n}`] = { label: `punteggio del rango di ${v.name} (da 0 a 100, rispetto ai comuni della stessa fascia; non è una posizione in classifica)`, valore: b?.fhi == null ? "n.d." : `${fNum(b.fhi)} su 100` };
+    fatti[`rango${n}`] = { label: `percentile di ${v.name} (da 0 a 100, rispetto ai comuni dello stesso gruppo di confronto; non è una posizione in classifica)`, valore: b?.fhi == null ? "n.d." : `${fNum(b.fhi)} su 100` };
   });
   const note = [nota].filter(Boolean) as string[];
   if (new Set(trovati.map((v) => fasciaDi(v.population))).size > 1) {
@@ -381,7 +381,7 @@ async function classifica(
   }
   if (i.metrica === "fhi") {
     note.push(
-      "Il rango dice dove sta un comune rispetto ai comuni della sua fascia: non è un voto alla gestione e a parità di punteggio decide l'autonomia finanziaria.",
+      "Il percentile dice dove sta un comune rispetto ai comuni del suo gruppo di confronto (fascia di popolazione e regime regionale): non è un voto alla gestione e a parità di punteggio decide l'autonomia finanziaria.",
     );
   }
   return {

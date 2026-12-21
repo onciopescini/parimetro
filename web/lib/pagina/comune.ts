@@ -2,7 +2,7 @@
 // numeri con il loro contesto, dati strutturati. E' una funzione pura (dati -> HTML) cosi' si prova con dei test;
 // la serve functions/comune/[slug].ts leggendo gli stessi JSON che usa la mappa.
 //
-// Principi: solo cio' che i dati dicono, con le stesse cautele della mappa (il "rango" e' una posizione fra i
+// Principi: solo cio' che i dati dicono, con le stesse cautele della mappa (il percentile e' una posizione fra i
 // simili, non un voto; sotto 100 contribuenti la media del reddito e' instabile; gli importi dei lotti sono a
 // base di gara). Niente giudizi.
 
@@ -156,7 +156,7 @@ const PAROLE: [string, string][] = [
   ["Per abitante", "Il totale diviso per il numero di abitanti: permette di confrontare comuni di dimensioni diverse."],
   ["Comuni simili", "I comuni della stessa fascia di popolazione (per esempio da 5.000 a 20.000 abitanti)."],
   ["Mediana", "Il valore al centro: metà dei comuni simili sta sopra e metà sotto. Non è influenzata da pochi casi molto diversi."],
-  ["Percentile", "La posizione del comune nella sua fascia, da 0 a 100, su un indicatore di salute finanziaria (autonomia e saldo di gestione). Non è una pagella dell'amministrazione."],
+  ["Percentile", "La posizione del comune nel suo gruppo di confronto (fascia di popolazione e regime regionale: le regioni a statuto speciale e le province autonome si confrontano al loro interno), da 0 a 100, su un indicatore di salute finanziaria (autonomia e saldo di gestione). Non è una pagella dell'amministrazione."],
   ["Autonomia finanziaria", "La quota delle entrate correnti che il comune raccoglie da sé (tributi ed entrate proprie), invece di riceverla da altri enti."],
   ["Spesa concentrata", "Una sola voce supera il 40% della spesa dell'anno, di solito un investimento isolato. Il pro capite di quell'anno non è confrontabile."],
   ["Non attribuibile", "Le spese che il codice del bilancio non permette di assegnare con sicurezza a un'area."],
@@ -228,7 +228,7 @@ export function paginaComune(v: VoceComune, d: DatiComune, origine: string, comu
       `<aside class="avvertenze"><h2>Prima di leggere</h2><ul>` +
         "<li>Sono dati di cassa (incassi e pagamenti SIOPE), non accertamenti e impegni del rendiconto.</li>" +
         "<li>Il confronto è con i comuni della stessa fascia di popolazione. Non è un giudizio sull'amministrazione.</li>" +
-        "<li>Il percentile è una posizione da 0 a 100 nella fascia, non un giudizio.</li>" +
+        "<li>Il percentile è una posizione da 0 a 100 nel gruppo di confronto (fascia e regime regionale), non un giudizio.</li>" +
         `</ul></aside>`,
     );
   }
@@ -581,7 +581,7 @@ export const llmsTxt = (origine: string, n: number) => `# Parimetro
 
 ## Come leggere i dati
 - Sono dati di CASSA (incassi e pagamenti), non di competenza.
-- Il "rango" è una posizione 0-100 fra i comuni simili, non un voto né un posto in classifica.
+- Il "percentile" (in alcuni dati: fhi o rango) è una posizione 0-100 fra i comuni dello stesso gruppo di confronto (fascia di popolazione e regime regionale), non un voto né un posto in classifica. Metodo 2.0: ${origine}/dati/metodo.json
 - Gli importi degli appalti sono a base di gara; dal 2024 la rilevazione ANAC cambia e le serie non sono confrontabili.
 
 ## Pagine

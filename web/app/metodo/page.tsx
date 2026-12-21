@@ -4,8 +4,9 @@ import { AREE } from "@/lib/categorie";
 import { FASCE } from "@/lib/chat/fasce";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/metodo" },
   title: "Come sono calcolati i numeri · Parimetro",
-  description: "Da dove vengono i dati, come si calcolano il confronto con i comuni simili, il rango e le spese per area, e che cosa non dicono.",
+  description: "Da dove vengono i dati, come si calcolano il confronto con i comuni simili, il percentile e le spese per area, e che cosa non dicono.",
 };
 
 const H2 = "mt-12 font-display text-3xl font-semibold leading-tight";
@@ -48,7 +49,7 @@ export default function Metodo() {
         <h2 className={H2}>Con chi confrontiamo un comune</h2>
         <div className={CARD}>
           <p>
-            Un comune si confronta solo con quelli della sua fascia di popolazione. Le fasce sono:
+            Le mediane dei «comuni simili» (entrate, spese, debito per abitante) si calcolano sui comuni della stessa fascia di popolazione, in tutta Italia. Le fasce sono:
           </p>
           <ul className="mt-3 list-disc space-y-1 pl-6">
             {FASCE.map((f) => (
@@ -61,12 +62,31 @@ export default function Metodo() {
           </p>
         </div>
 
-        <h2 className={H2}>Il rango</h2>
+        <h2 className={H2}>Il percentile (metodo 2.0)</h2>
         <div className={CARD}>
           <p>
-            Il rango è la posizione del comune nella sua fascia, da 0 a 100, su un indicatore di salute finanziaria: combina l&apos;autonomia finanziaria
-            e il saldo di gestione (al netto dei prestiti). Un rango alto vuol dire che il comune sta meglio dei suoi simili su questo indicatore.
-            <strong> Non è un voto</strong>: non dice se un&apos;amministrazione sia brava o cattiva, e l&apos;indicatore lascia fuori molto di quello che conta.
+            Il percentile è la posizione del comune, da 0 a 100, su un indicatore di salute finanziaria che combina due componenti: l&apos;
+            <strong>autonomia finanziaria</strong> (entrate proprie su entrate correnti) e il <strong>saldo di gestione</strong> (incassi meno
+            pagamenti, al netto dei prestiti). Per ciascuna si calcola la posizione del comune nel suo gruppo, si fa la media delle due e la si
+            riclassifica: «90» vuol dire «sopra il 90% del gruppo». Se manca una delle due componenti il percentile non si calcola.
+          </p>
+          <p className="mt-3">
+            Il <strong>gruppo di confronto</strong> è la fascia di popolazione <em>dentro lo stesso regime regionale</em>. In Valle d&apos;Aosta, nelle
+            Province di Trento e Bolzano, in Friuli-Venezia Giulia, Sardegna e Sicilia i comuni sono finanziati in larga parte dalla Regione o dalla
+            Provincia autonoma: la loro autonomia è bassa per legge, non per gestione. Per questo si confrontano solo fra loro, con fasce accorpate
+            dove i comuni sono pochi. Ne segue che il percentile di un comune sardo dice come sta rispetto agli altri comuni sardi, non a quelli
+            toscani.
+          </p>
+          <p className="mt-3">
+            <strong>Non è un voto</strong>: non dice se un&apos;amministrazione sia brava o cattiva, e l&apos;indicatore lascia fuori molto di quello che
+            conta. Il metodo ha una versione, indicata nei dati scaricabili; ogni cambiamento è annotato nel{" "}
+            <a
+              className="underline underline-offset-4"
+              href="https://github.com/onciopescini/parimetro/blob/main/docs/metodo-versioni.md"
+            >
+              registro delle versioni del metodo
+            </a>
+            .
           </p>
         </div>
 

@@ -100,10 +100,11 @@ export default function Fonti() {
                 rendiconto del comune, che è di competenza.
               </li>
               <li>
-                <strong className="text-inchiostro">Il rango (0-100)</strong> dice dove sta il comune
-                fra quelli della sua fascia di popolazione, su autonomia finanziaria e saldo di
-                gestione (senza i prestiti accesi e rimborsati). Non è un voto alla
-                gestione: in una fascia dove tutti stanno male, qualcuno segna comunque 100.
+                <strong className="text-inchiostro">Il percentile (0-100)</strong> dice dove sta il comune
+                fra quelli del suo gruppo di confronto (fascia di popolazione e regime regionale:
+                le regioni a statuto speciale si confrontano al loro interno), su autonomia
+                finanziaria e saldo di gestione (senza i prestiti accesi e rimborsati). Non è un
+                voto alla gestione: in un gruppo dove tutti stanno male, qualcuno segna comunque 100.
               </li>
               <li>
                 <strong className="text-inchiostro">Le aree di spesa</strong> (rifiuti, strade,

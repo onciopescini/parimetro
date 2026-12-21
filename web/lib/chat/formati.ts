@@ -50,7 +50,7 @@ export function formattaMetrica(metrica: string, v: unknown): string {
 }
 
 export const ETICHETTE_METRICA: Record<string, string> = {
-  fhi: "Rango nella fascia (0-100)",
+  fhi: "Percentile nel gruppo di confronto (0-100)",
   autonomia: "Autonomia finanziaria",
   expenditure_pc: "Spesa pro capite",
   revenue_pc: "Entrate pro capite",

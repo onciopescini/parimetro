@@ -11,6 +11,6 @@ export const METRIC_LABELS: Record<MetricKey, string> = {
   surplus: "Avanzo/Disavanzo",
   // Non più "salute finanziaria": il punteggio è la posizione del comune fra
   // quelli della sua fascia demografica, quindi è relativo per costruzione.
-  fhi: "Posizione nella fascia",
+  fhi: "Percentile nel gruppo",
   income: "Reddito medio dei residenti",
 };

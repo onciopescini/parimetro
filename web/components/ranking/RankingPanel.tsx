@@ -39,7 +39,7 @@ export interface RankingQuery {
 }
 
 const METRICHE: [string, string][] = [
-  ["fhi", "Rango nella fascia"],
+  ["fhi", "Percentile nel gruppo"],
   ["autonomia", "Autonomia finanziaria"],
   ["expenditure_pc", "Spesa pro capite"],
   ["revenue_pc", "Entrate pro capite"],
@@ -271,7 +271,7 @@ export default function RankingPanel({
                   {q.metric === "fhi" && r.autonomia != null
                     ? ` · autonomia ${r.autonomia}%`
                     : r.fhi != null
-                      ? ` · rango ${r.fhi}`
+                      ? ` · percentile ${r.fhi}`
                       : ""}
                 </span>
               </span>
