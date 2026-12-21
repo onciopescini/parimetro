@@ -1,0 +1,25 @@
+name: Errore nei dati
+description: Un numero di Parimetro non corrisponde alla fonte
+title: "Dato: <comune> <anno>"
+labels: ["dati"]
+body:
+  - type: input
+    id: comune
+    attributes:
+      label: Comune e codice ISTAT
+      placeholder: "Campobasso, 070006"
+    validations:
+      required: true
+  - type: input
+    id: anno
+    attributes:
+      label: Anno
+    validations:
+      required: true
+  - type: textarea
+    id: differenza
+    attributes:
+      label: Che cosa non torna
+      description: Il valore su Parimetro, il valore nella fonte e dove si trova la fonte (link o documento).
+    validations:
+      required: true

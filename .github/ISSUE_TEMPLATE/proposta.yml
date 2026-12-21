@@ -1,0 +1,21 @@
+name: Proposta
+description: Un'idea, una nuova fonte o un cambiamento del metodo
+labels: ["proposta"]
+body:
+  - type: textarea
+    id: cosa
+    attributes:
+      label: Che cosa proponi e perché
+    validations:
+      required: true
+  - type: dropdown
+    id: metodo
+    attributes:
+      label: Cambia i numeri pubblicati?
+      description: Se sì, segue la procedura del metodo in MANUTENZIONE.md (7 giorni di discussione).
+      options:
+        - "No"
+        - "Sì"
+        - "Non so"
+    validations:
+      required: true

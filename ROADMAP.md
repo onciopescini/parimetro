@@ -35,8 +35,9 @@ Vuoi dare una mano? Le voci segnate **[aperta]** sono adatte a chi arriva da fuo
 - [ ] **Confronto dei parametri stimati con quelli ufficiali** su almeno 100 comuni per anno, appena il catalogo BDAP torna disponibile.
 - [ ] **Revisione esterna del metodo**, con il parere pubblicato.
 - [ ] **Classificazione dei lotti ANAC** verificata su un campione etichettato da persone.
-- [ ] **Secondo manutentore**, con accessi d'emergenza.
-- [ ] **Scheda per il catalogo del riuso** di Developers Italia (`publiccode.yml`). **[aperta]**
+- [ ] **Secondo manutentore**, con accessi d'emergenza. Ruoli, percorso e lista degli accessi in [MANUTENZIONE.md](MANUTENZIONE.md); manca la persona.
+- [ ] **Scheda per il catalogo del riuso** di Developers Italia: `publiccode.yml` scritto, da validare e segnalare al catalogo. **[aperta]**
+- [ ] **Dieci issue per chi arriva** ([docs/issue-per-iniziare.md](docs/issue-per-iniziare.md)), da aprire su GitHub. **[aperta]**
 
 ## Che cosa non faremo
 

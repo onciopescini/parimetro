@@ -1,0 +1,85 @@
+# Scheda per il catalogo del software a riuso di Developers Italia (https://developers.italia.it/it/software).
+# Standard: https://yml.publiccode.tools . Validatore: https://publiccode-editor.developers.italia.it
+publiccodeYmlVersion: "0.4"
+
+name: Parimetro
+url: "https://github.com/onciopescini/parimetro"
+landingURL: "https://parimetro.it"
+releaseDate: "2026-12-21"
+
+platforms:
+  - web
+
+categories:
+  - data-analytics
+  - data-visualization
+  - financial-reporting
+
+developmentStatus: beta
+softwareType: "standalone/web"
+
+description:
+  it:
+    shortDescription: >-
+      Conti di cassa dei 7.896 comuni italiani (SIOPE) confrontati con comuni simili, con dati aperti e metodo verificabile.
+    longDescription: >
+      **Parimetro** mette in un'unica scheda per ogni comune italiano gli incassi e i pagamenti di cassa
+      (SIOPE, Ragioneria Generale dello Stato) dal 2020, confrontati con i comuni della stessa fascia di
+      popolazione e dello stesso regime regionale.
+
+
+      Ogni scheda riporta entrate e spese per abitante, spesa per area, un percentile di autonomia
+      finanziaria e saldo di gestione, due parametri del DM 28 dicembre 2018 (spese rigide e servizio del
+      debito) stimati sulla cassa, il reddito IRPEF dei residenti, i progetti PNRR e di coesione e gli
+      appalti ANAC. Ogni numero si scarica in CSV e si cita con data e versione del metodo.
+
+
+      Il metodo è versionato e documentato. Alcune proprietà del calcolo del percentile (valori fra 0 e
+      100, dati mancanti esclusi, monotonia, indipendenza dalla scala, isolamento dei gruppi) sono
+      dimostrate in Lean 4, e un test confronta la specifica con tutti i valori del database.
+
+
+      Il software comprende la pipeline ETL in Python e Postgres/PostGIS, l'export in file statici, il sito
+      Next.js pubblicabile su qualunque hosting statico, un server MCP per gli assistenti AI e gli script
+      per backup, prova di ripristino e pubblicazione. Pensato per uffici finanziari dei comuni, revisori,
+      consiglieri, giornalisti e ricercatori.
+    features:
+      - Scheda per ognuno dei 7.896 comuni con dati di cassa SIOPE dal 2020
+      - Confronto con i comuni simili per fascia di popolazione e regime regionale
+      - Confronto libero fino a 10 comuni con link condivisibile
+      - Spese rigide e servizio del debito stimati sui parametri del DM 28/12/2018
+      - Export CSV, stampa in PDF e riquadro "Come citare"
+      - Pagine per regione e provincia e vista a tabella accessibile
+      - Metodo versionato con proprietà dimostrate in Lean 4
+      - Server MCP per assistenti AI
+    documentation: "https://github.com/onciopescini/parimetro/tree/main/docs"
+    apiDocumentation: "https://github.com/onciopescini/parimetro/blob/main/docs/mcp.md"
+
+legal:
+  license: MIT
+  mainCopyrightOwner: Alfonso Pescini
+  repoOwner: Alfonso Pescini
+
+maintenance:
+  type: community
+  contacts:
+    - name: Alfonso Pescini
+      email: alfonso@pescini.org
+
+localisation:
+  localisationReady: false
+  availableLanguages:
+    - it
+
+dependsOn:
+  open:
+    - name: PostgreSQL
+      versionMin: "17"
+    - name: PostGIS
+    - name: Node.js
+      versionMin: "20"
+    - name: Python
+      versionMin: "3.12"
+
+it:
+  countryExtensionVersion: "1.0"

@@ -12,6 +12,10 @@ wrote the change or have the right to submit it.
 
 ## What is most welcome
 
+Ten ready-to-pick tasks, with where to look and when they are done, are in
+[docs/issue-per-iniziare.md](docs/issue-per-iniziare.md). Roles, decisions and how to become a
+co-maintainer: [MANUTENZIONE.md](MANUTENZIONE.md).
+
 - **Fixes to the spending classification** (`etl/categorie_spesa.py`). Each rule is one line of
   a hand-written table: say which code, which area, and why. Add a test case.
 - **Data quality**: municipalities with wrong or missing figures (open an issue with the code
