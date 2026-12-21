@@ -75,7 +75,7 @@ const JSON_LD = {
         { "@type": "DataDownload", encodingFormat: "application/json", contentUrl: "https://parimetro.it/dati/indice.json" },
       ],
       creator: { "@type": "Organization", name: "Parimetro", url: "https://parimetro.it/" },
-      measurementTechnique: "Dati di cassa SIOPE; metodo del percentile versione 2.0 (https://parimetro.it/metodo)",
+      measurementTechnique: "Dati di cassa SIOPE; metodo del percentile versione 2.0.1 (https://parimetro.it/metodo)",
     },
   ],
 };

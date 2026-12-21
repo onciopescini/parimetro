@@ -611,7 +611,7 @@ export const llmsTxt = (origine: string, n: number) => `# Parimetro
 
 ## Come leggere i dati
 - Sono dati di CASSA (incassi e pagamenti), non di competenza.
-- Il "percentile" (in alcuni dati: fhi o rango) è una posizione 0-100 fra i comuni dello stesso gruppo di confronto (fascia di popolazione e regime regionale), non un voto né un posto in classifica. Metodo 2.0: ${origine}/dati/metodo.json
+- Il "percentile" (in alcuni dati: fhi o rango) è una posizione 0-100 fra i comuni dello stesso gruppo di confronto (fascia di popolazione e regime regionale), non un voto né un posto in classifica. Metodo 2.0.1: ${origine}/dati/metodo.json
 - Gli importi degli appalti sono a base di gara; dal 2024 la rilevazione ANAC cambia e le serie non sono confrontabili.
 
 ## Pagine

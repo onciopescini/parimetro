@@ -62,13 +62,21 @@ export default function Metodo() {
           </p>
         </div>
 
-        <h2 className={H2}>Il percentile (metodo 2.0)</h2>
+        <h2 className={H2}>Il percentile (metodo 2.0.1)</h2>
         <div className={CARD}>
           <p>
             Il percentile è la posizione del comune, da 0 a 100, su un indicatore di salute finanziaria che combina due componenti: l&apos;
             <strong>autonomia finanziaria</strong> (entrate proprie su entrate correnti) e il <strong>saldo di gestione</strong> (incassi meno
             pagamenti, al netto dei prestiti). Per ciascuna si calcola la posizione del comune nel suo gruppo, si fa la media delle due e la si
             riclassifica: «90» vuol dire «sopra il 90% del gruppo». Se manca una delle due componenti il percentile non si calcola.
+          </p>
+          <p className="mt-3">
+            Il calcolo è in <strong>aritmetica esatta</strong>: due comuni a pari merito hanno lo stesso percentile. Il calcolo è anche descritto in una
+            specifica scritta in <strong>Lean 4</strong>, un linguaggio per dimostrazioni matematiche verificate dal computer. Sono dimostrate alcune
+            proprietà: il percentile è un intero fra 0 e 100; un dato mancante dà «non calcolabile» e mai zero, e non sposta il percentile degli altri
+            comuni; comuni di gruppi diversi non si influenzano. Un test ricalcola con la specifica tutti i percentili pubblicati e li confronta uno per uno
+            con quelli del sito: coincidono tutti. Questo controllo ha trovato un errore di arrotondamento, corretto nella versione 2.0.1 (vedi{" "}
+            <Link href="/rettifiche" className="underline underline-offset-2">correzioni</Link>).
           </p>
           <p className="mt-3">
             Il <strong>gruppo di confronto</strong> è la fascia di popolazione <em>dentro lo stesso regime regionale</em>. In Valle d&apos;Aosta, nelle

@@ -1,0 +1,10 @@
+name = "verifica"
+version = "0.1.0"
+defaultTargets = ["Parimetro", "differenziale"]
+
+[[lean_lib]]
+name = "Parimetro"
+
+[[lean_exe]]
+name = "differenziale"
+root = "Differenziale"

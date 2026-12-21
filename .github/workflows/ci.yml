@@ -34,6 +34,26 @@ jobs:
       # Dopo la build ci sono le pagine statiche in out/: il controllo di accessibilita' (axe) le guarda anche
       - run: npx vitest run tests/accessibilita.test.ts
 
+  lean:
+    name: Lean (dimostrazioni sul percentile)
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: verifica
+    steps:
+      - uses: actions/checkout@v4
+      - name: Installa elan (la versione di Lean e' in verifica/lean-toolchain)
+        run: |
+          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      # Se una dimostrazione non regge, la build fallisce
+      - run: lake build
+      # E nessun teorema deve appoggiarsi a `sorry` (sorryAx) o ad assiomi aggiunti da noi
+      - name: Solo gli assiomi standard
+        run: |
+          lake env lean Assiomi.lean | tee assiomi.txt
+          ! grep -q sorryAx assiomi.txt
+
   etl:
     name: Pipeline (unit + SQL tests on a throwaway PostGIS)
     runs-on: ubuntu-latest

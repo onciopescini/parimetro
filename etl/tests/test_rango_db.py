@@ -151,5 +151,25 @@ def test_il_confronto_dichiara_il_gruppo_del_percentile(db):
     db.execute("select refresh_fhi(%s)", (ANNO,))
     p = db.execute("select get_peer_comparison('G00001', %s)", (ANNO,)).fetchone()[0]
     assert p["gruppo_percentile"] == "Sicilia, oltre 20.000 abitanti"
-    assert p["metodo"] == "2.0"
+    assert p["metodo"] == "2.0.1"
     assert p["n_gruppo"] >= 2
+
+
+# --- Metodo 2.0.1: aritmetica esatta ----------------------------------------
+
+def test_pari_merito_esatti_hanno_lo_stesso_percentile(db):
+    # Posizioni (autonomia, saldo): (0, 2), (2, 0), (1, 1). La somma e' 2 per tutti: sono pari merito e devono avere
+    # lo stesso percentile, qualunque cosa faccia la virgola mobile con la media dei due rank.
+    a = comune_in(db, 1, "Prova", "Prova", 3000, 100, 1000, 300)
+    b = comune_in(db, 2, "Prova", "Prova", 3000, 300, 1000, 100)
+    c = comune_in(db, 3, "Prova", "Prova", 3000, 200, 1000, 200)
+    db.execute("select refresh_fhi(%s)", (ANNO,))
+    assert rango(db, a) == rango(db, b) == rango(db, c) == 0
+
+
+def test_la_meta_si_arrotonda_per_eccesso(db):
+    # Nove comuni in ordine su entrambe le componenti: posizioni 0..8 su 8, cioe' 0; 12,5; 25; 37,5; ... 100.
+    # Con round(double) le meta' andavano al pari (12; 62); ora per eccesso, come round(numeric).
+    ids = [comune_in(db, i, "Prova", "Prova", 3000, 100 + 10 * i, 1000, 100 + 10 * i) for i in range(9)]
+    db.execute("select refresh_fhi(%s)", (ANNO,))
+    assert [rango(db, x) for x in ids] == [0, 13, 25, 38, 50, 63, 75, 88, 100]

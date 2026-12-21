@@ -71,7 +71,7 @@ export const STRUMENTI: Strumento[] = [
   {
     name: "scheda_comune",
     description:
-      "Scheda di un comune: spesa e entrate pro capite, autonomia finanziaria, percentile nel gruppo di confronto (fascia di popolazione e regime regionale, metodo 2.0), confronto con i comuni simili. Dati di cassa (SIOPE).",
+      "Scheda di un comune: spesa e entrate pro capite, autonomia finanziaria, percentile nel gruppo di confronto (fascia di popolazione e regime regionale, metodo 2.0.1), confronto con i comuni simili. Dati di cassa (SIOPE).",
     inputSchema: schema({ ...SCHEMA_COMUNE, ...ANNO_SCHEMA }, ["comune"]),
     costruisci: (a) => ({ tipo: "scheda_comune", ...rifComune(a), anno: anno(a) }),
   },

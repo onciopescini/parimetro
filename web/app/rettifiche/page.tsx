@@ -16,6 +16,14 @@ const CORREZIONI: { data: string; cosa: string; prima: string; ora: string; tipo
   {
     data: "21 dicembre 2026",
     tipo: "metodo",
+    cosa: "Percentile: comuni a pari merito esatto ricevevano punteggi diversi.",
+    prima:
+      "La media dei due percentili era calcolata in virgola mobile: due comuni con la stessa media esatta potevano risultare diversi nell'ultima cifra decimale, e quindi avere percentili diversi. Anche l'arrotondamento finale dipendeva dalla virgola mobile. Riguardava 625 punteggi su 39.470 (125 nel 2024), quasi sempre di un punto; nei gruppi con pochi comuni fino a 15 punti (Torino 2024: 56 invece di 44).",
+    ora: "Metodo 2.0.1: stesso metodo, calcolato in aritmetica esatta; i pari merito hanno lo stesso percentile. L'errore è stato trovato confrontando il database con una specifica scritta in Lean 4 (verifica formale); ora i due coincidono su tutte le 39.478 righe.",
+  },
+  {
+    data: "21 dicembre 2026",
+    tipo: "metodo",
     cosa: "Percentile: i comuni delle regioni a statuto speciale e delle province autonome erano penalizzati.",
     prima:
       "Il percentile confrontava tutti i comuni d'Italia della stessa fascia di popolazione. Dove la Regione o la Provincia autonoma finanzia i comuni, la loro autonomia finanziaria è bassa per legge: la media 2024 era 24 in Sardegna e in Valle d'Aosta, 28 in Sicilia, 29 in Friuli-Venezia Giulia, 32 in Trentino-Alto Adige. Inoltre un comune con una sola delle due componenti riceveva un percentile pieno.",

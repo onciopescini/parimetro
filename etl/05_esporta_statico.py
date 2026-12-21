@@ -34,7 +34,7 @@ MAX_FILE_DATI = 19_000
 # Versione del metodo del percentile: va cambiata insieme a refresh_fhi() e annotata in
 # docs/metodo-versioni.md. Finisce in metodo.json e in ogni file comune, cosi' chi cita
 # un numero sa con quale metodo e' stato calcolato.
-METODO = {"versione": "2.0", "dal": "2026-12-21",
+METODO = {"versione": "2.0.1", "dal": "2026-12-21",
           "percentile": "fascia di popolazione x regime regionale; servono autonomia e saldo di gestione",
           "registro": "https://github.com/onciopescini/parimetro/blob/main/docs/metodo-versioni.md"}
 

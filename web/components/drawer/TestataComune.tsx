@@ -32,7 +32,7 @@ export default function TestataComune({ data, corrente, peerAvg, gruppo, idTitol
   const salvato = acc.comuni.some((c) => c.istat === data.istat);
   const spiegaPercentile =
     gruppo && peerAvg?.n_gruppo
-      ? `Percentile fra i ${num(peerAvg.n_gruppo)} comuni del gruppo «${gruppo}»: meglio del ${corrente.fhi ?? "—"}% di loro, su autonomia finanziaria e saldo di gestione (al netto dei prestiti). Metodo 2.0.`
+      ? `Percentile fra i ${num(peerAvg.n_gruppo)} comuni del gruppo «${gruppo}»: meglio del ${corrente.fhi ?? "—"}% di loro, su autonomia finanziaria e saldo di gestione (al netto dei prestiti). Metodo 2.0.1.`
       : "Posizione del comune nel suo gruppo di confronto (fascia di popolazione e regime regionale), da 0 a 100.";
 
   return (
