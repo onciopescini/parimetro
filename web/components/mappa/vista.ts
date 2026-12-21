@@ -2,9 +2,10 @@
 
 // Lo stato della vista della mappa: gli esercizi disponibili, la URL che la descrive (ogni schermata e' un link
 // condivisibile) e il saluto dopo l'accesso dal link nell'email.
-import { useEffect, useState, type Dispatch, type SetStateAction } from "react";
+import { useCallback, useEffect, useState, type Dispatch, type SetStateAction } from "react";
 import type { MetricKey } from "@/components/map/metriche";
-import { URL_DATI, leggi } from "@/lib/dati";
+import { URL_DATI, leggi, percorsoClassifica, selezionaClassifica } from "@/lib/dati";
+import type { RankingFilters, RankingQuery, RankingRow } from "@/components/ranking/RankingPanel";
 
 /**
  * Gli esercizi dichiarati dalla sorgente (anni.json) e l'anno da passare alla mappa. Quest'ultimo avanza solo quando
@@ -86,4 +87,17 @@ export function useBenvenuto() {
     };
   }, []);
   return benvenuto;
+}
+
+/** Le classifiche dell'anno. Italia: un file pre-generato per combinazione; regione: un file per metrica, filtrato qui. */
+export function useClassifiche(anno: number) {
+  const caricaFiltri = useCallback(() => leggi<RankingFilters>(`${URL_DATI}/classifiche/filtri-${anno}.json`), [anno]);
+  const caricaClassifica = useCallback(
+    (q: RankingQuery) =>
+      leggi<RankingRow[]>(percorsoClassifica(anno, q.metric, q.desc, q.fascia, q.region)).then(
+        (righe) => selezionaClassifica(righe, q.desc, q.fascia, q.region) as RankingRow[],
+      ),
+    [anno],
+  );
+  return { caricaFiltri, caricaClassifica };
 }

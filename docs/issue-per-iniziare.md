@@ -22,7 +22,7 @@ Prima di cominciare leggi [CONTRIBUTING.md](../CONTRIBUTING.md), soprattutto i q
 **Finito quando.** Le colonne si ordinano, i valori vuoti si vedono come «n.d.» e il test passa.
 **Dove.** `etl/05_esporta_statico.py` (o la funzione SQL `get_geo_budget`), `web/app/tabella/Tabella.tsx`, `web/tests/tabella.test.ts`.
 
-### 3. Scomporre `Map3D.tsx`
+### 3. ~~Scomporre `Map3D.tsx`~~ (fatta)
 
 **Cosa.** Il componente ha 662 righe. Va separato in pezzi con un compito ciascuno:
 - livelli;
@@ -34,7 +34,7 @@ Il comportamento non deve cambiare.
 **Finito quando.** Nessun file supera le 250 righe; `npm test`, `npm run lint` e `npx tsc --noEmit` passano; la mappa si comporta come prima (controllo a mano su `/mappa`).
 **Dove.** `web/components/map/`.
 
-### 4. Scomporre `app/mappa/page.tsx`
+### 4. ~~Scomporre `app/mappa/page.tsx`~~ (fatta)
 
 **Cosa.** Come la 3, per la pagina della mappa (598 righe): ricerca, stato dell'indirizzo, caricamento della scheda e pannello in moduli separati.
 **Finito quando.** Stessi criteri della 3.

@@ -1,14 +1,8 @@
 "use client";
 
-// ============================================================
-// app/mappa/page.tsx
-// Collega Map3D (Modulo 2) e BudgetDrawer (Modulo 3).
-// Online non c'e' nessun database: i dati sono file JSON in /dati,
-// generati dall'ETL (05_esporta_statico.py). Vedi lib/dati.ts.
-//
-// Lo stato della vista vive nella query string, così ogni schermata
-// è un link condivisibile.
-// ============================================================
+// app/mappa/page.tsx: collega la mappa (Map3D), il pannello e la scheda del comune (BudgetDrawer). Online non c'e'
+// database: i dati sono file JSON in /dati, generati dall'ETL. Lo stato della vista vive nella query string, cosi' ogni
+// schermata e' un link condivisibile. I pezzi stanno in components/mappa/.
 
 import { Suspense, useCallback, useEffect, useRef, useState } from "react";
 import { useSearchParams } from "next/navigation";
@@ -20,12 +14,12 @@ import Guida from "@/components/guida/Guida";
 import AccessoModal from "@/components/account/AccessoModal";
 import SpazioPersonale from "@/components/account/SpazioPersonale";
 import { useAccount } from "@/lib/account/client";
-import RankingPanel, { type RankingFilters, type RankingQuery, type RankingRow } from "@/components/ranking/RankingPanel";
-import { URL_DATI, cerca, leggi, percorsoClassifica, selezionaClassifica } from "@/lib/dati";
+import RankingPanel from "@/components/ranking/RankingPanel";
+import { URL_DATI, cerca } from "@/lib/dati";
 import { useSchedaComune, type Risultato } from "@/components/mappa/useSchedaComune";
 import { RicercaComuni, useRicerca } from "@/components/mappa/RicercaComuni";
 import PannelloControlli, { metricaDa } from "@/components/mappa/PannelloControlli";
-import { useAnni, useBenvenuto, useVistaNellaUrl } from "@/components/mappa/vista";
+import { useAnni, useBenvenuto, useClassifiche, useVistaNellaUrl } from "@/components/mappa/vista";
 
 // Le tre cose pesanti (deck.gl, Recharts/framer-motion del drawer, la chat con le sue librerie) entrano solo quando
 // servono: cambio comune/anno e la prima stampa della mappa restano leggere.
@@ -79,19 +73,7 @@ function Mappa() {
   const [spazio, setSpazio] = useState(false);
   const benvenuto = useBenvenuto();
 
-  // Italia: un file pre-generato per combinazione; regione: un file per metrica, filtrato qui
-  const caricaFiltri = useCallback(
-    () => leggi<RankingFilters>(`${URL_DATI}/classifiche/filtri-${annoMappa ?? year}.json`),
-    [annoMappa, year],
-  );
-
-  const caricaClassifica = useCallback(
-    (q: RankingQuery) =>
-      leggi<RankingRow[]>(
-        percorsoClassifica(annoMappa ?? year, q.metric, q.desc, q.fascia, q.region),
-      ).then((righe) => selezionaClassifica(righe, q.desc, q.fascia, q.region) as RankingRow[]),
-    [annoMappa, year],
-  );
+  const { caricaFiltri, caricaClassifica } = useClassifiche(annoMappa ?? year);
 
   const vaiA = useCallback(
     (r: Risultato) => {
