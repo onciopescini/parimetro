@@ -44,7 +44,8 @@ describe("accessibilità (axe, WCAG 2.1 AA senza contrasto)", () => {
   });
 
   // Le pagine statiche ci sono solo dopo `npm run build`: in CI il test gira dopo la build
-  const statiche = ["index", "metodo", "tabella", "confronta", "accessibilita", "segnala", "stampa", "privacy", "rettifiche"].filter((p) =>
+  const statiche = ["index", "metodo", "tabella", "confronta", "accessibilita", "segnala", "stampa", "privacy", "rettifiche", "enti", "territori", "note",
+    "note/2026-12-spesa-per-regione", "regione/molise", "provincia/campobasso"].filter((p) =>
     existsSync(`out/${p}.html`),
   );
   it.skipIf(!statiche.length).each(statiche)("pagina statica %s", async (p) => {

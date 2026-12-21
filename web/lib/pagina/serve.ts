@@ -3,6 +3,8 @@
 // locale con un finto ASSETS.
 import { csvComune } from "./csv";
 import { comuniSimili, esc, istatDaSlug, llmsTxt, paginaComune, paginaElenco, robots, sitemap, slugComune, type DatiComune, type VoceComune } from "./comune";
+import { NOTE } from "../note";
+import { province, regioni } from "../territori";
 
 export interface Assets {
   fetch(req: Request): Promise<Response>;
@@ -112,8 +114,16 @@ export async function serviSitemap(request: Request, assets: Assets): Promise<Re
     .fetch(new Request(`${origine}/viralita/confronti.json`))
     .then((r) => (r.ok ? (r.json() as Promise<{ slug: string }[]>) : []))
     .catch(() => []);
-  const extra = ["/gioco", "/scoperte", "/stampa", "/segnala", "/rettifiche", "/ai", "/confronta", "/tabella", "/accessibilita", ...confronti.map((c) => `/confronto/${c.slug}`)];
-  return risposta(sitemap(await indice(assets, origine), origine, extra), "application/xml; charset=utf-8");
+  const voci = await indice(assets, origine);
+  const extra = [
+    "/gioco", "/scoperte", "/stampa", "/segnala", "/rettifiche", "/ai", "/confronta", "/tabella", "/accessibilita", "/enti", "/territori", "/note",
+    ...NOTE.map((n) => `/note/${n.slug}`),
+    // Gli stessi slug delle pagine statiche /regione e /provincia (stessa funzione di raggruppamento)
+    ...regioni(voci).map((r) => `/regione/${r.slug}`),
+    ...province(voci).map((p) => `/provincia/${p.slug}`),
+    ...confronti.map((c) => `/confronto/${c.slug}`),
+  ];
+  return risposta(sitemap(voci, origine, extra), "application/xml; charset=utf-8");
 }
 
 export async function serviRobots(request: Request): Promise<Response> {

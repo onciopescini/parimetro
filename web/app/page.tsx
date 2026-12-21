@@ -101,8 +101,11 @@ export default function Home() {
             <Link href="/mappa" className="inline-flex min-h-11 items-center underline-offset-4 hover:underline">Mappa e classifiche</Link>
             <Link href="/confronta" className="inline-flex min-h-11 items-center underline-offset-4 hover:underline">Confronta</Link>
             <Link href="/tabella" className="inline-flex min-h-11 items-center underline-offset-4 hover:underline">Tabella</Link>
+            <Link href="/territori" className="inline-flex min-h-11 items-center underline-offset-4 hover:underline">Regioni</Link>
+            <Link href="/note" className="inline-flex min-h-11 items-center underline-offset-4 hover:underline">Note</Link>
             <Link href="/metodo" className="inline-flex min-h-11 items-center underline-offset-4 hover:underline">Metodo</Link>
             <Link href="/stampa" className="inline-flex min-h-11 items-center underline-offset-4 hover:underline">Stampa</Link>
+            <Link href="/enti" className="inline-flex min-h-11 items-center underline-offset-4 hover:underline">Per enti</Link>
           </nav>
         </header>
 
