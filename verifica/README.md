@@ -16,7 +16,7 @@ Questa cartella contiene il calcolo del percentile di Parimetro scritto in [Lean
 ## Che cosa è dimostrato
 
 - **L1. Il punteggio è un intero fra 0 e 100.** Senza autonomia o senza saldo il punteggio è `none` (NULL nel database), mai 0. Un comune completo ha sempre un punteggio. Un comune incompleto non sposta il punteggio degli altri.
-- **L2. Il punteggio è monotono.** Se un comune alza l'autonomia o il saldo, e gli altri comuni restano come sono, il suo punteggio non scende (`Parimetro/Monotonia.lean`, teoremi `L2_alzare_autonomia` e `L2_alzare_saldo`). L'ipotesi "non più basso" è scritta in modo che valga per qualunque confronto transitivo (`non_piu_basso`). In 2.0 non valeva quando mancava una delle due componenti; da 2.0 quei comuni non sono classificati.
+- **L2. Il punteggio è monotono.** Se un comune alza l'autonomia o il saldo, e gli altri comuni restano come sono, il suo punteggio non scende (`Parimetro/Monotonia.lean`, teoremi `L2_alzare_autonomia` e `L2_alzare_saldo`). L'ipotesi "non più basso" è scritta in modo che valga per qualunque confronto transitivo (`non_piu_basso`). Prima del metodo 2.0 non valeva quando mancava una delle due componenti; dal 2.0 quei comuni non sono classificati.
 - **L3. Conta solo l'ordine.** Una trasformazione che conserva l'ordine dei valori lascia uguale il punteggio di ogni comune (`L3_conta_solo_l_ordine`). Caso particolare: moltiplicare tutti i valori per una costante positiva (`L3_scala`).
 - **L4. I gruppi sono indipendenti.** Aggiungere un comune di un altro gruppo non cambia il punteggio di nessuno.
 - **L5. I dati mancanti sono esclusi.** Un comune incompleto non entra nella classifica, in nessun gruppo. La media pesata delle due componenti sta fra il minimo e il massimo.

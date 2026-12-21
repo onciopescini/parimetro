@@ -69,6 +69,9 @@ python 13_classifica_lotti.py --anno 2024 --esegui       # si puo' fermare e rip
 python 10_raccogli_notizie.py                          # solo la stima dei crediti (~4 a comune: due ricerche; ~32.000 in tutto)
 python 10_raccogli_notizie.py --esegui --min-abitanti 20000 --limite 20   # una prova
 
+# 7b · Controlli sull'anno appena importato (esce con 1 se qualcosa non torna)
+python controlla_anno.py --anno 2024
+
 # 8 · Esporta per il sito
 python 05_esporta_statico.py --dest ../web/public/dati
 ```

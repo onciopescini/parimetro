@@ -32,7 +32,7 @@ wsl -d Ubuntu -u root -- sleep 3600
 
 ## Aggiornare i dati (dopo una nuova fonte o un nuovo esercizio)
 
-L'ordine conta. Saltare un passo produce dati incoerenti.
+L'ordine conta. Saltare un passo produce dati incoerenti. Con Claude Code, la skill `aggiornamento-dati-annuale` (in `.claude/skills/`) esegue questi passi in ordine e si ferma prima della pubblicazione.
 
 1. **Backup prima di toccare qualcosa:** `selfhost/backup.sh` (vedi sotto).
 2. **Migrazioni nuove**, se ce ne sono: `cd etl && python applica_migrazioni.py`. Sono idempotenti.
@@ -40,9 +40,11 @@ L'ordine conta. Saltare un passo produce dati incoerenti.
 4. **Ricalcolo degli indicatori.**
    - `refresh_fhi()` (il percentile) lo lancia già l'import SIOPE. Se si cambia il metodo, va rilanciato a mano: `select refresh_fhi();`.
    - Sugli appalti, `select refresh_appalti();`.
-5. **Test sul database:** `cd etl && TEST_DATABASE_URL=... python -m pytest -q`. Meglio su un database di prova con le migrazioni applicate, come fa la CI.
-6. **Nuovo backup e prova di ripristino** (vedi sotto).
-7. **Pubblicazione** con `selfhost/pubblica.sh`, che esporta, controlla, costruisce, pubblica e mette il tag.
+5. **Controlli sull'anno:** `cd etl && python controlla_anno.py --anno ANNO`. Controlla copertura per regione, dati mancanti, salto della spesa, percentile calcolato e incassi incompleti. Se esce con 1, non si esporta.
+6. **Test sul database:** `cd etl && TEST_DATABASE_URL=... python -m pytest -q`. Meglio su un database di prova con le migrazioni applicate, come fa la CI.
+7. **Test differenziale Lean** (`verifica/differenziale.sh`): 0 differenze fra il database e la specifica del percentile.
+8. **Nuovo backup e prova di ripristino** (vedi sotto).
+9. **Pubblicazione** con `selfhost/pubblica.sh`, che esporta, controlla, costruisce, pubblica e mette il tag.
 
 Se cambia il **metodo del percentile**, servono anche:
 - la versione nuova in `METODO` dentro `etl/05_esporta_statico.py`;
