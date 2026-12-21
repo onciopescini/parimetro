@@ -37,6 +37,8 @@ Il calcolo vive in `refresh_fhi()`, nell'ultima migrazione che la ridefinisce. V
 - il punteggio è un intero fra 0 e 100;
 - un dato mancante dà NULL, mai 0, e non sposta il punteggio degli altri;
 - un comune di un altro gruppo non cambia il punteggio;
+- se un comune alza l'autonomia o il saldo e gli altri restano uguali, il suo punteggio non scende;
+- conta solo l'ordine dei valori: una trasformazione che lo conserva (cambiare unità, moltiplicare per una costante positiva) lascia tutti i punteggi uguali;
 - la media ponderata sta fra il minimo e il massimo.
 
 Il test differenziale (`verifica/differenziale.sh`) ricalcola con quella specifica tutti i punteggi del database e li confronta uno per uno. Con 2.0.1: 39.478 righe, 0 differenze.

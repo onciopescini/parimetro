@@ -9,6 +9,11 @@ open Parimetro
 #print axioms L5_mancante_escluso_ovunque
 #print axioms L5_sotto_il_massimo
 #print axioms L5_sopra_il_minimo
+#print axioms L2_alzare_autonomia
+#print axioms L2_alzare_saldo
+#print axioms non_piu_basso
+#print axioms L3_conta_solo_l_ordine
+#print axioms L3_scala
 -- piccoli controlli di sanita' della specifica
 #eval arrotonda 5 2      -- 2,5 -> 3 (meta' per eccesso)
 #eval arrotonda 4 3      -- 1,33 -> 1

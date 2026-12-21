@@ -74,7 +74,8 @@ export default function Metodo() {
             Il calcolo è in <strong>aritmetica esatta</strong>: due comuni a pari merito hanno lo stesso percentile. Il calcolo è anche descritto in una
             specifica scritta in <strong>Lean 4</strong>, un linguaggio per dimostrazioni matematiche verificate dal computer. Sono dimostrate alcune
             proprietà: il percentile è un intero fra 0 e 100; un dato mancante dà «non calcolabile» e mai zero, e non sposta il percentile degli altri
-            comuni; comuni di gruppi diversi non si influenzano. Un test ricalcola con la specifica tutti i percentili pubblicati e li confronta uno per uno
+            comuni; comuni di gruppi diversi non si influenzano; se un comune migliora l&apos;autonomia o il saldo e gli altri restano uguali, il suo
+            percentile non scende; conta solo l&apos;ordine dei valori, non la loro scala. Un test ricalcola con la specifica tutti i percentili pubblicati e li confronta uno per uno
             con quelli del sito: coincidono tutti. Questo controllo ha trovato un errore di arrotondamento, corretto nella versione 2.0.1 (vedi{" "}
             <Link href="/rettifiche" className="underline underline-offset-2">correzioni</Link>).
           </p>
