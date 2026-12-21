@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/privacy" },
   title: "Come trattiamo i dati · Parimetro",
   description: "Cosa conserva Parimetro se scegli di entrare con la tua email, per quanto tempo, e come cancellarlo.",
 };
@@ -81,7 +82,7 @@ export default function Privacy() {
             <strong>Cloudflare Web Analytics</strong> misura le visite in forma aggregata, senza cookie (vedi sopra).
           </li>
           <li>
-            Un <strong>servizio di invio email</strong> recapita i link di accesso e gli avvisi.
+            <strong>Resend</strong> recapita le email con i link di accesso e gli avvisi.
           </li>
           <li>
             Le domande alla <strong>chat</strong> sono inviate a fornitori esterni di modelli di intelligenza artificiale: <strong>TypeSafe</strong> (modello Jev, che
@@ -90,20 +91,53 @@ export default function Privacy() {
           </li>
         </ul>
 
+        <h2 className={H2}>Su quale base li trattiamo</h2>
+        <ul className="mt-3 list-disc space-y-1 pl-6">
+          <li>
+            <strong>Account, comuni salvati, card, domande e avvisi</strong>: servono a darti il servizio che hai chiesto entrando (art. 6, par. 1,
+            lett. b del Regolamento UE 2016/679, GDPR). Gli avvisi si attivano solo se li chiedi e si tolgono con un clic.
+          </li>
+          <li>
+            <strong>Contatori antiabuso, sicurezza e misura aggregata delle visite</strong>: nostro legittimo interesse a tenere il sito funzionante,
+            protetto e utile (art. 6, par. 1, lett. f). Gli indirizzi IP non si conservano in chiaro: i contatori usano un&apos;impronta cifrata che
+            cambia ogni giorno.
+          </li>
+          <li>
+            <strong>Domande alla chat senza entrare</strong>: servono a rispondere alla domanda che hai fatto (art. 6, par. 1, lett. b). Non le
+            conserviamo.
+          </li>
+        </ul>
+        <p className="mt-3">Non trattiamo categorie particolari di dati e non prendiamo decisioni automatizzate che ti riguardano.</p>
+
+        <h2 className={H2}>Dove vanno i dati</h2>
+        <p className="mt-3">
+          Alcuni dei fornitori elencati sopra hanno sede o server negli Stati Uniti. In quel caso il trasferimento avviene con le garanzie previste
+          dal GDPR (capo V): la decisione di adeguatezza UE-USA per i fornitori che vi aderiscono, altrimenti le clausole contrattuali tipo approvate
+          dalla Commissione europea. Puoi chiederci quale garanzia vale per ciascun fornitore.
+        </p>
+
         <h2 className={H2}>Chi risponde e come scrivere</h2>
         <p className="mt-3">
-          Parimetro è un progetto aperto, con codice pubblicato su{" "}
-          <a className="font-semibold text-mirtillo underline underline-offset-2" href="https://github.com/onciopescini/parimetro">
-            GitHub
-          </a>
-          . Per qualsiasi richiesta sui tuoi dati, o se qualcosa non ti torna, apri una segnalazione lì.
-        </p>
-        <p className="mt-3">
-          Il titolare del trattamento è <strong>Alfonso Pescini</strong>. Puoi scrivergli a{" "}
+          Il titolare del trattamento è <strong>Alfonso Pescini</strong>. Per qualsiasi richiesta sui tuoi dati scrivi a{" "}
           <a className="font-semibold text-mirtillo underline underline-offset-2" href="mailto:privacy@parimetro.it">
             privacy@parimetro.it
-          </a>{" "}
-          per esercitare i tuoi diritti (accesso, copia, cancellazione, rettifica).
+          </a>
+          : non serve un account e non è un canale pubblico. Rispondiamo entro un mese, come prevede il GDPR.
+        </p>
+        <p className="mt-3">
+          Hai diritto di accedere ai tuoi dati, averne una copia in un formato leggibile (portabilità), farli correggere o cancellare, limitarne il
+          trattamento e opporti a quello basato sul legittimo interesse. Se ritieni che il trattamento non sia corretto puoi presentare reclamo al{" "}
+          <a className="font-semibold text-mirtillo underline underline-offset-2" href="https://www.garanteprivacy.it/">
+            Garante per la protezione dei dati personali
+          </a>
+          .
+        </p>
+        <p className="mt-3">
+          Per segnalare un errore nei dati dei comuni (non nei tuoi dati personali) c&apos;è la pagina{" "}
+          <Link className="font-semibold text-mirtillo underline underline-offset-2" href="/segnala">
+            Segnala un errore
+          </Link>
+          . Ultimo aggiornamento di questa pagina: 21 dicembre 2026.
         </p>
 
         <p className="mt-10">

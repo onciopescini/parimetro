@@ -272,6 +272,26 @@ describe("le funzioni", () => {
     expect(r.status).toBe(301);
     expect(r.headers.get("Location")).toBe(`${O}/comune/campobasso-070006`);
   });
+  it("un indirizzo con il solo nome rimanda alla scheda (301)", async () => {
+    for (const slug of ["campobasso", "Campobasso"]) {
+      const r = await serviComune(req(`/comune/${slug}`), assets, slug);
+      expect(r.status).toBe(301);
+      expect(r.headers.get("Location")).toBe(`${O}/comune/campobasso-070006`);
+    }
+  });
+  it("con piu' comuni omonimi mostra la scelta e non la fa indicizzare", async () => {
+    const omonimo: VoceComune = { ...ALTRA, istat: "016065", province: "Bergamo", region: "Lombardia" };
+    const conOmonimo: Assets = {
+      fetch: async (r) =>
+        new URL(r.url).pathname === "/dati/indice.json" ? new Response(JSON.stringify([VOCE, ALTRA, omonimo])) : new Response("no", { status: 404 }),
+    };
+    const r = await serviComune(req("/comune/castro"), conOmonimo, "castro");
+    expect(r.status).toBe(300);
+    const html = await r.text();
+    expect(html).toContain('content="noindex"');
+    expect(html).toContain(`${O}/comune/castro-075099`);
+    expect(html).toContain(`${O}/comune/castro-016065`);
+  });
   it("un codice che non esiste e' 404 e non va indicizzato", async () => {
     for (const slug of ["zzz-999999", "nulla", "castro-075099"]) {
       const r = await serviComune(req(`/comune/${slug}`), assets, slug);

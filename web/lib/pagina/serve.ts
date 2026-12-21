@@ -54,10 +54,30 @@ export async function soloLettura(request: Request, risposta: () => Promise<Resp
   return request.method === "HEAD" ? new Response(null, { status: r.status, headers: r.headers }) : r;
 }
 
+/**
+ * Indirizzo con il solo nome ("/comune/milano"), come lo scrive una persona o un link esterno: se un solo
+ * comune ha quel nome si rimanda (301) all'indirizzo con il codice ISTAT; se piu' comuni hanno lo stesso nome
+ * (Castro in provincia di Bergamo e di Lecce) si mostra la scelta, senza farla indicizzare.
+ */
+function perNome(origine: string, voci: VoceComune[], slug: string): Response {
+  const nome = slug.toLowerCase();
+  const trovati = voci.filter((v) => slugComune(v.name, v.istat).slice(0, -7) === nome);
+  if (trovati.length === 1) return Response.redirect(`${origine}/comune/${slugComune(trovati[0].name, trovati[0].istat)}`, 301);
+  if (trovati.length === 0) return nonTrovata(origine);
+  const voci_ = trovati
+    .map((v) => `<li><a href="${esc(origine)}/comune/${slugComune(v.name, v.istat)}">${esc(v.name)} (${esc(v.province)}, ${esc(v.region)})</a></li>`)
+    .join("");
+  return new Response(
+    `<!doctype html><html lang="it"><meta charset="utf-8"><meta name="robots" content="noindex"><title>Più comuni con questo nome | Parimetro</title>` +
+      `<body style="font:16px system-ui;max-width:40rem;margin:2rem auto;padding:0 1rem"><h1>Più comuni con questo nome</h1><ul>${voci_}</ul></body></html>`,
+    { status: 300, headers: { "Content-Type": HTML, "Cache-Control": CACHE } },
+  );
+}
+
 export async function serviComune(request: Request, assets: Assets, slug: string): Promise<Response> {
   const origine = new URL(request.url).origin;
   const istat = istatDaSlug(slug);
-  if (!istat) return nonTrovata(origine);
+  if (!istat) return perNome(origine, await indice(assets, origine), slug);
   const voce = (await indice(assets, origine)).find((v) => v.istat === istat);
   if (!voce) return nonTrovata(origine);
 
@@ -83,7 +103,7 @@ export async function serviSitemap(request: Request, assets: Assets): Promise<Re
     .fetch(new Request(`${origine}/viralita/confronti.json`))
     .then((r) => (r.ok ? (r.json() as Promise<{ slug: string }[]>) : []))
     .catch(() => []);
-  const extra = ["/gioco", "/scoperte", "/stampa", "/segnala", ...confronti.map((c) => `/confronto/${c.slug}`)];
+  const extra = ["/gioco", "/scoperte", "/stampa", "/segnala", "/rettifiche", "/ai", ...confronti.map((c) => `/confronto/${c.slug}`)];
   return risposta(sitemap(await indice(assets, origine), origine, extra), "application/xml; charset=utf-8");
 }
 

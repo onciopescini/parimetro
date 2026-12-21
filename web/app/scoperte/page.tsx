@@ -7,6 +7,7 @@ import type { ScopertaFatto } from "@/lib/viralita/genera";
 import Condividi from "@/components/viralita/Condividi";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/scoperte" },
   title: "Scoperte dai bilanci dei comuni · Parimetro",
   description: "Alcuni dati sorprendenti dai bilanci dei comuni italiani, con la fonte e il link alla scheda del comune.",
 };

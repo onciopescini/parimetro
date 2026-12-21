@@ -12,6 +12,8 @@ const testo = Figtree({ variable: "--f-testo", subsets: ["latin"], weight: ["400
 const codice = DM_Mono({ variable: "--f-codice", subsets: ["latin"], weight: ["400", "500"] });
 
 export const metadata: Metadata = {
+  // Base degli indirizzi assoluti (canonical, og:url): le pagine dichiarano solo il percorso
+  metadataBase: new URL("https://parimetro.it"),
   title: "Parimetro · i bilanci dei comuni italiani",
   description:
     "Mappa 3D interattiva di entrate e spese di quasi 8.000 comuni italiani, 2020-2024: in cosa spende ogni comune e come si colloca rispetto ai comuni simili. Dati aperti ISTAT e SIOPE.",

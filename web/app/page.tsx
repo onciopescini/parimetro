@@ -6,6 +6,7 @@ import Ricerca from "@/components/home/Ricerca";
 import Prova, { type ProvaDati } from "@/components/home/Prova";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/" },
   title: "Parimetro · i bilanci dei comuni italiani",
   description: "In cosa spende il tuo comune, e come si colloca rispetto ai comuni simili. Dati ufficiali, con la fonte accanto a ogni numero.",
 };
@@ -35,6 +36,50 @@ function provaReale(): ProvaDati {
   };
 }
 
+// Dati strutturati per motori di ricerca e assistenti: chi pubblica e che cosa (un dataset aperto).
+// Testo fisso scritto da noi: l'escape di "<" segue comunque la guida di Next (docs/app/guides/json-ld.md).
+const JSON_LD = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://parimetro.it/#sito",
+      url: "https://parimetro.it/",
+      name: "Parimetro",
+      inLanguage: "it",
+      description: "Entrate e spese dei comuni italiani, confrontate con gli enti simili.",
+    },
+    {
+      "@type": "Dataset",
+      "@id": "https://parimetro.it/#dati",
+      name: "Parimetro: entrate e spese di cassa dei comuni italiani",
+      description:
+        "Incassi e pagamenti di circa 7.900 comuni italiani dal 2020 al 2024 (SIOPE), per abitante e per area di spesa, con il confronto fra comuni simili, reddito IRPEF, PNRR, fondi di coesione e appalti ANAC.",
+      url: "https://parimetro.it/",
+      license: "https://creativecommons.org/licenses/by-sa/4.0/",
+      isAccessibleForFree: true,
+      inLanguage: "it",
+      temporalCoverage: "2020/2024",
+      spatialCoverage: { "@type": "Country", name: "Italia" },
+      keywords: ["bilanci comunali", "finanza locale", "SIOPE", "comuni italiani", "spesa pubblica"],
+      isBasedOn: [
+        "https://www.siope.it/",
+        "https://openbdap.rgs.mef.gov.it/",
+        "https://www.istat.it/",
+        "https://www1.finanze.gov.it/finanze/analisi_stat/",
+        "https://italiadomani.gov.it/",
+        "https://opencoesione.gov.it/",
+        "https://dati.anticorruzione.it/",
+      ],
+      distribution: [
+        { "@type": "DataDownload", encodingFormat: "application/json", contentUrl: "https://parimetro.it/dati/indice.json" },
+      ],
+      creator: { "@type": "Organization", name: "Parimetro", url: "https://parimetro.it/" },
+      measurementTechnique: "Dati di cassa SIOPE; metodo del percentile versione 2.0 (https://parimetro.it/metodo)",
+    },
+  ],
+};
+
 export default function Home() {
   const prova = provaReale();
   const pub = (f: string) => JSON.parse(readFileSync(join(process.cwd(), "public", "dati", f), "utf8"));
@@ -43,6 +88,7 @@ export default function Home() {
   return (
     <main className="min-h-dvh bg-crema px-4 pb-16 font-testo text-base leading-relaxed text-inchiostro sm:px-6">
       <div className="mx-auto max-w-4xl">
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(JSON_LD).replace(/</g, "\\u003c") }} />
         {/* Intestazione */}
         <header className="flex flex-wrap items-center justify-between gap-x-6 border-b border-[var(--color-bordo)] py-4">
           <p className="flex items-center gap-2" aria-label="Parimetro">
@@ -157,7 +203,9 @@ export default function Home() {
           <p className="mt-2">
             Codice pubblicato con licenza MIT · dati pubblicati con licenza CC BY-SA 4.0 ·{" "}
             <a className="inline-flex min-h-11 items-center font-semibold underline underline-offset-2" href="https://github.com/onciopescini/parimetro">GitHub</a> ·{" "}
-            <Link className="inline-flex min-h-11 items-center font-semibold underline underline-offset-2" href="/privacy">Privacy</Link>
+            <Link className="inline-flex min-h-11 items-center font-semibold underline underline-offset-2" href="/privacy">Privacy</Link> ·{" "}
+            <Link className="inline-flex min-h-11 items-center font-semibold underline underline-offset-2" href="/rettifiche">Correzioni</Link> ·{" "}
+            <Link className="inline-flex min-h-11 items-center font-semibold underline underline-offset-2" href="/ai">Uso dell&apos;AI</Link>
           </p>
         </footer>
       </div>

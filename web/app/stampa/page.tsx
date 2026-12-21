@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/stampa" },
   title: "Per giornalisti e redazioni · Parimetro",
   description:
     "Come citare Parimetro, come leggere i dati con cautela, dove scaricarli e a chi chiedere: il materiale per chi scrive di bilanci, appalti e PNRR dei comuni.",

@@ -4,6 +4,7 @@ import { Suspense } from "react";
 import ModuloSegnala from "./ModuloSegnala";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/segnala" },
   title: "Segnala un errore · Parimetro",
   description: "Un numero non ti torna? Dicci quale e dove si può verificare: lo controlliamo sulla fonte e lo correggiamo.",
 };
@@ -39,7 +40,8 @@ export default function Segnala() {
         <h2 className={H2}>Che cosa succede dopo</h2>
         <ul className="mt-3 list-disc space-y-2 pl-6">
           <li>Controlliamo il numero sulla fonte originale (SIOPE/BDAP, ISTAT, ANAC, MEF, Italia Domani, OpenCoesione).</li>
-          <li>Se è un nostro errore, lo correggiamo e lo diciamo. Se è un errore della fonte, lo segnaliamo alla fonte e lo scriviamo nella scheda del comune.</li>
+          <li>Rispondiamo entro 7 giorni.</li>
+          <li>Se è un nostro errore, lo correggiamo e lo annotiamo nel <Link className="font-semibold text-mirtillo underline underline-offset-2" href="/rettifiche">registro delle correzioni</Link>. Se è un errore della fonte, lo segnaliamo alla fonte e lo scriviamo nella scheda del comune.</li>
           <li>Se è una questione di metodo, rispondiamo con la spiegazione: trovi le regole in <Link className="font-semibold text-mirtillo underline underline-offset-2" href="/metodo">Come sono calcolati i numeri</Link>.</li>
         </ul>
 
