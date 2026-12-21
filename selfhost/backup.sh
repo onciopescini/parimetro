@@ -18,6 +18,10 @@
 #   TIENI        quanti dump locali tenere (predefinito: 3)
 #   BUCKET       bucket R2 (predefinito: parimetro-backup)
 #
+# Prova di ripristino (da fare dopo ogni backup importante, e almeno una volta al mese):
+#   ./prova-ripristino.sh            sull'ultimo dump locale
+#   ./prova-ripristino.sh FILE.dump  un dump riscaricato da R2 (verifica anche la copia remota)
+#
 # Ripristino in un database vuoto con PostGIS:
 #   pg_restore --no-owner -d "$DATABASE_URL" parimetro-AAAAMMGG-HHMM.dump
 # Da R2 (se il dump era diviso in parti, scaricale tutte e unisci con cat):
@@ -37,19 +41,27 @@ carica() {
   local f="$1" nome
   nome="$(basename "$f")"
   echo "=== caricamento su R2 ($BUCKET) ==="
-  local wr=(npx --prefix "$RADICE/web" wrangler r2 object put)
+  # Si lancia wrangler DENTRO web/ invece di "npx --prefix": con MSYS_NO_PATHCONV=1 (che serve a PG_DUMP_CMD
+  # via wsl da Git Bash) npm su Windows riceverebbe il percorso /c/... non convertito e fallirebbe.
+  local wr=(npx wrangler r2 object put)
+  f="$(cd "$(dirname "$f")" && pwd)/$nome"   # percorso assoluto: wrangler gira in web/
+  # Git Bash su Windows: con MSYS_NO_PATHCONV=1 il percorso /c/... arriverebbe a wrangler cosi' com'e' e non
+  # esisterebbe; cygpath lo scrive come C:/...
+  if command -v cygpath >/dev/null 2>&1; then f="$(cygpath -m "$f")"; fi
+  pushd "$RADICE/web" >/dev/null
   if [ "$(wc -c < "$f")" -le "$LIMITE" ]; then
-    "${wr[@]}" "$BUCKET/$nome" --file "$f" --remote || return 1
+    "${wr[@]}" "$BUCKET/$nome" --file "$f" --remote || { popd >/dev/null; return 1; }
   else
     local tmp
     tmp="$(mktemp -d)"
     split -b "$PARTE" -d -a 3 "$f" "$tmp/$nome.parte-"
     for p in "$tmp"/*; do
-      "${wr[@]}" "$BUCKET/$(basename "$p")" --file "$p" --remote || { rm -rf "$tmp"; return 1; }
+      "${wr[@]}" "$BUCKET/$(basename "$p")" --file "$p" --remote || { rm -rf "$tmp"; popd >/dev/null; return 1; }
     done
     rm -rf "$tmp"
     echo "(diviso in parti: per ripristinare scaricale tutte e uniscile con cat, in ordine)"
   fi
+  popd >/dev/null
   echo "✔ su R2: $BUCKET/$nome"
 }
 

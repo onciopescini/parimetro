@@ -1,0 +1,46 @@
+# Controllo di disponibilita' di parimetro.it ogni 30 minuti: home, mappa, una scheda comune, i dati e l'MCP.
+# Se un controllo fallisce il workflow fallisce e GitHub avvisa per email chi ha l'ultimo commit su questo file
+# (Settings → Notifications → Actions). Non pubblica e non cambia niente: legge soltanto.
+#
+# Attenzione: GitHub sospende i workflow programmati dopo 60 giorni senza attivita' nel repository;
+# in quel caso ricompare un avviso nella scheda Actions e basta riattivarlo.
+name: Disponibilita
+
+on:
+  schedule:
+    - cron: "*/30 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  controlla:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Pagine e dati
+        run: |
+          set -u
+          fallite=0
+          controlla() {  # controlla URL TESTO_ATTESO
+            corpo="$(curl -sS -L --max-time 20 -A "parimetro-disponibilita" -w '\n%{http_code}' "$1")" || { echo "✗ $1: nessuna risposta"; fallite=$((fallite+1)); return; }
+            codice="${corpo##*$'\n'}"
+            if [ "$codice" != "200" ]; then echo "✗ $1: HTTP $codice"; fallite=$((fallite+1)); return; fi
+            if ! grep -qF "$2" <<<"$corpo"; then echo "✗ $1: manca «$2»"; fallite=$((fallite+1)); return; fi
+            echo "✔ $1"
+          }
+          controlla https://parimetro.it/ "Parimetro"
+          controlla https://parimetro.it/mappa "Parimetro"
+          controlla https://parimetro.it/comune/campobasso-070006 "Campobasso"
+          controlla https://parimetro.it/dati/anni.json "2024"
+          controlla https://parimetro.it/llms.txt "# Parimetro"
+          [ "$fallite" = 0 ] || exit 1
+
+      - name: Server MCP
+        run: |
+          r="$(curl -sS --max-time 20 -X POST https://parimetro.it/mcp \
+                -H 'Content-Type: application/json' -H 'Accept: application/json, text/event-stream' \
+                -d '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2025-06-18","capabilities":{},"clientInfo":{"name":"disponibilita","version":"1"}}}')"
+          grep -q '"serverInfo"' <<<"$r" || { echo "✗ /mcp: risposta inattesa: ${r:0:200}"; exit 1; }
+          echo "✔ /mcp"
