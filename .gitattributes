@@ -1,0 +1,5 @@
+# Gli script girano anche in WSL e Linux: con CRLF bash si ferma ("pipefail: invalid option").
+# Vale anche su Windows con core.autocrlf=true.
+*.sh text eol=lf
+*.sql text eol=lf
+*.py text eol=lf
