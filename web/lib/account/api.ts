@@ -115,8 +115,15 @@ async function leggiJson(richiesta: Request): Promise<Record<string, unknown> | 
 
 const adesso = () => Math.floor(Date.now() / 1000);
 
-async function ipImpronta(richiesta: Request) {
-  return (await impronta(richiesta.headers.get("CF-Connecting-IP") ?? "ignoto")).slice(0, 24);
+/**
+ * Impronta dell'IP per il limite di richieste. Uno SHA-256 nudo di un IPv4 si inverte provando i 4 miliardi di
+ * indirizzi: con il segreto del sito (HMAC) e il giorno nel testo l'impronta non e' invertibile da chi legge il
+ * database e non collega le visite di giorni diversi. Senza segreto (sviluppo locale) resta lo SHA-256.
+ */
+async function ipImpronta(richiesta: Request, segreto: string | undefined, ora: number) {
+  const ip = richiesta.headers.get("CF-Connecting-IP") ?? "ignoto";
+  const giorno = Math.floor(ora / 86_400);
+  return (segreto ? await firma(`ip:${giorno}:${ip}`, segreto) : await impronta(ip)).slice(0, 24);
 }
 
 // ------------------------------------------------------------------ rotte
@@ -203,7 +210,7 @@ async function richiediLink(richiesta: Request, env: Ambiente, db: D1, url: URL,
   if (!email) return json({ errore: "Scrivi un indirizzo email valido." }, 400);
 
   if (
-    (await superaLimite(db, `ip:${await ipImpronta(richiesta)}`, LIMITE_IP_ORA, ora)) ||
+    (await superaLimite(db, `ip:${await ipImpronta(richiesta, env.SEGRETO_ACCESSO, ora)}`, LIMITE_IP_ORA, ora)) ||
     (await superaLimite(db, `email:${(await impronta(email)).slice(0, 24)}`, LIMITE_EMAIL_ORA, ora))
   ) {
     return json({ errore: "Hai chiesto molti link in poco tempo. Riprova tra un'ora." }, 429);

@@ -11,8 +11,8 @@
 # Sicurezza: gli header essenziali (nosniff, Referrer-Policy,
 # X-Frame-Options, Permissions-Policy, HSTS). Le risposte delle
 # Functions li ricevono da functions/_middleware.ts, che li mette
-# uguali. La CSP manca ancora: va calibrata sullo script del
-# beacon e sugli stili inline, prima in modalita' Report-Only.
+# uguali. La CSP e' in modalita' Report-Only (rapporti a /api/csp):
+# deve restare identica a CSP in functions/_middleware.ts.
 # ============================================================
 
 /_next/static/*
@@ -34,7 +34,8 @@
   Cache-Control: public, max-age=86400, stale-while-revalidate=604800
 
 /*
-  Strict-Transport-Security: max-age=31536000
+  Strict-Transport-Security: max-age=31536000; includeSubDomains
+  Content-Security-Policy-Report-Only: default-src 'self'; script-src 'self' 'unsafe-inline' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://*.cartocdn.com; font-src 'self' data:; connect-src 'self' https://*.cartocdn.com https://cloudflareinsights.com; worker-src 'self' blob:; child-src 'self' blob:; frame-ancestors 'self'; base-uri 'self'; form-action 'self'; object-src 'none'; report-uri /api/csp
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
   X-Frame-Options: SAMEORIGIN

@@ -76,10 +76,15 @@ function jevOpzioni(env: Env) {
 }
 
 export async function onRequestPost({ request, env }: Ctx): Promise<Response> {
-  // Solo dal nostro stesso sito: la chiave non deve servire a pagine altrui
+  // Solo dal nostro stesso sito: la chiave non deve servire a pagine altrui, ne' a script senza browser.
+  // I browser mandano sempre Origin con una POST; in sua assenza vale Sec-Fetch-Site. Senza nessuno dei due
+  // (curl, bot) si rifiuta: chi vuole i dati da programma ha /mcp e i JSON pubblici.
   // (Un Origin malformato, compreso "null", non deve far cadere la funzione: e' un'origine non consentita.)
   const origin = request.headers.get("Origin");
-  if (origin && hostDi(origin) !== new URL(request.url).host) {
+  const stessoSito = origin
+    ? hostDi(origin) === new URL(request.url).host
+    : request.headers.get("Sec-Fetch-Site") === "same-origin";
+  if (!stessoSito) {
     return json({ errore: "Origine non consentita." }, 403);
   }
   if (!env.OPENROUTER_API_KEY && !env.JEV_API_KEY) {

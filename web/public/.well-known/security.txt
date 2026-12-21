@@ -1,0 +1,7 @@
+# Segnalazioni di sicurezza per parimetro.it. Procedura completa: SECURITY.md nel repository.
+Contact: mailto:privacy@parimetro.it
+Contact: https://github.com/onciopescini/parimetro/security/advisories/new
+Expires: 2027-12-31T23:00:00.000Z
+Preferred-Languages: it, en
+Canonical: https://parimetro.it/.well-known/security.txt
+Policy: https://github.com/onciopescini/parimetro/blob/main/SECURITY.md

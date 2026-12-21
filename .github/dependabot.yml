@@ -1,0 +1,28 @@
+# Aggiornamenti delle dipendenze proposti come pull request, una volta a settimana.
+# Le correzioni di sicurezza arrivano comunque subito (Dependabot security updates, dal pannello del repository).
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /web
+    schedule:
+      interval: weekly
+      day: monday
+    open-pull-requests-limit: 5
+    groups:
+      # Le minori e le patch insieme, in una sola pull request
+      minori:
+        update-types: [minor, patch]
+    ignore:
+      # react e react-dom sono fissati a una versione esatta in package.json: si aggiornano a mano
+      - dependency-name: react
+      - dependency-name: react-dom
+  - package-ecosystem: pip
+    directory: /etl
+    schedule:
+      interval: weekly
+      day: monday
+    open-pull-requests-limit: 3
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly

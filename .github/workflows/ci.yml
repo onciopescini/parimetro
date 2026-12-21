@@ -20,6 +20,9 @@ jobs:
           cache: npm
           cache-dependency-path: web/package-lock.json
       - run: npm ci
+      # Le dipendenze del sito pubblicato non devono avere vulnerabilita' alte o critiche
+      # (le moderate senza correzione sono annotate nel commit che le ha lasciate).
+      - run: npm audit --omit=dev --audit-level=high
       # Il sito statico si costruisce sui file di public/dati/ (esportati
       # dall'ETL, non versionati): in CI bastano le fixture finte, con la
       # stessa forma e gli stessi percorsi.
