@@ -42,8 +42,8 @@ export interface DatiCard {
 }
 
 // ---------------------------------------------------------------- formati (it-IT, come il resto del sito)
-const nf = new Intl.NumberFormat("it-IT", { maximumFractionDigits: 0 });
-const nf1 = new Intl.NumberFormat("it-IT", { maximumFractionDigits: 1 });
+const nf = new Intl.NumberFormat("it-IT", { useGrouping: "always", maximumFractionDigits: 0 });
+const nf1 = new Intl.NumberFormat("it-IT", { useGrouping: "always", maximumFractionDigits: 1 });
 export const euro = (v: number) => `${nf.format(Math.round(v))} €`;
 export const percento = (v: number) => `${nf1.format(v)}%`;
 export const milioni = (v: number) => `${nf1.format(v / 1e6)} M€`;

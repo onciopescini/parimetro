@@ -11,7 +11,7 @@ interface Ctx {
   params: { istat?: string | string[] };
 }
 
-const euro = (n: number) => `${Math.round(n).toLocaleString("it-IT")} €`;
+const euro = (n: number) => `${Math.round(n).toLocaleString("it-IT", { useGrouping: "always" })} €`;
 
 async function font(assets: Assets, origine: string, file: string): Promise<ArrayBuffer> {
   const r = await assets.fetch(new Request(`${origine}/fonts/${file}`));
@@ -59,7 +59,7 @@ export const onRequest = async ({ request, env, params }: Ctx): Promise<Response
         d({ fontSize: 34, fontWeight: 700, color: "#3D3A8C" }, "Parimetro"),
         d({ flexDirection: "column" }, [
           d({ fontFamily: "Fraunces", fontSize: v.name.length > 18 ? 84 : 108, color: "#1B1A2E", lineHeight: 1.05 }, v.name),
-          ...(generica ? [] : [d({ fontSize: 34, color: "#6B6880", marginTop: 12 }, `${v.province} - ${v.region} - ${v.population.toLocaleString("it-IT")} abitanti`)]),
+          ...(generica ? [] : [d({ fontSize: 34, color: "#6B6880", marginTop: 12 }, `${v.province} - ${v.region} - ${v.population.toLocaleString("it-IT", { useGrouping: "always" })} abitanti`)]),
         ]),
         d({}, numeri),
         d({ fontSize: 26, color: "#6B6880" }, "parimetro.it - dati ufficiali SIOPE e ISTAT, dati di cassa"),

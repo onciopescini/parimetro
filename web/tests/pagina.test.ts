@@ -68,9 +68,9 @@ describe("pagina di un comune", () => {
   const p = paginaComune(VOCE, DATI, O);
 
   it("ha titolo, descrizione e indirizzo canonico propri del comune", () => {
-    expect(p.title).toContain("Comune di Campobasso (Campobasso)");
+    expect(p.title).toContain("Comune di Campobasso: entrate e spese di cassa");
     expect(p.description).toContain("Molise");
-    expect(p.description).toContain("1751 €");
+    expect(p.description).toContain("1.751 €");
     expect(p.html).toContain(`<link rel="canonical" href="${O}/comune/campobasso-070006">`);
     expect(p.html).toContain('<html lang="it">');
   });
@@ -82,7 +82,7 @@ describe("pagina di un comune", () => {
 
   it("dice i numeri con il contesto dei comuni simili", () => {
     expect(p.html).toContain("47.418 abitanti");
-    expect(p.html).toContain("è più alta della mediana dei comuni simili (1123 €)");
+    expect(p.html).toContain("è più alta della mediana dei comuni simili (1.123 €)");
     expect(p.html).toContain("Supera la spesa del 91% dei 414 comuni");
     expect(p.html).toContain("dati di cassa");
   });
@@ -265,7 +265,7 @@ describe("le funzioni", () => {
     expect(r.status).toBe(200);
     expect(r.headers.get("Content-Type")).toContain("text/html");
     expect(r.headers.get("Cache-Control")).toContain("s-maxage");
-    expect(await r.text()).toContain("Bilancio del Comune di Campobasso");
+    expect(await r.text()).toContain("Comune di Campobasso: entrate e spese di cassa");
   });
   it("un nome sbagliato nell'indirizzo rimanda a quello vero (301)", async () => {
     const r = await serviComune(req("/comune/boh-070006"), assets, "boh-070006");

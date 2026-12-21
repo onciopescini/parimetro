@@ -9,14 +9,18 @@
   --color-lilla: #b8a1ff;
   --color-cielo: #8fd3ff;
   --color-pesca: #ffb88a;
-  --color-sabbia: #cfc6b3;
+  /* Tono "strumento" (dicembre 2026): fondi neutri e freddi al posto di crema/carta calde.
+     I nomi restano per non toccare centinaia di classi; i colori accesi (limone, menta, pomodoro...)
+     restano per i dati e per le card social, non per l'interfaccia. */
+  --color-sabbia: #d4d8df;
   --color-inchiostro: #1b1a2e;
-  --color-crema: #fff6e5;
-  --color-carta: #fffdf8;
-  --color-grigio: #5a5873;
-  /* Il bordo caldo su carta/crema: e' quasi ovunque, da qui il token (era scritto a mano in 111 punti) */
-  --color-bordo: #e8dec8;
-  --font-display: var(--f-display), Georgia, serif;
+  --color-crema: #f4f5f7;
+  --color-carta: #ffffff;
+  --color-grigio: #555a6b;
+  /* Il bordo su carta/crema: e' quasi ovunque, da qui il token (era scritto a mano in 111 punti) */
+  --color-bordo: #dfe2e8;
+  /* Titoli e cifre con lo stesso sans del testo: Fraunces resta solo nelle card (il canvas legge --f-display) */
+  --font-display: var(--f-testo), system-ui, sans-serif;
   --font-testo: var(--f-testo), system-ui, sans-serif;
   --font-codice: var(--f-codice), ui-monospace, monospace;
 }
@@ -29,6 +33,8 @@ body {
   background: var(--color-carta);
   color: var(--color-inchiostro);
   font-family: var(--font-testo);
+  /* Cifre della stessa larghezza: le colonne di numeri si allineano e si confrontano a colpo d'occhio */
+  font-variant-numeric: tabular-nums;
 }
 
 /* Chi naviga da tastiera deve vedere sempre dov'e': un solo anello per tutto il sito.

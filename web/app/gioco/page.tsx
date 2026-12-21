@@ -99,7 +99,7 @@ export default function Gioco() {
               Quanto spende {q.nome} per abitante nel 2024?
             </h2>
             <p className="mt-2 text-base text-grigio">
-              {q.provincia} · {q.abitanti.toLocaleString("it-IT")} abitanti
+              {q.provincia} · {q.abitanti.toLocaleString("it-IT", { useGrouping: "always" })} abitanti
             </p>
 
             <div className="mt-6 grid grid-cols-2 gap-3">

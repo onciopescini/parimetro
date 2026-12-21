@@ -5,10 +5,7 @@ import { useState } from "react";
 const CLASSE_LINK =
   "inline-flex min-h-12 items-center justify-center rounded-full border border-[var(--color-bordo)] bg-carta px-5 text-sm font-semibold text-inchiostro transition hover:bg-sabbia/30";
 
-const CLASSE_LINK_COMPATTO =
-  "inline-flex min-h-11 items-center justify-center rounded-full border border-[var(--color-bordo)] bg-carta px-3 text-sm font-semibold text-inchiostro transition hover:bg-sabbia/30";
-
-/** Condivisione: il foglio nativo del telefono quando c'e', altrimenti copia negli appunti. Accanto, WhatsApp e Telegram. */
+/** Condivisione: il foglio nativo del telefono quando c'e', altrimenti copia negli appunti. Accanto, WhatsApp e Telegram (non nella versione compatta). */
 export default function Condividi({
   testo,
   url,
@@ -48,18 +45,20 @@ export default function Condividi({
         onClick={condividi}
         className={
           compatto
-            ? "inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-mirtillo px-5 text-sm font-semibold text-white shadow-[0_4px_0_var(--color-inchiostro)] transition active:translate-y-0.5 active:shadow-none"
+            ? "inline-flex min-h-11 items-center justify-center gap-2 rounded-md border border-[var(--color-bordo)] bg-carta px-4 text-sm font-semibold text-inchiostro transition hover:bg-sabbia/30"
             : "inline-flex min-h-14 items-center justify-center gap-2 rounded-full bg-mirtillo px-7 text-lg font-semibold text-white shadow-[0_4px_0_var(--color-inchiostro)] transition active:translate-y-0.5 active:shadow-none"
         }
       >
         {copiato ? "Copiato negli appunti" : etichetta}
       </button>
-      <span className="inline-flex gap-2">
+      {/* Nella versione compatta (la scheda sulla mappa) basta il foglio di condivisione del sistema */}
+      {!compatto && (
+        <span className="inline-flex gap-2">
         <a
           href={`https://wa.me/?text=${messaggio}`}
           target="_blank"
           rel="noopener noreferrer"
-          className={compatto ? CLASSE_LINK_COMPATTO : CLASSE_LINK}
+          className={CLASSE_LINK}
         >
           WhatsApp
         </a>
@@ -67,11 +66,12 @@ export default function Condividi({
           href={`https://t.me/share/url?url=${encodeURIComponent(url)}&text=${encodeURIComponent(testo)}`}
           target="_blank"
           rel="noopener noreferrer"
-          className={compatto ? CLASSE_LINK_COMPATTO : CLASSE_LINK}
+          className={CLASSE_LINK}
         >
           Telegram
         </a>
       </span>
+      )}
     </span>
   );
 }

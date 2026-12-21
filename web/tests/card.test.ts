@@ -95,13 +95,13 @@ describe("spesa concentrata", () => {
 describe("tre numeri", () => {
   it("spesa con il confronto, PNRR e gare", () => {
     const n = treNumeri(DATI)!;
-    expect(n.map((x) => x.valore)).toEqual(["1751 €", "47,6 M€", "45,5%"]);
-    expect(n[0].confronto).toBe("628 € più dei comuni simili (1123 €)");
-    expect(n[1].confronto).toBe("1005 € per abitante");
+    expect(n.map((x) => x.valore)).toEqual(["1.751 €", "47,6 M€", "45,5%"]);
+    expect(n[0].confronto).toBe("628 € più dei comuni simili (1.123 €)");
+    expect(n[1].confronto).toBe("1.005 € per abitante");
     expect(n[2].confronto).toBe("nei comuni simili: 25% (2025)");
   });
   it("in linea quando la differenza è sotto il 3%", () => {
-    expect(treNumeri({ ...DATI, spesaPc: 1130 })![0].confronto).toBe("in linea con i comuni simili (1123 €)");
+    expect(treNumeri({ ...DATI, spesaPc: 1130 })![0].confronto).toBe("in linea con i comuni simili (1.123 €)");
   });
   it("ripiega sugli appalti senza gara", () => {
     const senzaGare = {
@@ -274,8 +274,8 @@ describe("disegno", () => {
     disegna(ctx, cont, AMB);
     const tutto = testi.join(" ");
     expect(tutto).toContain("Campobasso spende più dei comuni come lui.");
-    expect(tutto).toContain("1751 €");
-    expect(tutto).toContain("1123 €");
+    expect(tutto).toContain("1.751 €");
+    expect(tutto).toContain("1.123 €");
     expect(tutto).toContain("+628 €");
     // in senso opposto il segno è un vero meno
     const meno = costruisci({ ...DATI, spesaPc: 900 }).confronto;

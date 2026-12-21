@@ -77,8 +77,8 @@ export function istatDaSlug(slug: string): string | null {
 export const esc = (s: unknown): string =>
   String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]!);
 
-const nf = new Intl.NumberFormat("it-IT", { maximumFractionDigits: 0 });
-const nf1 = new Intl.NumberFormat("it-IT", { maximumFractionDigits: 1 });
+const nf = new Intl.NumberFormat("it-IT", { useGrouping: "always", maximumFractionDigits: 0 });
+const nf1 = new Intl.NumberFormat("it-IT", { useGrouping: "always", maximumFractionDigits: 1 });
 const n0 = (v: number | null | undefined) => (v == null || !Number.isFinite(v) ? "n.d." : nf.format(v));
 const eur = (v: number | null | undefined) => (v == null || !Number.isFinite(v) ? "n.d." : `${nf.format(v)} €`);
 const pct = (v: number | null | undefined) => (v == null || !Number.isFinite(v) ? "n.d." : `${nf1.format(v)}%`);
@@ -113,44 +113,38 @@ export const SEGNO =
   '<rect x="10" y="15" width="20" height="8" rx="4" fill="#FFF6E5"/><rect x="10" y="26" width="29" height="8" rx="4" fill="#FFD23F"/></svg>';
 
 /**
- * I caratteri stanno sul nostro sito (public/fonts, licenza OFL): nessuna richiesta a terzi. Fondo crema, titoli in
- * Fraunces morbida, forme tonde. In modalita' scura si inverte, senza cambiare voce.
+ * I caratteri stanno sul nostro sito (public/fonts, licenza OFL): nessuna richiesta a terzi. Tono da strumento:
+ * fondo neutro, tutto in Figtree, cifre tabellari, niente animazioni. In modalita' scura si inverte, senza cambiare voce.
  */
 export const STILE = `
-@font-face{font-family:"Fraunces";src:url(/fonts/fraunces-morbida-latin.woff2) format("woff2");font-weight:100 900;font-display:swap}
 @font-face{font-family:"Figtree";src:url(/fonts/figtree-latin.woff2) format("woff2");font-weight:400 700;font-display:swap}
-:root{--fg:#1B1A2E;--bg:#FFF6E5;--carta:#FFFDF8;--mut:#5A5873;--line:#E8DEC8;--link:#3B3BD6;--acc:#FFD23F}
-@media (prefers-color-scheme:dark){:root{--fg:#FFF6E5;--bg:#1B1A2E;--carta:#26243F;--mut:#B9B5D6;--line:#3A3860;--link:#B8A1FF}}
-body{margin:0;background:var(--bg);color:var(--fg);font:18px/1.65 Figtree,system-ui,sans-serif}
+:root{--fg:#1B1A2E;--bg:#F4F5F7;--carta:#FFFFFF;--mut:#555A6B;--line:#DFE2E8;--link:#3B3BD6;--acc:#3B3BD6}
+@media (prefers-color-scheme:dark){:root{--fg:#FFF6E5;--bg:#1B1A2E;--carta:#26243F;--mut:#B9B5D6;--line:#3A3860;--link:#B8A1FF;--acc:#B8A1FF}}
+body{margin:0;background:var(--bg);color:var(--fg);font:18px/1.65 Figtree,system-ui,sans-serif;font-variant-numeric:tabular-nums}
 main,header,footer{max-width:46rem;margin:0 auto;padding:0 1.25rem}
 header{padding-top:.6rem;display:flex;justify-content:space-between;align-items:center;font-weight:600}header a{display:inline-flex;align-items:center;min-height:44px}
-a{color:var(--link);text-underline-offset:3px}.marchio{display:flex;align-items:center;gap:.6rem;color:var(--fg);text-decoration:none;font:700 1.5rem/1 Fraunces,Georgia,serif;letter-spacing:-.02em}
-h1,h2{font-family:Fraunces,Georgia,serif;font-weight:700;letter-spacing:-.02em}
-h1{font-size:2.5rem;line-height:1.05;margin:1.4rem 0}h2{font-size:1.65rem;line-height:1.15;margin:2.6rem 0 .6rem}
-table{border-collapse:collapse;width:100%;font-size:1rem;margin:1rem 0;background:var(--carta);border-radius:20px;overflow:hidden}
+a{color:var(--link);text-underline-offset:3px}.marchio{display:flex;align-items:center;gap:.6rem;color:var(--fg);text-decoration:none;font:700 1.4rem/1 Figtree,system-ui,sans-serif;letter-spacing:-.01em}
+h1,h2{font-family:Figtree,system-ui,sans-serif;font-weight:700;letter-spacing:-.01em}
+h1{font-size:2rem;line-height:1.15;margin:1.4rem 0}h2{font-size:1.45rem;line-height:1.15;margin:2.6rem 0 .6rem}
+table{border-collapse:collapse;width:100%;font-size:1rem;margin:1rem 0;background:var(--carta);border:1px solid var(--line)}
 caption{text-align:left;color:var(--mut);padding:.2rem .2rem .5rem;font-size:.92rem}
 th,td{border-bottom:1px solid var(--line);padding:.55rem .8rem;text-align:right}th[scope=row],thead th:first-child{text-align:left}
 thead th{color:var(--mut);font-size:.82rem;text-transform:uppercase;letter-spacing:.05em}
-.avviso{background:var(--acc);color:#1B1A2E;padding:.8rem 1.1rem;border-radius:22px}
+.avviso{background:var(--carta);border-left:4px solid var(--acc);padding:.8rem 1.1rem}
 .nota{color:var(--mut);font-size:.92rem}
 .barre{margin:1rem 0 1.4rem}.riga-barra{margin:.7rem 0}
-.etichetta{display:flex;justify-content:space-between;gap:1rem;font-size:1rem}.etichetta b{font-family:Fraunces,Georgia,serif;font-weight:700}
-.pista{height:1.1rem;border-radius:99px;background:var(--line);overflow:hidden;margin-top:.35rem}
-.riempi{height:100%;width:var(--w);border-radius:99px}
-.riempi.comune{background:var(--link)}.riempi.mediana{background:#CFC6B3}
-@supports (animation-timeline:view()){
-  @keyframes cresce{from{width:0}to{width:var(--w)}}
-  .riempi{animation:cresce linear both;animation-timeline:view();animation-range:entry 0% cover 45%}
-}
-@media (prefers-reduced-motion:reduce){.riempi{animation:none!important}}
-.breve,.avvertenze,.parole{border-radius:24px;padding:1rem 1.25rem;margin:1.2rem 0}
+.etichetta{display:flex;justify-content:space-between;gap:1rem;font-size:1rem}.etichetta b{font-weight:700}
+.pista{height:.75rem;border-radius:2px;background:var(--line);overflow:hidden;margin-top:.35rem}
+.riempi{height:100%;width:var(--w);border-radius:2px}
+.riempi.comune{background:var(--link)}.riempi.mediana{background:#9AA0AE}
+.breve,.avvertenze,.parole{border-radius:6px;padding:1rem 1.25rem;margin:1.2rem 0}
 .breve{background:var(--carta);border:1px solid var(--line)}.breve ul{margin:.4rem 0 0;padding-left:1.2rem}.breve li{margin:.35rem 0}
-.avvertenze{background:var(--acc);color:#1B1A2E}.avvertenze h2,.breve h2,.parole h2{margin:.2rem 0 .4rem;font-size:1.3rem}
+.avvertenze{background:var(--carta);border:1px solid var(--line);border-left:4px solid var(--acc)}.avvertenze h2,.breve h2,.parole h2{margin:.2rem 0 .4rem;font-size:1.3rem}
 .avvertenze ul{margin:0;padding-left:1.2rem}.avvertenze li{margin:.3rem 0}
 .faq dt{font-weight:700;margin-top:.8rem}.faq dd{margin:.2rem 0 0}
 .simili ul{margin:.4rem 0 0;padding-left:1.2rem}.simili li{margin:.3rem 0}
 .parole dt{font-weight:700;margin-top:.7rem}.parole dd{margin:.15rem 0 0;color:var(--mut)}
-.cta{display:inline-block;margin:.4rem 0 1rem;padding:.8rem 1.5rem;border-radius:99px;background:var(--link);color:#fff;text-decoration:none;font-weight:700}
+.cta{display:inline-block;margin:.4rem 0 1rem;padding:.8rem 1.5rem;border-radius:6px;background:var(--link);color:#fff;text-decoration:none;font-weight:700}
 @media (prefers-color-scheme:dark){.cta{color:#1B1A2E}}
 footer{padding-bottom:3.5rem;color:var(--mut);font-size:.92rem}
 `;
@@ -162,7 +156,7 @@ const PAROLE: [string, string][] = [
   ["Per abitante", "Il totale diviso per il numero di abitanti: permette di confrontare comuni di dimensioni diverse."],
   ["Comuni simili", "I comuni della stessa fascia di popolazione (per esempio da 5.000 a 20.000 abitanti)."],
   ["Mediana", "Il valore al centro: metà dei comuni simili sta sopra e metà sotto. Non è influenzata da pochi casi molto diversi."],
-  ["Rango", "La posizione del comune nella sua fascia, da 0 a 100, su un indicatore di salute finanziaria (autonomia e saldo di gestione). Non è una pagella dell'amministrazione."],
+  ["Percentile", "La posizione del comune nella sua fascia, da 0 a 100, su un indicatore di salute finanziaria (autonomia e saldo di gestione). Non è una pagella dell'amministrazione."],
   ["Autonomia finanziaria", "La quota delle entrate correnti che il comune raccoglie da sé (tributi ed entrate proprie), invece di riceverla da altri enti."],
   ["Spesa concentrata", "Una sola voce supera il 40% della spesa dell'anno, di solito un investimento isolato. Il pro capite di quell'anno non è confrontabile."],
   ["Non attribuibile", "Le spese che il codice del bilancio non permette di assegnare con sicurezza a un'area."],
@@ -207,7 +201,8 @@ export function paginaComune(v: VoceComune, d: DatiComune, origine: string, comu
     if (simili?.expenditure_pc != null) spesaFrase += `, contro una mediana di ${eur(simili.expenditure_pc)} dei comuni simili`;
     spesaFrase += ".";
   }
-  const title = `Bilancio del Comune di ${v.name} (${v.province}): entrate e spese per abitante | Parimetro`;
+  const prov = v.province && v.province !== v.name ? ` (${v.province})` : "";
+  const title = `Comune di ${v.name}${prov}: entrate e spese di cassa per abitante | Parimetro`;
   const description =
     `${v.name} (${v.region}), ${n0(v.population)} abitanti. ${spesaFrase} Entrate, spesa per categoria, reddito dei residenti, ` +
     `PNRR e appalti, confrontati con i comuni della stessa fascia.`.replace(/\s+/g, " ");
@@ -231,9 +226,9 @@ export function paginaComune(v: VoceComune, d: DatiComune, origine: string, comu
     if (punti.length) sezioni.push(`<section class="breve"><h2>In breve</h2><ul>${punti.map((x) => `<li>${x}</li>`).join("")}</ul></section>`);
     sezioni.push(
       `<aside class="avvertenze"><h2>Prima di leggere</h2><ul>` +
-        "<li>Sono dati di cassa: incassi e pagamenti effettivi. Un anno può sembrare diverso da quello che ti aspetti.</li>" +
+        "<li>Sono dati di cassa (incassi e pagamenti SIOPE), non accertamenti e impegni del rendiconto.</li>" +
         "<li>Il confronto è con i comuni della stessa fascia di popolazione. Non è un giudizio sull'amministrazione.</li>" +
-        "<li>Il rango è una posizione da 0 a 100, non una pagella.</li>" +
+        "<li>Il percentile è una posizione da 0 a 100 nella fascia, non un giudizio.</li>" +
         `</ul></aside>`,
     );
   }
@@ -513,8 +508,8 @@ export function paginaComune(v: VoceComune, d: DatiComune, origine: string, comu
 <body>
 <header><a class="marchio" href="${esc(origine)}/">${SEGNO}<span>Parimetro</span></a><a href="${esc(origine)}/comuni">Tutti i comuni</a><a href="${esc(origine)}/metodo">Metodo</a></header>
 <main>
-<h1>Bilancio del Comune di ${esc(v.name)} (${esc(v.province)}): entrate e spese per abitante</h1>
-<a class="cta" href="${esc(mappa)}">Apri nella mappa 3D interattiva</a>
+<h1>Comune di ${esc(v.name)}${esc(prov)}: entrate e spese di cassa per abitante</h1>
+<a class="cta" href="${esc(mappa)}">Apri sulla mappa</a>
 ${sezioni.length ? sezioni.join("\n") : `<p>Per questo comune non ci sono ancora dati di bilancio nella banca dati.</p>`}
 </main>
 <footer>

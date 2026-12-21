@@ -53,19 +53,19 @@ export function fasciaDaDomanda(domanda: string): { fascia: string | null; senza
     const [a, b] = [Number(tra[1]), Number(tra[2])];
     const i = SOGLIE.indexOf(a);
     if (i >= 0 && SOGLIE[i + 1] === b) return { fascia: FASCE[i + 1], senzaFascia: null };
-    return { fascia: null, senzaFascia: `tra ${a.toLocaleString("it-IT")} e ${b.toLocaleString("it-IT")} abitanti` };
+    return { fascia: null, senzaFascia: `tra ${a.toLocaleString("it-IT", { useGrouping: "always" })} e ${b.toLocaleString("it-IT", { useGrouping: "always" })} abitanti` };
   }
   const sopra = t.match(/\b(?:oltre|sopra|piu di|superiori a|maggiori di)(?:\s+(?:i|gli))?\s+(\d{3,6})/);
   if (sopra) {
     const n = Number(sopra[1]);
     return n === 250000 ? { fascia: FASCE[5], senzaFascia: null }
-      : { fascia: null, senzaFascia: `oltre ${n.toLocaleString("it-IT")} abitanti` };
+      : { fascia: null, senzaFascia: `oltre ${n.toLocaleString("it-IT", { useGrouping: "always" })} abitanti` };
   }
   const sotto = t.match(/\b(?:sotto|meno di|inferiori a|minori di)(?:\s+(?:i|gli))?\s+(\d{3,6})/);
   if (sotto) {
     const n = Number(sotto[1]);
     return n === 1000 ? { fascia: FASCE[0], senzaFascia: null }
-      : { fascia: null, senzaFascia: `sotto ${n.toLocaleString("it-IT")} abitanti` };
+      : { fascia: null, senzaFascia: `sotto ${n.toLocaleString("it-IT", { useGrouping: "always" })} abitanti` };
   }
   return nessuna;
 }

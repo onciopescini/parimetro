@@ -7,7 +7,7 @@
 export const eur = (v: number | null | undefined, compact = false) =>
   v == null
     ? "—"
-    : new Intl.NumberFormat("it-IT", {
+    : new Intl.NumberFormat("it-IT", { useGrouping: "always",
         style: "currency",
         currency: "EUR",
         notation: compact ? "compact" : "standard",
@@ -18,7 +18,7 @@ export const eur = (v: number | null | undefined, compact = false) =>
 export const eurBreve = (v: number | null | undefined) =>
   v == null
     ? "—"
-    : new Intl.NumberFormat("it-IT", {
+    : new Intl.NumberFormat("it-IT", { useGrouping: "always",
         style: "currency",
         currency: "EUR",
         notation: "compact",
@@ -26,4 +26,4 @@ export const eurBreve = (v: number | null | undefined) =>
       }).format(v);
 
 export const num = (v: number | null | undefined) =>
-  v == null ? "—" : new Intl.NumberFormat("it-IT").format(v);
+  v == null ? "—" : new Intl.NumberFormat("it-IT", { useGrouping: "always" }).format(v);

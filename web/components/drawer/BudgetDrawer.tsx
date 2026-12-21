@@ -132,10 +132,6 @@ interface BudgetDrawerProps {
 
 type Tab = "quadro" | "spese" | "opere" | "appalti" | "notizie" | "grafici" | "debito";
 
-// Il rango e' una pillola piena (testo scuro su colore chiaro: sempre leggibile)
-const fhiPill = (v: number | null | undefined) =>
-  v == null ? "bg-sabbia" : v >= 70 ? "bg-menta" : v >= 40 ? "bg-limone" : "bg-pesca";
-
 // ---------------------------------------------------------- //
 // Componente principale
 // ---------------------------------------------------------- //
@@ -336,10 +332,11 @@ export default function BudgetDrawer({
                     ? `Posizione fra i ${num(peerAvg.n)} comuni della fascia ${peerAvg.fascia}: meglio del ${current.fhi ?? "—"}% di loro, su autonomia finanziaria e saldo di gestione (al netto dei prestiti).`
                     : "Posizione del comune fra quelli della sua fascia demografica (0-100)."
                 }
-                className={`rounded-2xl px-3 py-1.5 text-center text-inchiostro ${fhiPill(current.fhi)}`}
+                // Neutro di proposito: un colore da semaforo farebbe leggere la posizione come un voto
+                className="rounded-md border border-[var(--color-bordo)] bg-carta px-3 py-1.5 text-center text-inchiostro"
               >
-                <div className="font-display text-xl font-bold leading-none">{current.fhi ?? "—"}</div>
-                <div className="text-xs uppercase tracking-wider">Rango</div>
+                <div className="font-display text-xl font-bold leading-none">{current.fhi != null ? `${current.fhi}°` : "—"}</div>
+                <div className="text-xs text-grigio">percentile</div>
               </div>
               <button
                 onClick={onClose}
@@ -358,7 +355,7 @@ export default function BudgetDrawer({
                     else await account.salva(data.istat, data.name, data.history.length ? data.history[data.history.length - 1].year : null);
                   }}
                   aria-pressed={acc.comuni.some((c) => c.istat === data.istat)}
-                  className="inline-flex min-h-12 items-center gap-2 rounded-full border border-[var(--color-bordo)] bg-carta px-5 text-sm font-semibold text-inchiostro transition hover:bg-sabbia/30"
+                  className="inline-flex min-h-11 items-center gap-2 rounded-md border border-[var(--color-bordo)] bg-carta px-4 text-sm font-semibold text-inchiostro transition hover:bg-sabbia/30"
                 >
                   <Star size={16} className={acc.comuni.some((c) => c.istat === data.istat) ? "fill-limone text-inchiostro" : ""} aria-hidden />
                   {acc.comuni.some((c) => c.istat === data.istat) ? "Salvato" : "Salva il comune"}
@@ -367,12 +364,12 @@ export default function BudgetDrawer({
               {datiCard && (
                 <button
                   onClick={() => setCreaCard(true)}
-                  className="inline-flex min-h-12 items-center gap-2 rounded-full bg-limone px-5 text-sm font-semibold text-inchiostro shadow-[0_4px_0_var(--color-inchiostro)] transition hover:brightness-95 active:translate-y-0.5 active:shadow-none"
+                  className="inline-flex min-h-11 items-center gap-2 rounded-md border border-[var(--color-bordo)] bg-carta px-4 text-sm font-semibold text-inchiostro transition hover:bg-sabbia/30"
                 >
                   <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                     <path d="M12 3v12M7 10l5 5 5-5M5 21h14" />
                   </svg>
-                  Crea la card
+                  Immagine da condividere
                 </button>
               )}
               <div>
@@ -396,7 +393,7 @@ export default function BudgetDrawer({
                 ["appalti", "Appalti"],
                 ...(notizie ? ([["notizie", "Notizie"]] as [Tab, string][]) : []),
                 ["grafici", "Grafici"],
-                ["debito", haDebito ? "Debito & Alert" : "Alert"],
+                ["debito", haDebito ? "Debito e avvisi" : "Avvisi"],
               ] as [Tab, string][]
             ).map(([id, label]) => (
               <button
@@ -475,7 +472,7 @@ export default function BudgetDrawer({
                   ) : (
                     <KpiCard
                       label="Autonomia finanziaria"
-                      value={current.autonomia == null ? "—" : `${current.autonomia}%`}
+                      value={current.autonomia == null ? "—" : `${num(Number(current.autonomia))}%`}
                       diff={null}
                     />
                   )}

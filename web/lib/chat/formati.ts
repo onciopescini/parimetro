@@ -1,7 +1,7 @@
 // Formattazione italiana dei numeri. E' l'unico punto in cui un valore diventa testo:
 // il modello AI non lo fa mai.
-const nf0 = new Intl.NumberFormat("it-IT", { maximumFractionDigits: 0 });
-const nf1 = new Intl.NumberFormat("it-IT", { maximumFractionDigits: 1 });
+const nf0 = new Intl.NumberFormat("it-IT", { useGrouping: "always", maximumFractionDigits: 0 });
+const nf1 = new Intl.NumberFormat("it-IT", { useGrouping: "always", maximumFractionDigits: 1 });
 
 const n = (v: unknown): number | null => {
   if (v == null || v === "") return null;

@@ -322,8 +322,8 @@ describe("reddito IRPEF nella chat", () => {
     const r = await eseguiIntento({ tipo: "storico_comune", comune: "Roma", metrica: "reddito_medio" }, leggi);
     expect(r.colonne[0].label).toBe("Anno d'imposta");
     expect(r.righe).toEqual([
-      { anno: "2023", valore: "20.000 €", contribuenti: "1400" },
-      { anno: "2024", valore: "22.000 €", contribuenti: "1400" },
+      { anno: "2023", valore: "20.000 €", contribuenti: "1.400" },
+      { anno: "2024", valore: "22.000 €", contribuenti: "1.400" },
     ]);
   });
   it("pochi contribuenti: lo dice (la media di un paese da 50 dichiaranti e' instabile)", async () => {

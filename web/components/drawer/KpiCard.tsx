@@ -1,7 +1,8 @@
 "use client";
 
-// Una cella KPI del quadro: valore grande e pillola del confronto in %.
-// invert=true → un valore SOTTO la media è positivo (spesa, debito).
+// Una cella KPI del quadro: valore grande e scostamento in %, con il segno.
+// Lo scostamento e' neutro (niente verde/rosso): spendere piu' dei simili non e' di per se' ne' bene ne' male.
+// `invert` resta nella firma per chi lo passa, ma non colora piu' nulla.
 
 import { TrendingDown, TrendingUp } from "lucide-react";
 
@@ -10,7 +11,6 @@ export default function KpiCard({
   value,
   diff,
   baseline = "vs media nazionale",
-  invert = false,
 }: {
   label: string;
   value: string;
@@ -19,19 +19,17 @@ export default function KpiCard({
   baseline?: string;
   invert?: boolean;
 }) {
-  const good = diff != null && (invert ? diff < 0 : diff > 0);
+  const pct = (x: number) => new Intl.NumberFormat("it-IT", { maximumFractionDigits: 1, minimumFractionDigits: 1 }).format(x);
   return (
-    <div className="rounded-3xl border border-[var(--color-bordo)] bg-carta p-4">
+    <div className="rounded-lg border border-[var(--color-bordo)] bg-carta p-4">
       <div className="text-xs uppercase tracking-wide text-grigio">{label}</div>
       <div className="mt-1 font-display text-2xl font-semibold text-inchiostro">{value}</div>
       {diff != null && (
         <div
-          className={`mt-2 inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-xs font-medium text-inchiostro ${
-            good ? "bg-menta/40" : "bg-pesca/60"
-          }`}
+          className="mt-2 inline-flex items-center gap-1 rounded-sm bg-crema px-2 py-0.5 text-xs font-medium text-inchiostro"
         >
           {diff >= 0 ? <TrendingUp size={12} /> : <TrendingDown size={12} />}
-          {Math.abs(diff).toFixed(1)}% {baseline}
+          {diff >= 0 ? "+" : "−"}{pct(Math.abs(diff))}% {baseline}
         </div>
       )}
     </div>

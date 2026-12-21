@@ -547,7 +547,7 @@ export default function Map3D({
       const unit = perCapita ? " €/ab" : " €";
       const unitaDi = (m: MetricKey) => (m === "fhi" ? "" : m === "income" ? " €/contribuente" : unit);
       const fmt = (v: number | null | undefined) =>
-        v == null || !Number.isFinite(v) ? "—" : new Intl.NumberFormat("it-IT", { maximumFractionDigits: 0 }).format(v);
+        v == null || !Number.isFinite(v) ? "—" : new Intl.NumberFormat("it-IT", { useGrouping: "always", maximumFractionDigits: 0 }).format(v);
       const hVal = metricValue(p, heightMetric, perCapita);
       const cVal = metricValue(p, colorMetric, perCapita);
       return {

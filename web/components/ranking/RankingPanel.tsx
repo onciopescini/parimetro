@@ -49,13 +49,13 @@ const METRICHE: [string, string][] = [
 ];
 
 const eur = (v: number) =>
-  new Intl.NumberFormat("it-IT", {
+  new Intl.NumberFormat("it-IT", { useGrouping: "always",
     style: "currency",
     currency: "EUR",
     maximumFractionDigits: 0,
   }).format(v);
 
-const num = (v: number) => new Intl.NumberFormat("it-IT").format(v);
+const num = (v: number) => new Intl.NumberFormat("it-IT", { useGrouping: "always" }).format(v);
 
 function formatta(metric: string, v: number | null) {
   if (v == null) return "—";

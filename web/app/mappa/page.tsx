@@ -412,7 +412,7 @@ function Mappa() {
                   >
                     <div className="text-xs text-inchiostro">{r.name}</div>
                     <div className="text-xs text-grigio">
-                      {r.province} · {new Intl.NumberFormat("it-IT").format(r.population)} ab
+                      {r.province} · {new Intl.NumberFormat("it-IT", { useGrouping: "always" }).format(r.population)} ab
                     </div>
                   </button>
                 </li>

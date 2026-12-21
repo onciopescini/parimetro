@@ -34,7 +34,7 @@ const SUGGERIMENTI = [
   "Spesa pro capite più alta in Abruzzo, senza investimenti isolati",
 ];
 
-const num = (v: number) => new Intl.NumberFormat("it-IT").format(v);
+const num = (v: number) => new Intl.NumberFormat("it-IT", { useGrouping: "always" }).format(v);
 
 function scaricaCsv(titolo: string, colonne: Colonna[], grezze: Risultato["grezze"]) {
   const blob = new Blob([toCsv(colonne, grezze)], { type: "text/csv;charset=utf-8" });
