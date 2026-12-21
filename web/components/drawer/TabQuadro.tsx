@@ -4,6 +4,8 @@
 import { useState } from "react";
 import KpiCard from "./KpiCard";
 import RedditoResidenti from "./RedditoResidenti";
+import ParametriComune from "./ParametriComune";
+import type { parametriAnno } from "@/lib/parametri";
 import { eur, num } from "./formato";
 import type { RedditoAnno } from "@/lib/reddito";
 import type { BudgetYear, NationalAverages, PeerComparison } from "./tipi";
@@ -14,11 +16,13 @@ interface Props {
   nationalAvg?: NationalAverages | null;
   peerAvg?: PeerComparison | null;
   reddito?: RedditoAnno | null;
+  /** Spese rigide e servizio del debito dell'anno (P1 e P4 stimati sulla cassa) */
+  parametri?: ReturnType<typeof parametriAnno>;
 }
 
 const scarto = (v?: number | null, rif?: number | null) => (v == null || !rif ? null : ((v - rif) / rif) * 100);
 
-export default function TabQuadro({ corrente, haDebito, nationalAvg, peerAvg, reddito }: Props) {
+export default function TabQuadro({ corrente, haDebito, nationalAvg, peerAvg, reddito, parametri }: Props) {
   // Default sui comuni simili: e' il confronto che dice qualcosa. Rispetto alla media nazionale un paese di 800
   // abitanti risulta sempre spendaccione, solo perche' i costi fissi si dividono per pochi residenti.
   const [base, setBase] = useState<"simili" | "nazionale">("simili");
@@ -101,6 +105,7 @@ export default function TabQuadro({ corrente, haDebito, nationalAvg, peerAvg, re
           Entrate, saldo e percentile non sono calcolabili: non sono zero, sono dati mancanti.
         </p>
       )}
+      <ParametriComune dati={parametri ?? null} />
       <RedditoResidenti reddito={reddito ?? null} anno={corrente.year} spesaPc={corrente.expenditure_pc} />
       <div className="rounded-3xl border border-[var(--color-bordo)] bg-carta p-3 text-sm leading-relaxed text-inchiostro">
         Totali {corrente.year}: entrate {eur(corrente.revenue_total, true)} · spese {eur(corrente.expenditure_total, true)}

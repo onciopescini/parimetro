@@ -30,8 +30,9 @@ Vuoi dare una mano? Le voci segnate **[aperta]** sono adatte a chi arriva da fuo
 
 ## Dopo: farsi adottare (aprile – dicembre 2027)
 
-- [ ] **Bilanci di competenza e debito** (rendiconti BDAP).
-- [ ] **Indicatori ufficiali** del piano degli indicatori (DM 2018), confrontati con quelli pubblicati.
+- [x] **Spese rigide e servizio del debito** (parametri P1 e P4 del DM 28/12/2018) stimati sulla cassa in ogni scheda, con soglia e mediana nazionale: [docs/parametri-ministeriali.md](docs/parametri-ministeriali.md).
+- [ ] **Bilanci di competenza e debito residuo** (rendiconti BDAP): bloccati finché il catalogo open data della Ragioneria è in manutenzione.
+- [ ] **Confronto dei parametri stimati con quelli ufficiali** su almeno 100 comuni per anno, appena il catalogo BDAP torna disponibile.
 - [ ] **Revisione esterna del metodo**, con il parere pubblicato.
 - [ ] **Classificazione dei lotti ANAC** verificata su un campione etichettato da persone.
 - [ ] **Secondo manutentore**, con accessi d'emergenza.

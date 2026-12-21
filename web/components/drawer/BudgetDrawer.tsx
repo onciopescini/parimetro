@@ -24,6 +24,7 @@ import type { DatiCard } from "@/lib/card/contenuto";
 import type { NotizieComune as NotizieDati } from "@/lib/notizie";
 import type { Investimenti } from "@/lib/investimenti";
 import type { RedditoAnno } from "@/lib/reddito";
+import { parametriAnno, type Parametri } from "@/lib/parametri";
 import type { CategorieComune } from "@/lib/categorie";
 import type { MunicipalityDetail, NationalAverages, PeerComparison } from "./tipi";
 
@@ -47,6 +48,8 @@ interface BudgetDrawerProps {
   categorie?: CategorieComune | null;
   /** Reddito IRPEF dei residenti nell'anno mostrato */
   reddito?: RedditoAnno | null;
+  /** P1 e P4 del DM 28/12/2018 stimati sulla cassa, tutti gli anni */
+  parametri?: Parametri | null;
   /** PNRR e opere di coesione (non dipendono dall'anno: sono un quadro complessivo) */
   investimenti?: Investimenti | null;
   /** Appalti banditi dal comune, anno per anno */
@@ -70,6 +73,7 @@ export default function BudgetDrawer({
   peerAvg,
   categorie,
   reddito,
+  parametri,
   investimenti,
   appalti,
   notizie,
@@ -231,7 +235,7 @@ export default function BudgetDrawer({
               {/* Le schede si scaricano al primo clic: senza questo confine React sospenderebbe la pagina intera mentre
                   arrivano, e il focus della tastiera finirebbe sul body */}
               <Suspense fallback={<p className="text-sm text-grigio">Caricamento…</p>}>
-              {tab === "quadro" && <TabQuadro corrente={corrente} haDebito={haDebito} nationalAvg={nationalAvg} peerAvg={peerAvg} reddito={reddito} />}
+              {tab === "quadro" && <TabQuadro corrente={corrente} haDebito={haDebito} nationalAvg={nationalAvg} peerAvg={peerAvg} reddito={reddito} parametri={corrente ? parametriAnno(parametri, corrente.year) : null} />}
               {tab === "spese" && <SpesaPerCategoria categorie={categorie ?? null} year={corrente.year} />}
               {tab === "opere" && <InvestimentiComune inv={investimenti ?? null} />}
               {tab === "appalti" && <AppaltiComune appalti={appalti ?? null} concorrenza={concorrenza ?? null} anno={corrente.year} />}

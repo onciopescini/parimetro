@@ -114,6 +114,34 @@ export default function Metodo() {
           </p>
         </div>
 
+        <h2 className={H2}>Spese rigide e debito</h2>
+        <div className={CARD}>
+          <p>
+            Il DM 28 dicembre 2018 fissa otto parametri per riconoscere un comune strutturalmente deficitario. Con i dati di cassa se ne possono stimare
+            due:
+          </p>
+          <ul className="mt-3 list-disc space-y-1 pl-6">
+            <li>
+              <strong>spese rigide</strong>: personale, interessi e rimborso dei prestiti in rapporto alle entrate correnti (P1, soglia 48%);
+            </li>
+            <li>
+              <strong>servizio del debito</strong>: interessi e rimborso dei prestiti in rapporto alle entrate correnti (P4, soglia 16%).
+            </li>
+          </ul>
+          <p className="mt-3">
+            Il decreto li calcola sul rendiconto, cioè sulla competenza. Sulla cassa i valori possono differire di alcuni punti: per questo, entro 5 punti
+            dalla soglia, la scheda dice «vicino alla soglia». Un parametro oltre la soglia, da solo, non rende un comune deficitario: ne servono quattro su
+            otto. Formule, limiti e confronto con i valori pubblicati da alcuni comuni sono nella{" "}
+            <a
+              className="underline underline-offset-4"
+              href="https://github.com/onciopescini/parimetro/blob/main/docs/parametri-ministeriali.md"
+            >
+              nota sui parametri ministeriali
+            </a>
+            . Il debito residuo non è nei dati di cassa: la scheda riporta solo interessi e rate pagati nell&apos;anno.
+          </p>
+        </div>
+
         <h2 className={H2}>Reddito, PNRR e coesione</h2>
         <div className={CARD}>
           <p>

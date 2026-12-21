@@ -15,6 +15,7 @@ import type { NotizieComune } from "../notizie";
 import { eConcentrata } from "../classifica";
 import { FASCE } from "../chat/fasce";
 import { pochiContribuenti, type RedditoAnno } from "../reddito";
+import { FRASE_POSIZIONE, SOGLIE, posizione, type Parametri } from "../parametri";
 
 export interface VoceComune {
   istat: string;
@@ -57,6 +58,8 @@ export interface DatiComune {
   peers?: Record<string, Simili | null>;
   categorie?: Record<string, { totale?: number; aree: AreaDati[]; voci?: { descrizione: string; importo: number }[] } | null>;
   reddito?: Record<string, RedditoAnno> | null;
+  /** P1 e P4 del DM 28/12/2018 stimati sulla cassa */
+  parametri?: Parametri | null;
   investimenti?: Investimenti | null;
   appalti?: Appalti | null;
   concorrenza?: Concorrenza | null;
@@ -335,6 +338,29 @@ export function paginaComune(v: VoceComune, d: DatiComune, origine: string, comu
           ? ` Con così pochi contribuenti la media è instabile: due redditi alti bastano a spostarla.`
           : "") +
         `</p>`,
+    );
+  }
+
+  // -------- spese rigide e debito (P1 e P4 del DM 28/12/2018, stimati sulla cassa)
+  const par = ultimo(d.parametri?.anni ?? null);
+  if (par && (par[1].spese_rigide != null || par[1].incassi_incompleti)) {
+    const [anno, p] = par;
+    const s = d.parametri?.soglie ?? SOGLIE;
+    const naz = d.parametri?.nazionali?.[anno] ?? null;
+    const frase = (v: number | null, soglia: number, med: number | null | undefined) => {
+      const pos = posizione(v, soglia);
+      return pos == null
+        ? "n.d."
+        : `${pct(v)} (soglia ${soglia}%: ${FRASE_POSIZIONE[pos]}` + (med != null ? `; mediana dei comuni ${pct(med)}` : "") + `)`;
+    };
+    sezioni.push(
+      `<h2>Spese rigide e debito</h2><p>Due degli otto parametri del ${esc(s.decreto)} sugli enti strutturalmente deficitari, stimati sui dati di cassa del ${esc(anno)}. ` +
+        `I valori ufficiali si calcolano sul rendiconto e possono differire di alcuni punti; un parametro oltre la soglia, da solo, non rende il comune deficitario.</p>` +
+        (p.incassi_incompleti
+          ? `<p>Per il ${esc(anno)} gli incassi correnti trasmessi a SIOPE sono incompleti: i due rapporti non sono calcolabili.</p>`
+          : `<ul><li>Spese rigide (personale, interessi, rimborso prestiti) su entrate correnti, P1: ${frase(p.spese_rigide, s.spese_rigide, naz?.mediana_spese_rigide)}.</li>` +
+            `<li>Interessi e rimborso prestiti su entrate correnti, P4: ${frase(p.servizio_debito, s.servizio_debito, naz?.mediana_servizio_debito)}.</li></ul>`) +
+        (p.debito_pagato_pc != null ? `<p>Interessi e rate dei prestiti pagati: ${eur(p.debito_pagato_pc)} per abitante. Il debito residuo non è nei dati di cassa.</p>` : ""),
     );
   }
 

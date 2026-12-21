@@ -19,6 +19,7 @@ import type { MetricKey, MunicipalityProps } from "@/components/map/Map3D";
 import { METRIC_LABELS } from "@/components/map/metriche";
 import type { CategorieComune } from "@/lib/categorie";
 import type { RedditoAnno } from "@/lib/reddito";
+import type { Parametri } from "@/lib/parametri";
 import type { Investimenti } from "@/lib/investimenti";
 import type { Appalti, Concorrenza } from "@/lib/appalti";
 import type { NotizieComune } from "@/lib/notizie";
@@ -64,6 +65,7 @@ type SchedaComune = {
   peers: Record<string, PeerComparison | null>;
   categorie?: Record<string, CategorieComune | null>;
   reddito?: Record<string, RedditoAnno> | null;
+  parametri?: Parametri | null;
   investimenti?: Investimenti | null;
   appalti?: Appalti | null;
   notizie?: NotizieComune | null;
@@ -581,6 +583,7 @@ function Mappa() {
         peerAvg={peers}
         categorie={categorie}
         reddito={reddito}
+        parametri={scheda?.dati.parametri ?? null}
         investimenti={scheda?.dati.investimenti ?? null}
         appalti={scheda?.dati.appalti ?? null}
         notizie={scheda?.dati.notizie ?? null}

@@ -86,5 +86,14 @@ export function csvComune(v: VoceComune, d: DatiComune & { metodo?: string }): s
     }
   }
 
+  for (const [anno, p] of Object.entries(d.parametri?.anni ?? {})) {
+    if (!p) continue;
+    const nota = p.incassi_incompleti ? "incassi correnti incompleti: non calcolabile" : "stima di cassa, non il valore ufficiale del rendiconto";
+    const fonte = "Parimetro, calcolo su dati SIOPE (DM 28/12/2018)";
+    riga(anno, "Parametri ministeriali", "Spese rigide su entrate correnti (P1)", p.spese_rigide, "%", nota, fonte);
+    riga(anno, "Parametri ministeriali", "Interessi e rimborso prestiti su entrate correnti (P4)", p.servizio_debito, "%", nota, fonte);
+    riga(anno, "Parametri ministeriali", "Interessi e rate dei prestiti pagati per abitante", p.debito_pagato_pc, "euro per abitante", "", fonte);
+  }
+
   return "\uFEFF" + [TESTA.map(cella).join(";"), ...righe.map((r) => r.map(cella).join(";"))].join("\r\n") + "\r\n";
 }

@@ -38,6 +38,10 @@ METODO = {"versione": "2.0.1", "dal": "2026-12-21",
           "percentile": "fascia di popolazione x regime regionale; servono autonomia e saldo di gestione",
           "registro": "https://github.com/onciopescini/parimetro/blob/main/docs/metodo-versioni.md"}
 
+# Soglie dei comuni nel DM 28/12/2018 (confermate dal DM 4/8/2023): oltre, il parametro e' "deficitario".
+# Qui accompagnano stime di cassa, non l'esito ufficiale (docs/parametri-ministeriali.md).
+SOGLIE_PARAMETRI = {"spese_rigide": 48, "servizio_debito": 16, "decreto": "DM 28 dicembre 2018"}
+
 
 # Uguale per tutti i file di un export, anche se l'export passa la mezzanotte
 AGGIORNATO = datetime.date.today().isoformat()
@@ -154,6 +158,8 @@ def main() -> None:
 
         scrivi(f"{dest}/nazionale.json",
                {str(y): scalare(cur, "get_national_averages", y) for y in anni})
+        # P1 e P4 del DM 28/12/2018 ricostruiti sulla cassa: mediane e conteggi nazionali, uguali per tutti i comuni
+        parametri_naz = {str(y): scalare(cur, "get_parametri_nazionali", y) for y in anni}
 
         for y in anni:
             geo = scalare(cur, "get_geo_budget", y)
@@ -217,6 +223,12 @@ def main() -> None:
                 "concorrenza": scalare(k, "get_concorrenza_comune", istat),
                 # Notizie sui conti (titolo, fonte, data, link); null se non si e' mai cercato
                 "notizie": scalare(k, "get_notizie_comune", istat),
+                # Spese rigide e servizio del debito (P1 e P4 del DM 28/12/2018) stimati sulla cassa
+                "parametri": {
+                    "soglie": SOGLIE_PARAMETRI,
+                    "anni": scalare(k, "get_parametri_comune", istat),
+                    "nazionali": parametri_naz,
+                },
             })
 
     codici = [v["istat"] for v in indice]
