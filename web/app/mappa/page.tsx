@@ -44,7 +44,7 @@ import RankingPanel, {
   type RankingQuery,
   type RankingRow,
 } from "@/components/ranking/RankingPanel";
-import { URL_DATI, cerca as cercaIndice, leggi, percorsoClassifica } from "@/lib/dati";
+import { URL_DATI, cerca as cercaIndice, leggi, percorsoClassifica, selezionaClassifica } from "@/lib/dati";
 
 
 // "debt" resta fuori: i dati SIOPE sono di cassa e non conoscono lo stock di
@@ -226,7 +226,7 @@ function Mappa() {
     };
   }, []);
 
-  // Ogni combinazione di filtri e' un file pre-generato dall'ETL
+  // Italia: un file pre-generato per combinazione; regione: un file per metrica, filtrato qui
   const caricaFiltri = useCallback(
     () => leggi<RankingFilters>(`${URL_DATI}/classifiche/filtri-${annoMappa ?? year}.json`),
     [annoMappa, year],
@@ -236,7 +236,7 @@ function Mappa() {
     (q: RankingQuery) =>
       leggi<RankingRow[]>(
         percorsoClassifica(annoMappa ?? year, q.metric, q.desc, q.fascia, q.region),
-      ),
+      ).then((righe) => selezionaClassifica(righe, q.desc, q.fascia, q.region) as RankingRow[]),
     [annoMappa, year],
   );
 

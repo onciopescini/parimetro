@@ -1,5 +1,14 @@
 # Piano: restare sotto il limite di 20.000 file su Cloudflare Pages
 
+> **Stato, 22 dicembre 2026: risolto con una variante di B, senza secondo progetto.**
+> Le classifiche nazionali restano file pronti (primi 50, uno per verso e fascia: 98 l'anno); per le
+> regioni c'e' un file solo per metrica con tutti i comuni e le due posizioni `od`/`oc` (140 l'anno),
+> e fascia, verso e taglio li applica il sito (`selezionaClassifica` in `web/lib/dati.ts`).
+> L'ordinamento resta uno solo, `classifica_completa()` in SQL, usato anche da `get_ranking`:
+> verificato identico al vecchio su tutte le 2.058 combinazioni del 2024 (61.724 righe).
+> Da 2.058 a 238 file l'anno: con 5 anni circa 9.100 file in tutto, c'e' spazio per molti anni.
+> Il resto del documento e' il ragionamento di allora.
+
 ## Il problema
 
 Cloudflare Pages accetta al massimo 20.000 file per deploy. L'export 2024 ne conta **18.204**:

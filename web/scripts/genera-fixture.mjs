@@ -146,24 +146,37 @@ for (const a of ANNI) {
   const valore = (b, m) =>
     m === "fhi" ? b.fhi : m === "autonomia" ? b.autonomia : m === "expenditure_pc" ? b.expenditure_pc
     : m === "reddito_medio" ? redditoDi.get(b) : m === "pnrr_pc" ? b.population % 7 * 900 + 400 : m === "opere_pc" ? b.population % 5 * 700 + 300 : b.revenue_pc;
+  const rigaClassifica = (c, b, m) => ({
+    istat: c.istat, name: c.name, region: c.region,
+    province: c.province, population: c.population, valore: valore(b, m),
+    fhi: b.fhi, autonomia: b.autonomia, fascia: fascia(c.population),
+    // Il primo comune finto ha una voce enorme: prova l'etichetta e il filtro
+    concentrata: c.istat === "990004" ? 72.5 : +(5 + rnd() * 30).toFixed(1),
+    lon: c.lon, lat: c.lat,
+  });
   for (const m of METRICHE)
     for (const desc of [true, false])
-      for (const fa of [null, ...fasce])
-        for (const re of [null, ...regioni]) {
-          const righe = COMUNI.map(riga)
-            .filter(({ c }) => (!fa || fascia(c.population) === fa) && (!re || c.region === re))
-            .sort((x, y) => (desc ? 1 : -1) * (valore(y.b, m) - valore(x.b, m)))
-            .map(({ c, b }, i) => ({
-              posizione: i + 1, istat: c.istat, name: c.name, region: c.region,
-              province: c.province, population: c.population, valore: valore(b, m),
-              fhi: b.fhi, autonomia: b.autonomia, fascia: fascia(c.population),
-              // Il primo comune finto ha una voce enorme: prova l'etichetta e il filtro
-              concentrata: c.istat === "990004" ? 72.5 : +(5 + rnd() * 30).toFixed(1),
-              lon: c.lon, lat: c.lat,
-            }));
-          // "/dati/" in testa al percorso del sito: qui si scrive relativo a public/dati
-          scrivi(percorsoClassifica(a, m, desc, fa, re).replace(/^\/dati\//, ""), righe);
-        }
+      for (const fa of [null, ...fasce]) {
+        const righe = COMUNI.map(riga)
+          .filter(({ c }) => !fa || fascia(c.population) === fa)
+          .sort((x, y) => (desc ? 1 : -1) * (valore(y.b, m) - valore(x.b, m)))
+          .map(({ c, b }, i) => ({ posizione: i + 1, ...rigaClassifica(c, b, m) }));
+        // "/dati/" in testa al percorso del sito: qui si scrive relativo a public/dati
+        scrivi(percorsoClassifica(a, m, desc, fa, null).replace(/^\/dati\//, ""), righe);
+      }
+  // Regioni: un file per metrica con tutti i comuni e le due posizioni, come l'esportatore vero
+  for (const m of METRICHE)
+    for (const re of regioni) {
+      const nella = COMUNI.map(riga).filter(({ c }) => c.region === re);
+      const pos = (desc) => new Map(
+        [...nella].sort((x, y) => (desc ? 1 : -1) * (valore(y.b, m) - valore(x.b, m))).map(({ c }, i) => [c.istat, i + 1]),
+      );
+      const od = pos(true), oc = pos(false);
+      const righe = nella
+        .map(({ c, b }) => ({ od: od.get(c.istat), oc: oc.get(c.istat), ...rigaClassifica(c, b, m) }))
+        .sort((x, y) => x.od - y.od);
+      scrivi(percorsoClassifica(a, m, true, null, re).replace(/^\/dati\//, ""), righe);
+    }
 }
 
 // Spesa per area: quote inventate che sommano al totale, come nei dati veri.

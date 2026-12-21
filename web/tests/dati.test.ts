@@ -5,8 +5,10 @@ import {
   URL_DATI,
   _azzeraIndice,
   cerca,
+  LIMITE_CLASSIFICA,
   leggi,
   percorsoClassifica,
+  selezionaClassifica,
   senzaAccenti,
   slug,
   type VoceIndice,
@@ -42,20 +44,55 @@ describe("percorsoClassifica (contratto con 05_esporta_statico.py)", () => {
     );
   });
 
-  it("combinazioni diverse non collidono su uno stesso file", () => {
-    const percorsi = new Set<string>();
+  it("Italia: un file per metrica, verso e fascia; regione: un file per metrica", () => {
     const metriche = ["fhi", "autonomia", "expenditure_pc", "revenue_pc"];
     const fasce = [null, "sotto 1.000 abitanti", "da 1.000 a 5.000 abitanti"];
-    const regioni = [null, "Lombardia", "Valle D'Aosta"];
-    let n = 0;
+    const regioni = ["Lombardia", "Valle D'Aosta"];
+    const italia = new Set<string>();
+    for (const m of metriche) for (const d of [true, false]) for (const f of fasce) italia.add(percorsoClassifica(2024, m, d, f, null));
+    expect(italia.size).toBe(metriche.length * 2 * fasce.length);
+    const tutti = new Set(italia);
     for (const m of metriche)
-      for (const d of [true, false])
-        for (const f of fasce)
-          for (const r of regioni) {
-            percorsi.add(percorsoClassifica(2024, m, d, f, r));
-            n++;
-          }
-    expect(percorsi.size).toBe(n);
+      for (const r of regioni) {
+        const p = new Set<string>();
+        for (const d of [true, false]) for (const f of fasce) p.add(percorsoClassifica(2024, m, d, f, r));
+        expect(p.size).toBe(1);
+        p.forEach((x) => tutti.add(x));
+      }
+    expect(tutti.size).toBe(italia.size + metriche.length * regioni.length);
+  });
+});
+
+describe("selezionaClassifica", () => {
+  // Cinque comuni di una regione, con le posizioni come le scrive l'esportatore
+  const righe = [
+    { od: 1, oc: 5, istat: "a", fascia: "piccoli", valore: 90 },
+    { od: 2, oc: 4, istat: "b", fascia: "grandi", valore: 80 },
+    { od: 3, oc: 3, istat: "c", fascia: "piccoli", valore: 70 },
+    { od: 4, oc: 2, istat: "d", fascia: "grandi", valore: 60 },
+    { od: 5, oc: 1, istat: "e", fascia: "piccoli", valore: 50 },
+  ];
+
+  it("per l'Italia restituisce il file cosi' com'e'", () => {
+    const pronta = [{ posizione: 1, istat: "x", fascia: "piccoli" }];
+    expect(selezionaClassifica(pronta, true, "piccoli", null)).toBe(pronta);
+  });
+
+  it("filtra la fascia, ordina nel verso chiesto e rinumera", () => {
+    expect(selezionaClassifica(righe, false, "piccoli", "R").map((r) => [r.posizione, r.istat])).toEqual([
+      [1, "e"],
+      [2, "c"],
+      [3, "a"],
+    ]);
+    expect(selezionaClassifica(righe, true, null, "R").map((r) => r.istat)).toEqual(["a", "b", "c", "d", "e"]);
+  });
+
+  it("toglie le posizioni regionali e si ferma a 50", () => {
+    const tante = Array.from({ length: 80 }, (_, i) => ({ od: i + 1, oc: 80 - i, istat: String(i), fascia: "f" }));
+    const scelte = selezionaClassifica(tante, true, null, "R");
+    expect(scelte).toHaveLength(LIMITE_CLASSIFICA);
+    expect(scelte[0]).not.toHaveProperty("od");
+    expect(scelte[49]).toMatchObject({ posizione: 50, istat: "49" });
   });
 });
 

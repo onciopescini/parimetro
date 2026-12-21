@@ -36,12 +36,16 @@ def test_percorso_classifica(esportatore, caso):
 
 
 def test_percorsi_diversi_non_collidono(esportatore):
-    percorsi = set()
-    n = 0
-    for m in ("fhi", "autonomia", "expenditure_pc", "revenue_pc"):
-        for d in (True, False):
-            for f in (None, "sotto 1.000 abitanti", "da 1.000 a 5.000 abitanti"):
-                for r in (None, "Lombardia", "Valle D'Aosta"):
-                    percorsi.add(esportatore.percorso_classifica(2024, m, d, f, r))
-                    n += 1
-    assert len(percorsi) == n
+    """Italia: un file per metrica, verso e fascia. Regione: un file per metrica (verso e fascia li
+    applica il sito), quindi combinazioni che differiscono solo per verso o fascia lo condividono."""
+    metriche = ("fhi", "autonomia", "expenditure_pc", "revenue_pc")
+    fasce = (None, "sotto 1.000 abitanti", "da 1.000 a 5.000 abitanti")
+    regioni = ("Lombardia", "Valle D'Aosta")
+    italia = {esportatore.percorso_classifica(2024, m, d, f, None)
+              for m in metriche for d in (True, False) for f in fasce}
+    assert len(italia) == len(metriche) * 2 * len(fasce)
+    per_regione = {(m, r): {esportatore.percorso_classifica(2024, m, d, f, r) for d in (True, False) for f in fasce}
+                   for m in metriche for r in regioni}
+    assert all(len(p) == 1 for p in per_regione.values())
+    tutti = italia | set().union(*per_regione.values())
+    assert len(tutti) == len(italia) + len(metriche) * len(regioni)

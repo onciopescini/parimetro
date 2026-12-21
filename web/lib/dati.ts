@@ -30,6 +30,11 @@ export function slug(s: string): string {
     .replace(/^-|-$/g, "");
 }
 
+/**
+ * Il file da leggere per una classifica. Italia: un file per verso e fascia, gia' pronto (primi 50).
+ * Regione: un file solo per metrica con tutti i comuni, da passare a selezionaClassifica.
+ * Identico a percorso_classifica() in etl/05_esporta_statico.py.
+ */
 export function percorsoClassifica(
   anno: number,
   metric: string,
@@ -37,9 +42,38 @@ export function percorsoClassifica(
   fascia: string | null,
   region: string | null,
 ): string {
+  if (region) return `${URL_DATI}/classifiche/${anno}/${metric}-${slug(region)}.json`;
   const f = fascia ? slug(fascia) : "tutte";
-  const r = region ? slug(region) : "italia";
-  return `${URL_DATI}/classifiche/${anno}/${metric}-${desc ? "disc" : "cresc"}-${f}-${r}.json`;
+  return `${URL_DATI}/classifiche/${anno}/${metric}-${desc ? "disc" : "cresc"}-${f}-italia.json`;
+}
+
+/** Quanti comuni mostra una classifica: come LIMITE_CLASSIFICA nell'esportatore. */
+export const LIMITE_CLASSIFICA = 50;
+
+/**
+ * Dal file letto alla classifica da mostrare. Per l'Italia il file e' gia' la classifica. Per una regione
+ * il file ha tutti i comuni con la posizione dal piu' alto (od) e dal piu' basso (oc), calcolate dal
+ * database con lo stesso ordinamento di get_ranking: filtrare per fascia non cambia l'ordine dei comuni
+ * che restano, quindi basta ordinarli e numerarli di nuovo per avere la classifica del sottoinsieme.
+ */
+export function selezionaClassifica<R extends { fascia?: string; od?: number; oc?: number }>(
+  righe: R[],
+  desc: boolean,
+  fascia: string | null,
+  region: string | null,
+): (Omit<R, "od" | "oc"> & { posizione: number })[] {
+  if (!region) return righe as unknown as (Omit<R, "od" | "oc"> & { posizione: number })[];
+  const chiave = desc ? "od" : "oc";
+  return righe
+    .filter((r) => !fascia || r.fascia === fascia)
+    .sort((a, b) => (a[chiave] ?? 0) - (b[chiave] ?? 0))
+    .slice(0, LIMITE_CLASSIFICA)
+    .map((r, i) => {
+      const resto: Omit<R, "od" | "oc"> & { od?: number; oc?: number } = { ...r };
+      delete resto.od;
+      delete resto.oc;
+      return { ...resto, posizione: i + 1 };
+    });
 }
 
 /** Scarica un JSON e non lascia passare gli errori come risposte vuote. */

@@ -6,7 +6,7 @@
   {
     "anno": 2023, "metric": "autonomia", "desc": false,
     "fascia": "da 1.000 a 5.000 abitanti", "region": "Valle D'Aosta",
-    "expected": "classifiche/2023/autonomia-cresc-da-1-000-a-5-000-abitanti-valle-d-aosta.json"
+    "expected": "classifiche/2023/autonomia-valle-d-aosta.json"
   },
   {
     "anno": 2020, "metric": "expenditure_pc", "desc": true,
@@ -15,6 +15,6 @@
   },
   {
     "anno": 2022, "metric": "revenue_pc", "desc": false, "fascia": null, "region": "Friuli-Venezia Giulia",
-    "expected": "classifiche/2022/revenue_pc-cresc-tutte-friuli-venezia-giulia.json"
+    "expected": "classifiche/2022/revenue_pc-friuli-venezia-giulia.json"
   }
 ]

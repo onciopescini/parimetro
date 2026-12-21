@@ -1,6 +1,6 @@
 // Il motore: dato un Intento (scelto dal modello, poi validato) calcola la risposta
 // leggendo i JSON del sito. Qui nasce ogni numero che l'utente vedra'.
-import { percorsoClassifica, URL_DATI, type VoceIndice } from "../dati";
+import { percorsoClassifica, selezionaClassifica, URL_DATI, type VoceIndice } from "../dati";
 import { AREE, type AreaSpesa, type CategorieComune } from "../categorie";
 import { eConcentrata, righeVisibili } from "../classifica";
 import { pochiContribuenti } from "../reddito";
@@ -306,6 +306,7 @@ interface RigaClassifica {
   valore: string | number | null;
   fhi: number | null;
   concentrata?: number | string | null;
+  fascia?: string;
 }
 
 async function classifica(
@@ -333,7 +334,12 @@ async function classifica(
   const alto = i.ordine === "alto";
   let righe: RigaClassifica[];
   try {
-    righe = (await leggi(percorsoClassifica(anno, i.metrica, alto, fascia, regione))) as RigaClassifica[];
+    righe = selezionaClassifica(
+      (await leggi(percorsoClassifica(anno, i.metrica, alto, fascia, regione))) as RigaClassifica[],
+      alto,
+      fascia,
+      regione,
+    ) as RigaClassifica[];
   } catch {
     return vuoto("Classifica", "Non ho una classifica per questa combinazione di filtri.");
   }

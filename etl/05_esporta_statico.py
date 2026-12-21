@@ -12,6 +12,7 @@
 #   python 05_esporta_statico.py --dest ../web/public/dati
 # ============================================================
 import argparse
+import datetime
 import json
 import os
 import re
@@ -36,6 +37,10 @@ MAX_FILE_DATI = 19_000
 METODO = {"versione": "2.0", "dal": "2026-12-21",
           "percentile": "fascia di popolazione x regime regionale; servono autonomia e saldo di gestione",
           "registro": "https://github.com/onciopescini/parimetro/blob/main/docs/metodo-versioni.md"}
+
+
+# Uguale per tutti i file di un export, anche se l'export passa la mezzanotte
+AGGIORNATO = datetime.date.today().isoformat()
 
 
 def conta_file(cartella: str) -> int:
@@ -72,10 +77,16 @@ def slug(s: str) -> str:
 def percorso_classifica(anno: int, metric: str, desc: bool,
                         fascia: str | None, region: str | None) -> str:
     """Percorso relativo a public/dati/. Identico a percorsoClassifica() in lib/dati.ts
-    (che lo fa precedere da "/dati/")."""
+    (che lo fa precedere da "/dati/").
+
+    Italia: un file per verso e fascia, gia' tagliato ai primi 50. Regione: un file solo per metrica,
+    con tutti i comuni e le posizioni od/oc; verso, fascia e taglio li applica il sito
+    (selezionaClassifica in lib/dati.ts). Cosi' le classifiche sono ~240 file l'anno invece di 2.058,
+    e il deploy resta sotto il limite di 20.000 file anche con gli anni nuovi."""
+    if region:
+        return f"classifiche/{anno}/{metric}-{slug(region)}.json"
     f = slug(fascia) if fascia else "tutte"
-    r = slug(region) if region else "italia"
-    return f"classifiche/{anno}/{metric}-{'disc' if desc else 'cresc'}-{f}-{r}.json"
+    return f"classifiche/{anno}/{metric}-{'disc' if desc else 'cresc'}-{f}-italia.json"
 
 
 def scrivi(percorso: str, dati) -> None:
@@ -91,6 +102,22 @@ def scalare(cur, fn: str, *args):
 
 def tabella(cur, fn: str, *args) -> list[dict]:
     cur.execute(f"select * from {fn}({', '.join('%s' for _ in args)})", args)
+    cols = [d.name for d in cur.description]
+    return [dict(zip(cols, r)) for r in cur.fetchall()]
+
+
+def classifica_regione(cur, anno: int, metric: str, region: str) -> list[dict]:
+    """Tutti i comuni della regione con un valore, con le due posizioni od (dal piu' alto) e oc
+    (dal piu' basso) calcolate da classifica_completa: lo stesso ordinamento di get_ranking."""
+    cur.execute("""
+        select c.od, c.oc, c.istat, c.name, c.region, c.province, c.population, c.valore, c.fhi,
+               c.autonomia, c.fascia, c.concentrata,
+               ST_X(ST_PointOnSurface(m.geom))::double precision as lon,
+               ST_Y(ST_PointOnSurface(m.geom))::double precision as lat
+        from classifica_completa(%s, %s, %s) c
+        join municipalities m on m.id = c.municipality_id
+        order by c.od
+    """, (anno, metric, region))
     cols = [d.name for d in cur.description]
     return [dict(zip(cols, r)) for r in cur.fetchall()]
 
@@ -122,7 +149,7 @@ def main() -> None:
         if not anni:
             sys.exit("Nessun esercizio in budget_records: prima l'ETL.")
         scrivi(f"{dest}/anni.json", anni)
-        scrivi(f"{dest}/metodo.json", METODO)
+        scrivi(f"{dest}/metodo.json", {**METODO, "aggiornato": AGGIORNATO})
         print(f"→ esercizi: {anni}")
 
         scrivi(f"{dest}/nazionale.json",
@@ -155,10 +182,12 @@ def main() -> None:
             for m in METRICHE:
                 for desc in (True, False):
                     for fa in fasce:
-                        for re_ in regioni:
-                            righe = tabella(cur, "get_ranking", y, m, fa, re_, desc, LIMITE_CLASSIFICA)
-                            scrivi(f"{dest}/{percorso_classifica(y, m, desc, fa, re_)}", righe)
-                            n_cl += 1
+                        righe = tabella(cur, "get_ranking", y, m, fa, None, desc, LIMITE_CLASSIFICA)
+                        scrivi(f"{dest}/{percorso_classifica(y, m, desc, fa, None)}", righe)
+                        n_cl += 1
+                for re_ in regioni[1:]:
+                    scrivi(f"{dest}/{percorso_classifica(y, m, True, None, re_)}", classifica_regione(cur, y, m, re_))
+                    n_cl += 1
             print(f"→ classifiche {y}: {n_cl} file finora")
 
     # Un file per comune: storico + confronto per fascia per ogni anno.
@@ -168,6 +197,8 @@ def main() -> None:
         with psycopg.connect(url) as c, c.cursor() as k:
             scrivi(f"{dest}/comune/{istat}.json", {
                 "metodo": METODO["versione"],
+                # Data dell'export: entra nella citazione della scheda ("dati aggiornati al ...")
+                "aggiornato": AGGIORNATO,
                 "history": scalare(k, "get_municipality_history", istat),
                 "peers": {str(y): scalare(k, "get_peer_comparison", istat, y) for y in anni},
                 # Spesa per area/natura/voce; null per gli anni senza dettaglio
