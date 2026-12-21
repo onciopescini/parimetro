@@ -62,8 +62,9 @@ returns jsonb language sql stable as $$
            'debito_pagato_pc', p.debito_pagato_pc,
            'incassi_incompleti', p.incassi_incompleti) order by p.year)
   from parametri_cassa p
-  join municipalities m on m.id = p.municipality_id
-  where m.istat_code = p_istat;
+  -- Il comune come sottoquery scalare: il filtro entra nella vista prima delle somme. Con una join il
+  -- pianificatore calcolava i parametri di tutti i 39.478 bilanci e filtrava dopo (9 s a comune).
+  where p.municipality_id = (select m.id from municipalities m where m.istat_code = p_istat);
 $$;
 
 -- Riferimento nazionale per anno: mediane e quanti comuni superano le soglie dei comuni (48% e 16%).
