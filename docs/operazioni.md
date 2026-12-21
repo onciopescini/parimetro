@@ -85,6 +85,22 @@ MSYS_NO_PATHCONV=1 wsl -d Ubuntu -u postgres -- bash /mnt/c/dev/mappabilanci/par
 - **Dal pannello:** Cloudflare Pages → `parimetro` → Deployments → scegli il deploy precedente → Rollback. È immediato.
 - **Dal codice:** `git checkout rilascio-...` e poi `./selfhost/pubblica.sh --solo-build`. Per tornare anche ai dati di quel giorno serve il dump di quel giorno.
 
+## Mandare una nota agli iscritti
+
+La newsletter (`/api/newsletter/*`, tabelle in `web/migrations/0003_newsletter.sql`) usa gli stessi segreti degli avvisi: `RESEND_API_KEY`, `SEGRETO_ACCESSO`, `ADMIN_TOKEN`. La prima volta va applicata la migrazione D1:
+
+```bash
+cd web && npx wrangler d1 migrations apply parimetro --remote
+```
+
+Dopo aver pubblicato la nota, prima una prova a un solo indirizzo, poi a tutti. Titolo e sommario sono quelli di `web/lib/note.ts`. Lo stesso comando ripetuto non manda due volte la stessa nota a nessuno.
+
+```bash
+curl -X POST https://parimetro.it/api/newsletter/invia -H "Authorization: Bearer $ADMIN_TOKEN" \
+  -d '{"slug":"AAAA-MM-slug","titolo":"...","sommario":"...","prova":"tuo@indirizzo"}'
+# se la prova va bene, lo stesso senza "prova"
+```
+
 ## Provare in locale
 
 **Il sito con i dati veri.** Dopo l'export: `cd web && npm run dev`, poi aprire http://localhost:3000. Il server di sviluppo non esegue le Functions.

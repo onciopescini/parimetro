@@ -48,7 +48,7 @@ const NOME_COOKIE_SICURO = "__Host-parimetro_sessione";
 
 const intestazioniBase = { "Cache-Control": "no-store", "X-Content-Type-Options": "nosniff" };
 
-const json = (corpo: unknown, status = 200, extra: Record<string, string> = {}) =>
+export const json = (corpo: unknown, status = 200, extra: Record<string, string> = {}) =>
   new Response(JSON.stringify(corpo), {
     status,
     headers: { "Content-Type": "application/json; charset=utf-8", ...intestazioniBase, ...extra },
@@ -56,7 +56,7 @@ const json = (corpo: unknown, status = 200, extra: Record<string, string> = {}) 
 
 const esc = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 
-function pagina(titolo: string, corpo: string, status = 200): Response {
+export function pagina(titolo: string, corpo: string, status = 200): Response {
   return new Response(
     `<!doctype html><html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>${esc(titolo)} · Parimetro</title></head>
 <body style="margin:0;background:#FFF6E5;color:#1B1A2E;font-family:Figtree,system-ui,sans-serif;font-size:18px;line-height:1.5">
@@ -67,7 +67,7 @@ function pagina(titolo: string, corpo: string, status = 200): Response {
   );
 }
 
-const bottonePieno = (testo: string) =>
+export const bottonePieno = (testo: string) =>
   `<button type="submit" style="min-height:48px;border:0;border-radius:999px;background:#3B3BD6;color:#fff;font:inherit;font-weight:700;padding:0 28px;cursor:pointer">${esc(testo)}</button>`;
 
 // ------------------------------------------------------------------ cookie e origine
@@ -91,7 +91,7 @@ export function cookieSessione(richiesta: Request, token: string | null): string
 }
 
 /** Le richieste che cambiano qualcosa devono partire dal nostro stesso sito. */
-function stessaOrigine(richiesta: Request): boolean {
+export function stessaOrigine(richiesta: Request): boolean {
   const o = richiesta.headers.get("Origin");
   if (o) {
     try {
@@ -104,7 +104,7 @@ function stessaOrigine(richiesta: Request): boolean {
   return s === "same-origin" || s === "none";
 }
 
-async function leggiJson(richiesta: Request): Promise<Record<string, unknown> | null> {
+export async function leggiJson(richiesta: Request): Promise<Record<string, unknown> | null> {
   try {
     const v = await richiesta.json();
     return v && typeof v === "object" ? (v as Record<string, unknown>) : null;
@@ -120,7 +120,7 @@ const adesso = () => Math.floor(Date.now() / 1000);
  * indirizzi: con il segreto del sito (HMAC) e il giorno nel testo l'impronta non e' invertibile da chi legge il
  * database e non collega le visite di giorni diversi. Senza segreto (sviluppo locale) resta lo SHA-256.
  */
-async function ipImpronta(richiesta: Request, segreto: string | undefined, ora: number) {
+export async function ipImpronta(richiesta: Request, segreto: string | undefined, ora: number) {
   const ip = richiesta.headers.get("CF-Connecting-IP") ?? "ignoto";
   const giorno = Math.floor(ora / 86_400);
   return (segreto ? await firma(`ip:${giorno}:${ip}`, segreto) : await impronta(ip)).slice(0, 24);

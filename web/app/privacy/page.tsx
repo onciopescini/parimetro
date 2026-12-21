@@ -51,6 +51,14 @@ export default function Privacy() {
           sessioni sono salvati solo come impronta, non in chiaro.
         </p>
 
+        <h2 className={H2}>Se ti iscrivi alle note</h2>
+        <p className="mt-3">
+          Per ricevere le note mensili per email non serve entrare. Conserviamo solo il tuo <strong>indirizzo</strong>, la data dell&apos;iscrizione e quella della
+          conferma, e quali note ti abbiamo già mandato (per non mandartele due volte). Ti scriviamo solo dopo che hai confermato con il link che ti arriva. Ogni
+          email ha il link per disiscriverti: la disiscrizione cancella subito il tuo indirizzo dalla lista. Un&apos;iscrizione mai confermata si cancella dopo 30
+          giorni.
+        </p>
+
         <h2 className={H2}>A cosa serve, e cosa non facciamo</h2>
         <p className="mt-3">
           Solo a darti le funzioni che hai chiesto: ritrovare i tuoi comuni, avvisarti quando esce un nuovo anno di dati, rivedere card e domande. Non vendiamo né
@@ -82,7 +90,7 @@ export default function Privacy() {
             <strong>Cloudflare Web Analytics</strong> misura le visite in forma aggregata, senza cookie (vedi sopra).
           </li>
           <li>
-            <strong>Resend</strong> recapita le email con i link di accesso e gli avvisi.
+            <strong>Resend</strong> recapita le email con i link di accesso, gli avvisi e le note.
           </li>
           <li>
             Le domande alla <strong>chat</strong> sono inviate a fornitori esterni di modelli di intelligenza artificiale: <strong>TypeSafe</strong> (modello Jev, che
@@ -96,6 +104,10 @@ export default function Privacy() {
           <li>
             <strong>Account, comuni salvati, card, domande e avvisi</strong>: servono a darti il servizio che hai chiesto entrando (art. 6, par. 1,
             lett. b del Regolamento UE 2016/679, GDPR). Gli avvisi si attivano solo se li chiedi e si tolgono con un clic.
+          </li>
+          <li>
+            <strong>Newsletter delle note</strong>: il tuo consenso, dato confermando l&apos;iscrizione (art. 6, par. 1, lett. a GDPR). Lo ritiri quando vuoi con il
+            link in fondo a ogni email.
           </li>
           <li>
             <strong>Contatori antiabuso, sicurezza e misura aggregata delle visite</strong>: nostro legittimo interesse a tenere il sito funzionante,

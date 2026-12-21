@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import IscrizioneNote from "@/components/pagina/IscrizioneNote";
 import Testata from "@/components/pagina/Testata";
 import { NOTE } from "@/lib/note";
 
@@ -18,7 +19,7 @@ export default function Note() {
         <h1 className="mt-10 font-display text-4xl font-semibold leading-tight">Note</h1>
         <p className="mt-4 text-xl">
           Una nota al mese su quello che i dati mostrano: datata, con il metodo, i limiti e i numeri da scaricare. Si possono seguire con il{" "}
-          <a href="/feed.xml" className="underline underline-offset-2">feed RSS</a>.
+          <a href="/feed.xml" className="underline underline-offset-2">feed RSS</a> o per email.
         </p>
         <ol className="mt-10 space-y-8">
           {elenco.map((n) => (
@@ -33,6 +34,7 @@ export default function Note() {
             </li>
           ))}
         </ol>
+        <IscrizioneNote />
       </div>
     </main>
   );

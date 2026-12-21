@@ -54,4 +54,5 @@ Il modello da seguire è `web/app/note/2026-12-spesa-per-regione/`. L'elenco del
 ## Dopo la pubblicazione (lo fa l'utente)
 
 - Il feed RSS si aggiorna da solo.
-- Una bozza di messaggio per la newsletter e per i social si può preparare. Non va inviata.
+- **Newsletter:** il comando è in `docs/operazioni.md`, sezione «Mandare una nota agli iscritti». Prima la prova a un indirizzo dell'utente, poi l'invio a tutti, entrambi solo con il suo sì.
+- Una bozza di messaggio per i social si può preparare. Non va inviata.
