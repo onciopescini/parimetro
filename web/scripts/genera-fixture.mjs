@@ -107,7 +107,7 @@ for (const a of ANNI) {
   const riga = (c) => ({ c, b: storico[c.istat].find((x) => x.year === a) });
 
   // Poligoni quadrati attorno al punto: bastano per vedere le colonne
-  scrivi(`comuni-${a}.json`, {
+  const geo = {
     type: "FeatureCollection",
     features: COMUNI.map(riga).map(({ c, b }) => {
       const r = 0.05;
@@ -126,7 +126,10 @@ for (const a of ANNI) {
         },
       };
     }),
-  });
+  };
+  scrivi(`comuni-${a}.json`, geo);
+  // Le stesse righe senza confini, come l'esportatore vero (vista a tabella)
+  scrivi(`tabella-${a}.json`, geo.features.map((f) => f.properties));
 
   scrivi(`province-${a}.json`, COMUNI.map(riga).map(({ c, b }) => ({
     province: c.province, region: c.region, lon: c.lon, lat: c.lat,

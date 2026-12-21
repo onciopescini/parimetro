@@ -31,6 +31,8 @@ jobs:
       - run: npm run lint
       - run: npm test
       - run: npm run build
+      # Dopo la build ci sono le pagine statiche in out/: il controllo di accessibilita' (axe) le guarda anche
+      - run: npx vitest run tests/accessibilita.test.ts
 
   etl:
     name: Pipeline (unit + SQL tests on a throwaway PostGIS)

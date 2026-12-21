@@ -100,6 +100,7 @@ export default function Home() {
             <Link href="/comuni" className="inline-flex min-h-11 items-center underline-offset-4 hover:underline">Comuni</Link>
             <Link href="/mappa" className="inline-flex min-h-11 items-center underline-offset-4 hover:underline">Mappa e classifiche</Link>
             <Link href="/confronta" className="inline-flex min-h-11 items-center underline-offset-4 hover:underline">Confronta</Link>
+            <Link href="/tabella" className="inline-flex min-h-11 items-center underline-offset-4 hover:underline">Tabella</Link>
             <Link href="/metodo" className="inline-flex min-h-11 items-center underline-offset-4 hover:underline">Metodo</Link>
             <Link href="/stampa" className="inline-flex min-h-11 items-center underline-offset-4 hover:underline">Stampa</Link>
           </nav>
@@ -211,7 +212,8 @@ export default function Home() {
             <a className="inline-flex min-h-11 items-center font-semibold underline underline-offset-2" href="https://github.com/onciopescini/parimetro">GitHub</a> ·{" "}
             <Link className="inline-flex min-h-11 items-center font-semibold underline underline-offset-2" href="/privacy">Privacy</Link> ·{" "}
             <Link className="inline-flex min-h-11 items-center font-semibold underline underline-offset-2" href="/rettifiche">Correzioni</Link> ·{" "}
-            <Link className="inline-flex min-h-11 items-center font-semibold underline underline-offset-2" href="/ai">Uso dell&apos;AI</Link>
+            <Link className="inline-flex min-h-11 items-center font-semibold underline underline-offset-2" href="/ai">Uso dell&apos;AI</Link> ·{" "}
+            <Link className="inline-flex min-h-11 items-center font-semibold underline underline-offset-2" href="/accessibilita">Accessibilità</Link>
           </p>
         </footer>
       </div>

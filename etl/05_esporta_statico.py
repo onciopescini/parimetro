@@ -156,7 +156,11 @@ def main() -> None:
                {str(y): scalare(cur, "get_national_averages", y) for y in anni})
 
         for y in anni:
-            scrivi(f"{dest}/comuni-{y}.json", scalare(cur, "get_geo_budget", y))
+            geo = scalare(cur, "get_geo_budget", y)
+            scrivi(f"{dest}/comuni-{y}.json", geo)
+            # Le stesse righe senza confini, per la vista a tabella (alternativa accessibile alla mappa): pochi
+            # centinaia di KB invece di diversi MB
+            scrivi(f"{dest}/tabella-{y}.json", [f["properties"] for f in (geo or {}).get("features", [])])
             scrivi(f"{dest}/province-{y}.json", scalare(cur, "get_province_aggregates", y))
             print(f"→ mappa {y}: {os.path.getsize(f'{dest}/comuni-{y}.json')/1e6:.1f} MB")
 

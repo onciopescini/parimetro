@@ -519,6 +519,14 @@ function Mappa() {
           <Trophy size={12} /> Classifiche
         </button>
 
+        {/* Alternativa accessibile alla mappa: gli stessi dati in una tabella ordinabile */}
+        <a
+          href={`/tabella?anno=${annoMappa ?? year}`}
+          className="mt-1.5 flex min-h-9 w-full items-center justify-center gap-1.5 rounded-xl border border-[var(--color-bordo)] bg-carta px-2 py-1.5 text-xs text-inchiostro transition-colors hover:bg-sabbia/30"
+        >
+          Vista a tabella
+        </a>
+
         {acc.stato !== "assente" && acc.stato !== "attesa" && (
           <button
             onClick={() => (acc.stato === "dentro" ? setSpazio(true) : setAccesso("Puoi usare tutto senza entrare."))}
