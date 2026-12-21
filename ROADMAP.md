@@ -33,7 +33,7 @@ Vuoi dare una mano? Le voci segnate **[aperta]** sono adatte a chi arriva da fuo
 - [x] **Spese rigide e servizio del debito** (parametri P1 e P4 del DM 28/12/2018) stimati sulla cassa in ogni scheda, con soglia e mediana nazionale: [docs/parametri-ministeriali.md](docs/parametri-ministeriali.md).
 - [ ] **Bilanci di competenza e debito residuo** (rendiconti BDAP): bloccati finché il catalogo open data della Ragioneria è in manutenzione.
 - [ ] **Confronto dei parametri stimati con quelli ufficiali** su almeno 100 comuni per anno, appena il catalogo BDAP torna disponibile.
-- [ ] **Revisione esterna del metodo**, con il parere pubblicato.
+- [ ] **Revisione esterna del metodo**, con il parere pubblicato. Le domande per il revisore: [docs/revisione-esterna.md](docs/revisione-esterna.md).
 - [ ] **Classificazione dei lotti ANAC** verificata su un campione etichettato da persone.
 - [ ] **Secondo manutentore**, con accessi d'emergenza. Ruoli, percorso e lista degli accessi in [MANUTENZIONE.md](MANUTENZIONE.md); manca la persona.
 - [ ] **Scheda per il catalogo del riuso** di Developers Italia: `publiccode.yml` scritto, da validare e segnalare al catalogo. **[aperta]**
