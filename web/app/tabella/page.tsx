@@ -7,7 +7,7 @@ export const metadata: Metadata = {
   alternates: { canonical: "/tabella" },
   title: "Tutti i comuni in tabella · Parimetro",
   description:
-    "Entrate e spese per abitante, saldo di cassa, percentile e reddito di tutti i comuni italiani in una tabella ordinabile e filtrabile, con export CSV.",
+    "Entrate e spese per abitante, saldo di cassa, percentile, reddito, spese rigide e servizio del debito di tutti i comuni italiani in una tabella ordinabile e filtrabile, con export CSV.",
 };
 
 export default function PaginaTabella() {
@@ -36,7 +36,9 @@ export default function PaginaTabella() {
         </Suspense>
 
         <p className="mt-10 max-w-3xl text-base text-grigio">
-          Dati di cassa SIOPE (incassi e pagamenti). Il percentile confronta ogni comune con il suo gruppo (fascia di popolazione e regime regionale):{" "}
+          Dati di cassa SIOPE (incassi e pagamenti). Il percentile confronta ogni comune con il suo gruppo (fascia di popolazione e regime regionale).
+          Spese rigide e servizio del debito sono due parametri del DM 28 dicembre 2018 (soglie 48% e 16%) stimati sulla cassa: non sono i valori ufficiali
+          del rendiconto. «n.d.» vuol dire che la stima non si può fare, di solito perché gli incassi trasmessi sono incompleti.{" "}
           <Link href="/metodo" className="underline underline-offset-2">come sono calcolati i numeri</Link>.
         </p>
       </div>

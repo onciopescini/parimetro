@@ -110,6 +110,24 @@ def tabella(cur, fn: str, *args) -> list[dict]:
     return [dict(zip(cols, r)) for r in cur.fetchall()]
 
 
+def parametri_anno(cur, anno: int) -> dict[str, dict]:
+    """P1 e P4 stimati sulla cassa per tutti i comuni di un anno (vista parametri_cassa), per codice ISTAT."""
+    cur.execute("""
+        select m.istat_code, p.spese_rigide, p.servizio_debito
+        from parametri_cassa p join municipalities m on m.id = p.municipality_id
+        where p.year = %s
+    """, (anno,))
+    num = lambda v: None if v is None else float(v)  # numeric di Postgres -> numero JSON, non stringa
+    return {r[0]: {"spese_rigide": num(r[1]), "servizio_debito": num(r[2])} for r in cur.fetchall()}
+
+
+def righe_tabella(geo, parametri: dict[str, dict]) -> list[dict]:
+    """Le proprieta' della mappa senza confini, piu' i due parametri (null se non stimabili)."""
+    vuoto = {"spese_rigide": None, "servizio_debito": None}
+    return [{**f["properties"], **parametri.get(f["properties"].get("istat"), vuoto)}
+            for f in (geo or {}).get("features", [])]
+
+
 def classifica_regione(cur, anno: int, metric: str, region: str) -> list[dict]:
     """Tutti i comuni della regione con un valore, con le due posizioni od (dal piu' alto) e oc
     (dal piu' basso) calcolate da classifica_completa: lo stesso ordinamento di get_ranking."""
@@ -165,8 +183,8 @@ def main() -> None:
             geo = scalare(cur, "get_geo_budget", y)
             scrivi(f"{dest}/comuni-{y}.json", geo)
             # Le stesse righe senza confini, per la vista a tabella (alternativa accessibile alla mappa): pochi
-            # centinaia di KB invece di diversi MB
-            scrivi(f"{dest}/tabella-{y}.json", [f["properties"] for f in (geo or {}).get("features", [])])
+            # centinaia di KB invece di diversi MB. Con spese rigide e servizio del debito, che sulla mappa non ci sono.
+            scrivi(f"{dest}/tabella-{y}.json", righe_tabella(geo, parametri_anno(cur, y)))
             scrivi(f"{dest}/province-{y}.json", scalare(cur, "get_province_aggregates", y))
             print(f"→ mappa {y}: {os.path.getsize(f'{dest}/comuni-{y}.json')/1e6:.1f} MB")
 

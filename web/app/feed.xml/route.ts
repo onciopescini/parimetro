@@ -1,4 +1,4 @@
-import { NOTE } from "@/lib/note";
+import { notePubblicate } from "@/lib/note";
 
 // Feed RSS 2.0 delle note, generato alla build: out/feed.xml
 export const dynamic = "force-static";
@@ -8,7 +8,7 @@ const x = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(
 const rfc822 = (iso: string) => new Date(`${iso}T08:00:00Z`).toUTCString();
 
 export function GET() {
-  const note = [...NOTE].sort((a, b) => b.data.localeCompare(a.data));
+  const note = [...notePubblicate()].sort((a, b) => b.data.localeCompare(a.data));
   const voci = note
     .map(
       (n) => `    <item>

@@ -3,7 +3,7 @@
 // locale con un finto ASSETS.
 import { csvComune } from "./csv";
 import { comuniSimili, esc, istatDaSlug, llmsTxt, paginaComune, paginaElenco, robots, sitemap, slugComune, type DatiComune, type VoceComune } from "./comune";
-import { NOTE } from "../note";
+import { notePubblicate } from "../note";
 import { province, regioni } from "../territori";
 
 export interface Assets {
@@ -117,7 +117,7 @@ export async function serviSitemap(request: Request, assets: Assets): Promise<Re
   const voci = await indice(assets, origine);
   const extra = [
     "/gioco", "/scoperte", "/stampa", "/segnala", "/rettifiche", "/ai", "/confronta", "/tabella", "/accessibilita", "/enti", "/territori", "/note",
-    ...NOTE.map((n) => `/note/${n.slug}`),
+    ...notePubblicate().map((n) => `/note/${n.slug}`),
     // Gli stessi slug delle pagine statiche /regione e /provincia (stessa funzione di raggruppamento)
     ...regioni(voci).map((r) => `/regione/${r.slug}`),
     ...province(voci).map((p) => `/provincia/${p.slug}`),

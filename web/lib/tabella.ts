@@ -17,6 +17,10 @@ export interface RigaTabella {
   expenditure_pc: number | null;
   fhi: number | null;
   reddito_medio?: number | null;
+  /** P1 del DM 28/12/2018 stimato sulla cassa, % delle entrate correnti (docs/parametri-ministeriali.md) */
+  spese_rigide?: number | null;
+  /** P4 del DM 28/12/2018 stimato sulla cassa */
+  servizio_debito?: number | null;
 }
 
 /** Le stesse soglie di fascia_demografica() nel database. */
@@ -29,7 +33,7 @@ export function fasciaDi(abitanti: number): (typeof FASCE)[number] {
   return FASCE[5];
 }
 
-export type Colonna = "name" | "province" | "population" | "revenue_pc" | "expenditure_pc" | "surplus_deficit" | "fhi" | "reddito_medio";
+export type Colonna = "name" | "province" | "population" | "revenue_pc" | "expenditure_pc" | "surplus_deficit" | "fhi" | "reddito_medio" | "spese_rigide" | "servizio_debito";
 
 export interface Filtri {
   testo: string;
@@ -71,9 +75,9 @@ const cella = (v: string | number | null | undefined): string => {
 
 /** CSV per Excel in italiano delle righe mostrate (tutte, non solo la pagina corrente). */
 export function csvTabella(righe: RigaTabella[], anno: number): string {
-  const testa = ["Codice ISTAT", "Comune", "Provincia", "Regione", "Abitanti", "Fascia", "Entrate per abitante", "Spese per abitante", "Saldo di cassa", "Percentile nel gruppo", "Reddito medio IRPEF", "Anno"];
+  const testa = ["Codice ISTAT", "Comune", "Provincia", "Regione", "Abitanti", "Fascia", "Entrate per abitante", "Spese per abitante", "Saldo di cassa", "Percentile nel gruppo", "Reddito medio IRPEF", "Spese rigide % (stima di cassa)", "Servizio del debito % (stima di cassa)", "Anno"];
   const corpo = righe.map((r) =>
-    [r.istat, r.name, r.province, r.region, r.population, fasciaDi(r.population), r.revenue_pc, r.expenditure_pc, r.surplus_deficit, r.fhi, r.reddito_medio ?? null, anno]
+    [r.istat, r.name, r.province, r.region, r.population, fasciaDi(r.population), r.revenue_pc, r.expenditure_pc, r.surplus_deficit, r.fhi, r.reddito_medio ?? null, r.spese_rigide ?? null, r.servizio_debito ?? null, anno]
       .map(cella)
       .join(";"),
   );

@@ -12,7 +12,7 @@ Prima di cominciare leggi [CONTRIBUTING.md](../CONTRIBUTING.md), soprattutto i q
 **Finito quando.** La CI fallisce se il file non è valido, e passa sul file attuale.
 **Dove.** `.github/workflows/ci.yml`, `publiccode.yml`.
 
-### 2. Colonne «spese rigide» e «servizio del debito» nella vista a tabella
+### 2. ~~Colonne «spese rigide» e «servizio del debito» nella vista a tabella~~ (fatta)
 
 **Cosa.** La tabella `/tabella` mostra percentile e reddito, ma non i due parametri P1 e P4 stimati sulla cassa (`docs/parametri-ministeriali.md`). Servono:
 - le due colonne ordinabili;

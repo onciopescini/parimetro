@@ -42,3 +42,12 @@ def test_conta_tutti_i_file_anche_nelle_sottocartelle(esportatore, tmp_path):
 def test_il_tetto_lascia_spazio_al_resto_del_sito(esportatore):
     # 20.000 e' il limite di Cloudflare Pages per deploy; pagine, JS e font sono circa 450 file
     assert esportatore.MAX_FILE_DATI <= 20_000 - 500
+
+
+def test_la_tabella_porta_i_parametri_e_null_dove_mancano(esportatore):
+    geo = {"features": [{"properties": {"istat": "001272", "name": "Torino"}},
+                        {"properties": {"istat": "099999", "name": "Senza"}}]}
+    righe = esportatore.righe_tabella(geo, {"001272": {"spese_rigide": 43.9, "servizio_debito": 18.4}})
+    assert righe[0] == {"istat": "001272", "name": "Torino", "spese_rigide": 43.9, "servizio_debito": 18.4}
+    assert righe[1]["spese_rigide"] is None and righe[1]["servizio_debito"] is None
+    assert esportatore.righe_tabella(None, {}) == []

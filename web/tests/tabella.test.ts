@@ -26,6 +26,11 @@ describe("filtraOrdina", () => {
   });
   it("CSV: una riga per comune, valori grezzi", () => {
     const csv = csvTabella([righe[1]], 2024);
-    expect(csv).toContain("\r\n2;Campobasso;Campobasso;Molise;47000;da 20.000 a 60.000 abitanti;;1750;;;;2024\r\n");
+    expect(csv).toContain("\r\n2;Campobasso;Campobasso;Molise;47000;da 20.000 a 60.000 abitanti;;1750;;;;;;2024\r\n");
+  });
+  it("CSV: spese rigide e servizio del debito, con la virgola decimale", () => {
+    const csv = csvTabella([{ ...righe[1], spese_rigide: 43.9, servizio_debito: 18.4 }], 2024);
+    expect(csv).toContain(";43,9;18,4;2024\r\n");
+    expect(csv.split("\r\n")[0]).toContain("Spese rigide % (stima di cassa)");
   });
 });

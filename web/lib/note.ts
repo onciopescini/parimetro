@@ -8,9 +8,19 @@ export interface Nota {
   /** Data di pubblicazione, ISO */
   data: string;
   sommario: string;
+  /** Pronta ma non pubblicata: fuori da indice, feed e sitemap, e la pagina chiede di non essere indicizzata */
+  bozza?: boolean;
 }
 
 export const NOTE: Nota[] = [
+  {
+    slug: "2027-01-spese-rigide",
+    titolo: "Spese rigide oltre il 48%: 254 comuni nella stima di cassa 2024, 232 sotto i 5.000 abitanti",
+    data: "2027-01-15",
+    sommario:
+      "Personale, interessi e rimborsi dei prestiti assorbono la metà delle entrate correnti in 254 comuni su 7.855, quasi tutti piccoli. È una stima sulla cassa, non il parametro ufficiale del rendiconto.",
+    bozza: true,
+  },
   {
     slug: "2026-12-spesa-per-regione",
     titolo: "Nel 2024 i comuni hanno pagato il 5,7% in più per abitante: la crescita regione per regione",
@@ -21,6 +31,9 @@ export const NOTE: Nota[] = [
 ];
 
 export const notaDa = (slug: string) => NOTE.find((n) => n.slug === slug);
+
+/** Le note che si vedono: indice, feed e sitemap. */
+export const notePubblicate = () => NOTE.filter((n) => !n.bozza);
 
 export interface RigaCrescita {
   territorio: string;
@@ -69,6 +82,65 @@ export function csvCrescita(righe: RigaCrescita[], annoPrima: number, annoDopo: 
   return (
     "\uFEFF" +
     [testa, ...righe.map((r) => [r.territorio, r.comuni, r.inCrescita, r.primaPc, r.dopoPc, r.variazione])].map((l) => l.map(cella).join(";")).join("\r\n") +
+    "\r\n"
+  );
+}
+
+// ------------------------------------------------------------------ spese rigide e servizio del debito (P1 e P4)
+export const SOGLIA_RIGIDE = 48;
+export const SOGLIA_DEBITO = 16;
+
+export interface RigaParametri {
+  gruppo: string;
+  /** Comuni con la stima (incassi completi) */
+  comuni: number;
+  medianaRigide: number;
+  oltreRigide: number;
+  medianaDebito: number;
+  oltreDebito: number;
+  /** Oltre entrambe le soglie */
+  entrambe: number;
+}
+
+/** Mediana come percentile_cont(0.5) di Postgres: con un numero pari di valori, la media dei due centrali. */
+export function mediana(v: number[]): number {
+  if (!v.length) return NaN;
+  const s = [...v].sort((a, b) => a - b);
+  const m = s.length >> 1;
+  return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2;
+}
+
+/**
+ * P1 e P4 per gruppo (regione, fascia...): conta solo i comuni con la stima, cioe' con entrambi i valori non nulli
+ * (i comuni con incassi incompleti hanno null, vedi parametri_cassa). Ordinato per quota oltre la soglia P1.
+ */
+export function parametriPer(righe: RigaTabella[], chiave: (r: RigaTabella) => string): RigaParametri[] {
+  const acc = new Map<string, { r: number[]; d: number[]; e: number }>();
+  for (const x of righe) {
+    if (x.spese_rigide == null || x.servizio_debito == null) continue;
+    const k = chiave(x);
+    const a = acc.get(k) ?? { r: [], d: [], e: 0 };
+    a.r.push(x.spese_rigide);
+    a.d.push(x.servizio_debito);
+    if (x.spese_rigide > SOGLIA_RIGIDE && x.servizio_debito > SOGLIA_DEBITO) a.e++;
+    acc.set(k, a);
+  }
+  return [...acc].map(([gruppo, a]) => ({
+    gruppo,
+    comuni: a.r.length,
+    medianaRigide: mediana(a.r),
+    oltreRigide: a.r.filter((v) => v > SOGLIA_RIGIDE).length,
+    medianaDebito: mediana(a.d),
+    oltreDebito: a.d.filter((v) => v > SOGLIA_DEBITO).length,
+    entrambe: a.e,
+  }));
+}
+
+export function csvParametri(righe: RigaParametri[], anno: number): string {
+  const testa = ["Gruppo", `Comuni con la stima ${anno}`, "Spese rigide, mediana %", `Oltre ${SOGLIA_RIGIDE}%`, "Servizio del debito, mediana %", `Oltre ${SOGLIA_DEBITO}%`, "Oltre entrambe"];
+  return (
+    "\uFEFF" +
+    [testa, ...righe.map((r) => [r.gruppo, r.comuni, r.medianaRigide, r.oltreRigide, r.medianaDebito, r.oltreDebito, r.entrambe])].map((l) => l.map(cella).join(";")).join("\r\n") +
     "\r\n"
   );
 }

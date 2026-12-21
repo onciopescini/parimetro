@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import IscrizioneNote from "@/components/pagina/IscrizioneNote";
 import Testata from "@/components/pagina/Testata";
-import { NOTE } from "@/lib/note";
+import { notePubblicate } from "@/lib/note";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/note", types: { "application/rss+xml": "/feed.xml" } },
@@ -11,7 +11,7 @@ export const metadata: Metadata = {
 };
 
 export default function Note() {
-  const elenco = [...NOTE].sort((a, b) => b.data.localeCompare(a.data));
+  const elenco = [...notePubblicate()].sort((a, b) => b.data.localeCompare(a.data));
   return (
     <main className="min-h-dvh bg-crema px-4 pb-16 font-testo text-lg leading-relaxed text-inchiostro sm:px-6">
       <div className="mx-auto max-w-3xl">

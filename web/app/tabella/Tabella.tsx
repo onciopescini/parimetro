@@ -17,6 +17,9 @@ const euro = (v: number | null | undefined) => (v == null ? "n.d." : `${n0.forma
 const mln = (v: number | null | undefined) =>
   v == null ? "n.d." : Math.abs(v) >= 1e6 ? `${new Intl.NumberFormat("it-IT", { maximumFractionDigits: 1, useGrouping: "always" }).format(v / 1e6)} mln €` : euro(v);
 
+const perc = (v: number | null | undefined) =>
+  v == null ? "n.d." : `${new Intl.NumberFormat("it-IT", { maximumFractionDigits: 1, minimumFractionDigits: 1 }).format(v)}%`;
+
 const COLONNE: { k: Colonna; label: string; num: boolean; mostra: (r: RigaTabella) => string }[] = [
   { k: "name", label: "Comune", num: false, mostra: (r) => r.name },
   { k: "province", label: "Provincia", num: false, mostra: (r) => r.province },
@@ -26,6 +29,8 @@ const COLONNE: { k: Colonna; label: string; num: boolean; mostra: (r: RigaTabell
   { k: "surplus_deficit", label: "Saldo di cassa", num: true, mostra: (r) => mln(r.surplus_deficit) },
   { k: "fhi", label: "Percentile", num: true, mostra: (r) => (r.fhi == null ? "n.d." : String(r.fhi)) },
   { k: "reddito_medio", label: "Reddito medio", num: true, mostra: (r) => euro(r.reddito_medio) },
+  { k: "spese_rigide", label: "Spese rigide", num: true, mostra: (r) => perc(r.spese_rigide) },
+  { k: "servizio_debito", label: "Servizio debito", num: true, mostra: (r) => perc(r.servizio_debito) },
 ];
 const CHIAVI = COLONNE.map((c) => c.k);
 
