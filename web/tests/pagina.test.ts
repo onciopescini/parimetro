@@ -129,6 +129,14 @@ describe("pagina di un comune", () => {
     expect(p.html).toContain('class="riempi mediana"');
     expect(p.html).toContain('role="img" aria-label="Spesa per abitante Campobasso');
   });
+  it("offre CSV, stampa e una citazione pronta con versione del metodo e data", () => {
+    const { html } = paginaComune(VOCE, { ...DATI, metodo: "2.0", aggiornato: "2026-12-21" }, O);
+    expect(html).toContain(`href="${O}/comune/campobasso-070006.csv"`);
+    expect(html).toContain("window.print()");
+    expect(html).toContain(`Parimetro (2026). Comune di Campobasso: entrate e spese di cassa 2023–2024 [dati, metodo 2.0]. ${O}/comune/campobasso-070006`);
+    expect(html).toContain("dati aggiornati al 21 dicembre 2026");
+    expect(html).toContain("@media print");
+  });
   it("rimanda alla mappa interattiva", () => {
     expect(p.html).toContain(`href="${O}/mappa?comune=070006"`);
   });
@@ -266,6 +274,28 @@ describe("le funzioni", () => {
     expect(r.headers.get("Content-Type")).toContain("text/html");
     expect(r.headers.get("Cache-Control")).toContain("s-maxage");
     expect(await r.text()).toContain("Comune di Campobasso: entrate e spese di cassa");
+  });
+  it("serve il CSV del comune, da scaricare, con le serie per anno", async () => {
+    const r = await serviComune(req("/comune/campobasso-070006.csv"), assets, "campobasso-070006.csv");
+    expect(r.status).toBe(200);
+    expect(r.headers.get("Content-Type")).toContain("text/csv");
+    expect(r.headers.get("Content-Disposition")).toContain('filename="parimetro-campobasso-070006.csv"');
+    // BOM UTF-8 in testa (Excel), nei byte: text() lo toglie decodificando
+    const byte = new Uint8Array(await r.arrayBuffer());
+    expect([...byte.slice(0, 3)]).toEqual([0xef, 0xbb, 0xbf]);
+    const t = new TextDecoder().decode(byte);
+    const righe = t.trim().split("\r\n");
+    expect(righe[0]).toBe("Comune;Codice ISTAT;Anno;Sezione;Indicatore;Valore;Unità;Note;Fonte");
+    expect(righe).toContain("Campobasso;070006;2024;Bilancio;Spese per abitante;1751,02;euro per abitante;;Parimetro, calcolo su dati SIOPE");
+    expect(t).toContain(";2024;Confronto;Mediana dei comuni simili: spese per abitante;1123,2;");
+    expect(t).toContain(";2024;Reddito dei residenti;Contribuenti IRPEF;34607;");
+    // i valori mancanti non diventano righe vuote o zeri
+    expect(t).not.toMatch(/;;euro;/);
+  });
+  it("il CSV con un nome sbagliato rimanda al CSV giusto", async () => {
+    const r = await serviComune(req("/comune/boh-070006.csv"), assets, "boh-070006.csv");
+    expect(r.status).toBe(301);
+    expect(r.headers.get("Location")).toBe(`${O}/comune/campobasso-070006.csv`);
   });
   it("un nome sbagliato nell'indirizzo rimanda a quello vero (301)", async () => {
     const r = await serviComune(req("/comune/boh-070006"), assets, "boh-070006");

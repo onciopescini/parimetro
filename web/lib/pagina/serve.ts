@@ -1,6 +1,7 @@
 // Il lato "server" delle pagine dei comuni: legge gli stessi JSON della mappa (binding ASSETS di Cloudflare Pages)
 // e risponde con HTML, sitemap, robots e llms.txt. Separato dalle funzioni di Cloudflare per poterlo provare in
 // locale con un finto ASSETS.
+import { csvComune } from "./csv";
 import { comuniSimili, esc, istatDaSlug, llmsTxt, paginaComune, paginaElenco, robots, sitemap, slugComune, type DatiComune, type VoceComune } from "./comune";
 
 export interface Assets {
@@ -74,8 +75,11 @@ function perNome(origine: string, voci: VoceComune[], slug: string): Response {
   );
 }
 
-export async function serviComune(request: Request, assets: Assets, slug: string): Promise<Response> {
+export async function serviComune(request: Request, assets: Assets, slugRichiesto: string): Promise<Response> {
   const origine = new URL(request.url).origin;
+  // "/comune/campobasso-070006.csv": gli stessi dati della scheda, in un CSV per Excel
+  const csv = slugRichiesto.endsWith(".csv");
+  const slug = csv ? slugRichiesto.slice(0, -4) : slugRichiesto;
   const istat = istatDaSlug(slug);
   if (!istat) return perNome(origine, await indice(assets, origine), slug);
   const voce = (await indice(assets, origine)).find((v) => v.istat === istat);
@@ -83,11 +87,16 @@ export async function serviComune(request: Request, assets: Assets, slug: string
 
   // Un solo indirizzo per comune: se il nome nell'indirizzo e' sbagliato o manca, si rimanda a quello vero
   const canonico = slugComune(voce.name, voce.istat);
-  if (slug !== canonico) return Response.redirect(`${origine}/comune/${canonico}`, 301);
+  if (slug !== canonico) return Response.redirect(`${origine}/comune/${canonico}${csv ? ".csv" : ""}`, 301);
 
   const r = await assets.fetch(new Request(`${origine}/dati/comune/${istat}.json`));
   if (!r.ok) return nonTrovata(origine);
   const dati = (await r.json()) as DatiComune;
+  if (csv)
+    return risposta(csvComune(voce, dati), "text/csv; charset=utf-8", 200, {
+      "Content-Disposition": `attachment; filename="parimetro-${canonico}.csv"`,
+      "X-Robots-Tag": "noindex",
+    });
   return risposta(paginaComune(voce, dati, origine, comuniSimili(await indice(assets, origine), voce)).html, HTML);
 }
 

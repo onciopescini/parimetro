@@ -50,6 +50,9 @@ interface AreaDati {
 }
 
 export interface DatiComune {
+  /** Versione del metodo e data dell'export (05_esporta_statico.py) */
+  metodo?: string;
+  aggiornato?: string;
   history: RigaStorico[];
   peers?: Record<string, Simili | null>;
   categorie?: Record<string, { totale?: number; aree: AreaDati[]; voci?: { descrizione: string; importo: number }[] } | null>;
@@ -147,6 +150,17 @@ thead th{color:var(--mut);font-size:.82rem;text-transform:uppercase;letter-spaci
 .cta{display:inline-block;margin:.4rem 0 1rem;padding:.8rem 1.5rem;border-radius:6px;background:var(--link);color:#fff;text-decoration:none;font-weight:700}
 @media (prefers-color-scheme:dark){.cta{color:#1B1A2E}}
 footer{padding-bottom:3.5rem;color:var(--mut);font-size:.92rem}
+.azioni{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;margin:.4rem 0 1rem}.azioni .cta{margin:0}
+.sec{display:inline-flex;align-items:center;min-height:44px;padding:0 1rem;border:1px solid var(--line);border-radius:6px;background:var(--carta);color:var(--fg);font:600 1rem Figtree,system-ui,sans-serif;text-decoration:none;cursor:pointer}
+.citare{background:var(--carta);border:1px solid var(--line);border-radius:6px;padding:1rem 1.25rem;margin:1.2rem 0}.citare h2{margin:.2rem 0 .4rem;font-size:1.3rem}
+.cit{font-family:ui-monospace,Consolas,monospace;font-size:.92rem;background:var(--bg);padding:.6rem .8rem;border-radius:4px;user-select:all;overflow-wrap:anywhere}
+@media print{
+:root{--fg:#000;--bg:#fff;--carta:#fff;--mut:#333;--line:#bbb;--link:#000}
+body{font-size:11pt;line-height:1.45}header,.azioni,.simili,.faq,.parole{display:none}
+main,footer{max-width:none;padding:0}h1{font-size:18pt;margin:0 0 .6rem}h2{font-size:13pt;margin:1.2rem 0 .4rem;break-after:avoid}
+table,.barre,.breve,.avvertenze,.citare{break-inside:avoid}.riempi{print-color-adjust:exact;-webkit-print-color-adjust:exact}
+main::after{content:"Stampato da " attr(data-url);display:block;margin-top:1rem;font-size:9pt;color:#333}
+}
 `;
 
 // ---------------------------------------------------------------- contenuto
@@ -442,6 +456,22 @@ export function paginaComune(v: VoceComune, d: DatiComune, origine: string, comu
       `</dl><p><a href="${esc(origine)}/metodo">Come sono calcolati i numeri</a></p></section>`,
   );
 
+  // -------- come citare: per chi usa la scheda in una relazione, una delibera o un articolo
+  if (storico.length) {
+    const anni = `${storico[0].year}–${storico[storico.length - 1].year}`;
+    const anno = d.aggiornato?.slice(0, 4) ?? String(new Date().getFullYear());
+    const quando = d.aggiornato ? `, dati aggiornati al ${dataIt(d.aggiornato)}` : "";
+    const metodo = d.metodo ? `, metodo ${d.metodo}` : "";
+    const testo = `Parimetro (${anno}). Comune di ${v.name}: entrate e spese di cassa ${anni} [dati${metodo}]. ${url}`;
+    sezioni.push(
+      `<section class="citare" id="citare"><h2>Come citare questa scheda</h2>` +
+        `<p class="nota">Formato APA, da copiare:</p><p class="cit">${esc(testo)}</p>` +
+        `<p class="nota">In un testo: «Fonte: elaborazione Parimetro su dati SIOPE${esc(metodo)}${esc(quando)}». ` +
+        `Licenza CC BY-SA 4.0: si possono riusare i dati citando la fonte. Se il metodo cambia, il ` +
+        `<a href="${esc(origine)}/rettifiche">registro delle correzioni</a> dice quando e perché.</p></section>`,
+    );
+  }
+
   // -------- dati strutturati
   const grafo = {
     "@context": "https://schema.org",
@@ -507,16 +537,16 @@ export function paginaComune(v: VoceComune, d: DatiComune, origine: string, comu
 </head>
 <body>
 <header><a class="marchio" href="${esc(origine)}/">${SEGNO}<span>Parimetro</span></a><a href="${esc(origine)}/comuni">Tutti i comuni</a><a href="${esc(origine)}/metodo">Metodo</a></header>
-<main>
+<main data-url="${esc(url)}">
 <h1>Comune di ${esc(v.name)}${esc(prov)}: entrate e spese di cassa per abitante</h1>
-<a class="cta" href="${esc(mappa)}">Apri sulla mappa</a>
+<p class="azioni"><a class="cta" href="${esc(mappa)}">Apri sulla mappa</a> <a class="sec" href="${esc(url)}.csv" download>Scarica CSV</a> <button class="sec" type="button" onclick="window.print()">Stampa o salva PDF</button> <a class="sec" href="#citare">Come citare</a></p>
 ${sezioni.length ? sezioni.join("\n") : `<p>Per questo comune non ci sono ancora dati di bilancio nella banca dati.</p>`}
 </main>
 <footer>
 <p>Fonti: ISTAT (confini e popolazione), SIOPE/BDAP (incassi e pagamenti), MEF (IRPEF), Italia Domani e OpenCoesione, ANAC (appalti, licenza CC BY-SA 4.0).
 I dati pubblicati da Parimetro sono offerti sotto licenza <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.it">CC BY-SA 4.0</a>;
 il codice è MIT. Contabilità di cassa: incassi e pagamenti, non accertamenti e impegni. I confronti sono con i comuni della stessa fascia di popolazione.</p>
-<p><a href="${esc(origine)}/dati/comune/${esc(v.istat)}.json" rel="nofollow">Scarica i dati di questo comune (JSON)</a> · <a href="${esc(origine)}/segnala?comune=${encodeURIComponent(v.name)}&amp;pagina=${encodeURIComponent(url)}" rel="nofollow">Segnala un errore</a></p>
+<p><a href="${esc(origine)}/dati/comune/${esc(v.istat)}.json" rel="nofollow">Scarica i dati di questo comune (JSON)</a> · <a href="${esc(url)}.csv" rel="nofollow">CSV</a> · <a href="${esc(origine)}/segnala?comune=${encodeURIComponent(v.name)}&amp;pagina=${encodeURIComponent(url)}" rel="nofollow">Segnala un errore</a></p>
 </footer>
 ${SCRIPT_MISURA}
 </body>

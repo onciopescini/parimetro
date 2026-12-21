@@ -322,6 +322,13 @@ export default function BudgetDrawer({
                   Pagina del comune
                 </a>
                 <a
+                  href={`/comune/${slugComune(data.name, data.istat)}.csv`}
+                  download
+                  className="inline-flex min-h-11 items-center underline decoration-grigio underline-offset-2 hover:text-inchiostro"
+                >
+                  Scarica CSV
+                </a>
+                <a
                   href={`/segnala?comune=${encodeURIComponent(data.name)}`}
                   target="_blank"
                   rel="noopener"
