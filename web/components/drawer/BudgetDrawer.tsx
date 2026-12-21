@@ -329,6 +329,12 @@ export default function BudgetDrawer({
                   Scarica CSV
                 </a>
                 <a
+                  href={`/confronta?c=${data.istat}`}
+                  className="inline-flex min-h-11 items-center underline decoration-grigio underline-offset-2 hover:text-inchiostro"
+                >
+                  Confronta con altri
+                </a>
+                <a
                   href={`/segnala?comune=${encodeURIComponent(data.name)}`}
                   target="_blank"
                   rel="noopener"

@@ -99,6 +99,7 @@ export default function Home() {
           <nav aria-label="Principale" className="flex flex-wrap items-center gap-x-5 text-base font-semibold">
             <Link href="/comuni" className="inline-flex min-h-11 items-center underline-offset-4 hover:underline">Comuni</Link>
             <Link href="/mappa" className="inline-flex min-h-11 items-center underline-offset-4 hover:underline">Mappa e classifiche</Link>
+            <Link href="/confronta" className="inline-flex min-h-11 items-center underline-offset-4 hover:underline">Confronta</Link>
             <Link href="/metodo" className="inline-flex min-h-11 items-center underline-offset-4 hover:underline">Metodo</Link>
             <Link href="/stampa" className="inline-flex min-h-11 items-center underline-offset-4 hover:underline">Stampa</Link>
           </nav>
@@ -119,7 +120,7 @@ export default function Home() {
         {/* Tre accessi */}
         <section className="mt-12" aria-labelledby="strumenti">
           <h2 id="strumenti" className="sr-only">Strumenti</h2>
-          <ul className="grid gap-4 sm:grid-cols-3">
+          <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             <li className={CARD}>
               <h3 className="text-lg font-semibold">Scheda del comune</h3>
               <p className="mt-1 text-base text-grigio">Indicatori, spesa per area, serie storica, investimenti e appalti, in testo e tabelle.</p>
@@ -129,6 +130,11 @@ export default function Home() {
               <h3 className="text-lg font-semibold">Mappa e classifiche</h3>
               <p className="mt-1 text-base text-grigio">Tutti i comuni su una mappa, con classifiche per indicatore, regione e fascia di popolazione.</p>
               <Link href="/mappa" className="mt-3 inline-flex min-h-11 items-center font-semibold text-mirtillo underline underline-offset-2">Apri la mappa</Link>
+            </li>
+            <li className={CARD}>
+              <h3 className="text-lg font-semibold">Confronto libero</h3>
+              <p className="mt-1 text-base text-grigio">Fino a 10 comuni a scelta, sullo stesso anno, in una tabella da scaricare in CSV.</p>
+              <Link href="/confronta" className="mt-3 inline-flex min-h-11 items-center font-semibold text-mirtillo underline underline-offset-2">Confronta</Link>
             </li>
             <li className={CARD}>
               <h3 className="text-lg font-semibold">Interroga i dati</h3>

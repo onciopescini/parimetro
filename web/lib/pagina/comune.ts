@@ -539,7 +539,7 @@ export function paginaComune(v: VoceComune, d: DatiComune, origine: string, comu
 <header><a class="marchio" href="${esc(origine)}/">${SEGNO}<span>Parimetro</span></a><a href="${esc(origine)}/comuni">Tutti i comuni</a><a href="${esc(origine)}/metodo">Metodo</a></header>
 <main data-url="${esc(url)}">
 <h1>Comune di ${esc(v.name)}${esc(prov)}: entrate e spese di cassa per abitante</h1>
-<p class="azioni"><a class="cta" href="${esc(mappa)}">Apri sulla mappa</a> <a class="sec" href="${esc(url)}.csv" download>Scarica CSV</a> <button class="sec" type="button" onclick="window.print()">Stampa o salva PDF</button> <a class="sec" href="#citare">Come citare</a></p>
+<p class="azioni"><a class="cta" href="${esc(mappa)}">Apri sulla mappa</a> <a class="sec" href="${esc(url)}.csv" download>Scarica CSV</a> <button class="sec" type="button" onclick="window.print()">Stampa o salva PDF</button> <a class="sec" href="${esc(origine)}/confronta?c=${esc(v.istat)}">Confronta con altri</a> <a class="sec" href="#citare">Come citare</a></p>
 ${sezioni.length ? sezioni.join("\n") : `<p>Per questo comune non ci sono ancora dati di bilancio nella banca dati.</p>`}
 </main>
 <footer>
