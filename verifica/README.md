@@ -9,6 +9,7 @@ Questa cartella contiene il calcolo del percentile di Parimetro scritto in [Lean
 | `Parimetro/Spec.lean` | La specifica: `refresh_fhi()` (metodo 2.0.1) tradotta in Lean, in aritmetica esatta su numeri naturali. |
 | `Parimetro/Teoremi.lean` | Le dimostrazioni di L1, L4 e L5. |
 | `Parimetro/Monotonia.lean` | Le dimostrazioni di L2 (monotonia) e L3 (conta solo l'ordine). |
+| `Parimetro/Mediana.lean` | La mediana dei comuni simili (`percentile_cont(0.5)`) e le dimostrazioni di L6. |
 | `Assiomi.lean` | `#print axioms` di ogni teorema e qualche `#eval` di controllo. |
 | `Differenziale.lean` | Eseguibile che ricalcola con la specifica i punteggi esportati dal database e li confronta uno per uno. |
 | `differenziale.sh` | Esporta le righe dal database e lancia l'eseguibile. |
@@ -20,6 +21,10 @@ Questa cartella contiene il calcolo del percentile di Parimetro scritto in [Lean
 - **L3. Conta solo l'ordine.** Una trasformazione che conserva l'ordine dei valori lascia uguale il punteggio di ogni comune (`L3_conta_solo_l_ordine`). Caso particolare: moltiplicare tutti i valori per una costante positiva (`L3_scala`).
 - **L4. I gruppi sono indipendenti.** Aggiungere un comune di un altro gruppo non cambia il punteggio di nessuno.
 - **L5. I dati mancanti sono esclusi.** Un comune incompleto non entra nella classifica, in nessun gruppo. La media pesata delle due componenti sta fra il minimo e il massimo.
+- **L6. La mediana dei comuni simili si comporta come una mediana** (`Parimetro/Mediana.lean`). È `percentile_cont(0.5)`: il valore centrale o, con un numero pari di valori, la media dei due centrali. Per restare sui naturali la specifica calcola il doppio della mediana. Tre teoremi:
+  - sta fra il minimo e il massimo dei valori (`L6_fra_minimo_e_massimo`);
+  - un comune senza il dato non la sposta (`L6_mancante_escluso`);
+  - non dipende dall'ordine in cui arrivano i comuni (`L6_ordine_irrilevante`).
 
 Nessun teorema usa `sorry`. Gli assiomi sono solo quelli standard di Lean: `propext`, `Classical.choice` e `Quot.sound`. Il CI controlla entrambe le cose a ogni push (job `lean` in `.github/workflows/ci.yml`).
 

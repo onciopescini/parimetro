@@ -40,7 +40,7 @@ Il comportamento non deve cambiare.
 **Finito quando.** Stessi criteri della 3.
 **Dove.** `web/app/mappa/page.tsx`.
 
-### 5. Lean: la mediana dei comuni simili (L6)
+### 5. ~~Lean: la mediana dei comuni simili (L6)~~ (fatta)
 
 **Cosa.** Scrivere in Lean la mediana usata nel confronto con i simili e dimostrare due proprietà:
 - la mediana sta fra il minimo e il massimo;
