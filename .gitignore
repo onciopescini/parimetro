@@ -20,3 +20,6 @@ _siope_tmp/
 
 # cache di wrangler (selfhost/backup.sh lo lancia dalla radice)
 .wrangler/
+
+# Snapshot per Zenodo (etl/06_snapshot_zenodo.py): si rigenera dai dati esportati
+snapshot/

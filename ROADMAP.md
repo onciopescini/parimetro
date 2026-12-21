@@ -19,14 +19,14 @@ Vuoi dare una mano? Le voci segnate **[aperta]** sono adatte a chi arriva da fuo
 ## Prossimo: diventare citabili (febbraio – marzo 2027)
 
 - [ ] **Dati 2025 online**, con un progetto Pages separato per i dati (limite dei 20.000 file): vedi [docs/piano-file-2025.md](docs/piano-file-2025.md).
-- [ ] **Export CSV e stampa/PDF** della scheda comune, con il riquadro «Come citare». **[aperta]**
-- [ ] **Confronto libero fino a 10 enti**, con link condivisibile.
-- [ ] **Drawer della mappa accessibile:** ruolo dialog, focus, Escape, alternativa tabellare alla mappa; test axe in CI; dichiarazione di accessibilità. **[aperta]**
-- [ ] **Pagine per regione e provincia**, con collegamenti interni. **[aperta]**
-- [ ] **Snapshot dei dati su Zenodo con DOI.**
-- [ ] **Una nota di analisi al mese**, datata, con grafico e CSV; RSS e newsletter.
-- [ ] **Pagina «Per enti e revisori».**
-- [ ] **Proprietà del calcolo dimostrate in Lean 4**, con un test che confronta la dimostrazione con i dati esportati.
+- [x] **Export CSV e stampa/PDF** della scheda comune, con il riquadro «Come citare».
+- [x] **Confronto libero fino a 10 enti**, con link condivisibile (`/confronta`).
+- [x] **Drawer della mappa accessibile:** ruolo dialog, focus, Escape, alternativa tabellare alla mappa (`/tabella`); test axe in CI; dichiarazione di accessibilità (`/accessibilita`).
+- [x] **Pagine per regione e provincia**, con collegamenti interni (`/territori`).
+- [ ] **Snapshot dei dati su Zenodo con DOI.** Pronti `CITATION.cff`, `.zenodo.json` e lo script dello snapshot: manca il deposito ([docs/zenodo.md](docs/zenodo.md)).
+- [ ] **Una nota di analisi al mese**, datata, con grafico e CSV; RSS e newsletter. Prima nota e RSS fatti (`/note`, `/feed.xml`); manca la newsletter.
+- [x] **Pagina «Per enti e revisori»** (`/enti`).
+- [x] **Proprietà del calcolo dimostrate in Lean 4**, con un test che confronta la specifica con tutti i punteggi del database ([verifica/](verifica/README.md)). Il test ha portato al metodo 2.0.1.
 
 ## Dopo: farsi adottare (aprile – dicembre 2027)
 

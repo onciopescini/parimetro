@@ -1,0 +1,15 @@
+{
+  "title": "Parimetro: bilanci dei comuni italiani a confronto",
+  "upload_type": "software",
+  "description": "<p>Codice di Parimetro (https://parimetro.it): raccolta, normalizzazione e pubblicazione dei bilanci di cassa (SIOPE) dei comuni italiani dal 2020, con il percentile nel gruppo di confronto. Il metodo del percentile è versionato (docs/metodo-versioni.md) e le sue proprietà principali sono dimostrate in Lean 4 (verifica/).</p><p>I dati pubblicati sono depositati a parte, come dataset in CC BY-SA 4.0.</p>",
+  "creators": [
+    { "name": "Pescini, Alfonso" }
+  ],
+  "license": "MIT",
+  "language": "ita",
+  "keywords": ["bilanci comunali", "finanza locale", "SIOPE", "open data", "pubblica amministrazione", "Italia"],
+  "related_identifiers": [
+    { "identifier": "https://parimetro.it", "relation": "isDocumentedBy", "resource_type": "other" },
+    { "identifier": "https://github.com/onciopescini/parimetro", "relation": "isSupplementTo", "resource_type": "software" }
+  ]
+}
