@@ -150,13 +150,14 @@ def classifica_regione(cur, anno: int, metric: str, region: str) -> list[dict]:
 # alle immagini social, non alle misure. In UTM 32 (metri), cosi' le proporzioni sono quelle vere; semplificata a
 # 7 millesimi del lato e a coordinate intere, pesa circa 300 byte. Le parti sotto il 2% dell'area (scogli, enclave
 # minute) si tolgono: a queste dimensioni sarebbero punti. Il contorno resta centrato nel riquadro.
+# I pezzi vanno dal piu' grande al piu' piccolo: senza un ordine, due export degli stessi confini erano diversi.
 SQL_SAGOME = """
     with parti as (
         select istat_code, (st_dump(st_transform(geom, 32632))).geom as g from municipalities
     ), pesate as (
         select istat_code, g, st_area(g) as a, sum(st_area(g)) over (partition by istat_code) as tot from parti
     ), unite as (
-        select istat_code, st_collect(g) as g from pesate where a >= 0.02 * tot group by istat_code
+        select istat_code, st_collect(g order by a desc, st_xmin(g), st_ymin(g)) as g from pesate where a >= 0.02 * tot group by istat_code
     ), misure as (
         select istat_code, g, greatest(st_xmax(g) - st_xmin(g), st_ymax(g) - st_ymin(g)) as lato,
                (st_xmin(g) + st_xmax(g)) / 2 as cx, (st_ymin(g) + st_ymax(g)) / 2 as cy
