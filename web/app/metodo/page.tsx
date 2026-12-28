@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { AREE } from "@/lib/categorie";
 import { FASCE } from "@/lib/chat/fasce";
+import PiePagina from "@/components/pagina/PiePagina";
+import Testata from "@/components/pagina/Testata";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/metodo" },
@@ -10,24 +12,14 @@ export const metadata: Metadata = {
 };
 
 const H2 = "mt-12 font-display text-3xl font-semibold leading-tight";
-const CARD = "mt-4 rounded-[28px] border border-[var(--color-bordo)] bg-carta p-5 sm:p-6";
+const CARD = "mt-4 rounded-lg border border-bordo bg-carta p-5 sm:p-6";
 
 export default function Metodo() {
   const aree = Object.values(AREE);
   return (
-    <main className="min-h-dvh bg-crema px-4 pb-16 font-testo text-lg leading-relaxed text-inchiostro sm:px-6">
+    <main className="min-h-dvh bg-nebbia px-4 pb-16 font-testo text-lg leading-relaxed text-inchiostro sm:px-6">
       <div className="mx-auto max-w-2xl">
-        <header className="flex items-center justify-between pt-6">
-          <Link href="/" className="flex min-h-11 items-center gap-2" aria-label="Parimetro, torna alla home">
-            <span className="h-3.5 w-12 rounded-full bg-mirtillo" aria-hidden="true" />
-            <span className="h-3.5 w-7 rounded-full bg-limone" aria-hidden="true" />
-            <span className="ml-1 font-display text-xl font-bold">Parimetro</span>
-          </Link>
-          <nav className="flex items-center gap-4 text-base font-semibold">
-            <Link href="/mappa" className="inline-flex min-h-11 items-center underline-offset-4 hover:underline">Mappa</Link>
-            <Link href="/comuni" className="inline-flex min-h-11 items-center underline-offset-4 hover:underline">Comuni</Link>
-          </nav>
-        </header>
+        <Testata />
 
         <h1 className="mt-10 font-display text-4xl font-semibold leading-tight sm:text-5xl">Come sono calcolati i numeri</h1>
         <p className="mt-4 text-xl leading-relaxed">
@@ -196,17 +188,18 @@ export default function Metodo() {
         <h2 className={H2}>Licenze e fonti</h2>
         <div className={CARD}>
           <p>
-            I dati pubblicati da Parimetro sono offerti con licenza <a className="font-semibold text-mirtillo underline underline-offset-2" href="https://creativecommons.org/licenses/by-sa/4.0/deed.it">CC BY-SA 4.0</a>.
+            I dati pubblicati da Parimetro sono offerti con licenza <a className="font-semibold text-petrolio underline underline-offset-2" href="https://creativecommons.org/licenses/by-sa/4.0/deed.it">CC BY-SA 4.0</a>.
             Il codice è pubblicato con licenza MIT. Le fonti sono ISTAT (confini e popolazione), SIOPE/BDAP (cassa), MEF (IRPEF), Italia Domani e OpenCoesione
             (PNRR e coesione), ANAC (appalti).
           </p>
         </div>
 
         <p className="mt-12">
-          <Link href="/mappa" className="inline-flex min-h-14 items-center rounded-full bg-mirtillo px-7 text-lg font-semibold text-white">
+          <Link href="/mappa" className="inline-flex min-h-14 items-center rounded-md bg-petrolio px-7 text-lg font-semibold text-white">
             Torna alla mappa
           </Link>
         </p>
+        <PiePagina />
       </div>
     </main>
   );

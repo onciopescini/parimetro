@@ -113,13 +113,11 @@ limit to keep in mind: 100,000 function requests a day (shared with the chat), w
 
 ## Visual identity
 
-Key colours, flat and round: Mirtillo `#3B3BD6`, Limone `#FFD23F`, Pomodoro `#F0502D`, Menta `#2DBE8B`, on a cream
-ground with ink text (tokens in `web/app/globals.css`). Fraunces "soft" for titles and big numbers, Figtree for text,
-DM Mono for sources and years. The mark is two pills of different length: a comparison. Every spending area keeps
-the same colour on every card (`COLORE_AREA` in `web/lib/card/contenuto.ts`); colours say *what* is discussed, never
-good or bad. Fraunces is served with its SOFT axis pinned (a `<canvas>` cannot set font variations), from our own
-domain. The server-rendered reading pages (`/comune/...`, `/comuni`) use the same look. The map app itself still
-has its original dark interface: moving it to the new identity is the next step.
+The mark is a ruler with one notch off the scale: where a town stands among similar ones. Petrol `#00576B`, ink
+`#10222B` and a single orange `#E4501B`, IBM Plex type served from our own domain, and the real outline of each town
+(`sagoma` in the per-town JSON). One module, `web/lib/marchio.ts`, feeds the Next pages, the server-rendered pages,
+the cards, the social images and the emails; a test keeps it aligned with the tokens in `web/app/globals.css`.
+Colours never say good or bad: the map uses a single ramp of increasing lightness. Rules: [`brand.md`](brand.md).
 
 ## Shareable cards
 

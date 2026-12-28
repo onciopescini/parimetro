@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import PiePagina from "@/components/pagina/PiePagina";
+import Testata from "@/components/pagina/Testata";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/rettifiche" },
@@ -63,19 +65,9 @@ const ETICHETTA = { dato: "Dato", metodo: "Metodo", servizio: "Servizio" } as co
 
 export default function Rettifiche() {
   return (
-    <main className="min-h-dvh bg-crema px-4 pb-16 font-testo text-lg leading-relaxed text-inchiostro sm:px-6">
+    <main className="min-h-dvh bg-nebbia px-4 pb-16 font-testo text-lg leading-relaxed text-inchiostro sm:px-6">
       <div className="mx-auto max-w-2xl">
-        <header className="flex items-center justify-between pt-6">
-          <Link href="/" className="flex min-h-11 items-center gap-2" aria-label="Parimetro, torna alla home">
-            <span className="h-3.5 w-12 rounded-full bg-mirtillo" aria-hidden="true" />
-            <span className="h-3.5 w-7 rounded-full bg-limone" aria-hidden="true" />
-            <span className="ml-1 font-display text-xl font-bold">Parimetro</span>
-          </Link>
-          <nav className="flex items-center gap-4 text-base font-semibold">
-            <Link href="/metodo" className="inline-flex min-h-11 items-center underline-offset-4 hover:underline">Metodo</Link>
-            <Link href="/segnala" className="inline-flex min-h-11 items-center underline-offset-4 hover:underline">Segnala</Link>
-          </nav>
-        </header>
+        <Testata />
 
         <h1 className="mt-10 font-display text-4xl font-semibold leading-tight sm:text-5xl">Registro delle correzioni</h1>
         <p className="mt-4 text-xl leading-relaxed">
@@ -90,7 +82,7 @@ export default function Rettifiche() {
         <h2 className={H2}>Correzioni</h2>
         <ol className="mt-4 space-y-4">
           {CORREZIONI.map((c) => (
-            <li key={c.data + c.cosa} className="rounded-lg border border-[var(--color-bordo)] bg-carta p-5">
+            <li key={c.data + c.cosa} className="rounded-lg border border-bordo bg-carta p-5">
               <p className="text-sm text-grigio">
                 <time>{c.data}</time> · {ETICHETTA[c.tipo]}
               </p>
@@ -111,18 +103,19 @@ export default function Rettifiche() {
 
         <p className="mt-10">
           Hai trovato un numero che non torna?{" "}
-          <Link className="font-semibold text-mirtillo underline underline-offset-2" href="/segnala">
+          <Link className="font-semibold text-petrolio underline underline-offset-2" href="/segnala">
             Segnalalo
           </Link>
           . I cambiamenti di metodo sono descritti anche nel{" "}
           <a
-            className="font-semibold text-mirtillo underline underline-offset-2"
+            className="font-semibold text-petrolio underline underline-offset-2"
             href="https://github.com/onciopescini/parimetro/blob/main/docs/metodo-versioni.md"
           >
             registro delle versioni del metodo
           </a>
           .
         </p>
+        <PiePagina />
       </div>
     </main>
   );

@@ -15,7 +15,7 @@ import { Map as BaseMap } from "react-map-gl/maplibre";
 import "maplibre-gl/dist/maplibre-gl.css";
 import { METRIC_LABELS, type MetricKey } from "./metriche";
 import type { MunicipalityProps, ProvinceAgg } from "./tipi";
-import { HIGHER_IS_WORSE, RAMPS, metricValue, norm, quantiles, quantiliPer, rampColor, trasforma, type PaletteKey, type Scala } from "./scale";
+import { RAMPA, metricValue, norm, quantiles, quantiliPer, rampColor, trasforma, type Scala } from "./scale";
 import { htmlTooltip } from "./tooltip";
 import { LIGHTING, livelli } from "./livelli";
 import { useDatiMappa } from "./useDatiMappa";
@@ -23,7 +23,7 @@ import { Legenda, StatoCaricamento } from "./Legenda";
 
 // Ri-pubblicati per chi li importava da qui
 export { METRIC_LABELS };
-export type { MetricKey, MunicipalityProps, ProvinceAgg, PaletteKey };
+export type { MetricKey, MunicipalityProps, ProvinceAgg };
 
 /**
  * maplibre-gl 6 cerca il worker accanto a se' stesso, ma Turbopack sposta il
@@ -70,7 +70,6 @@ interface Map3DProps {
    */
   scale?: Scala;
   /** Rampa cromatica: "health" per l'FHI, "cost" per gli importi. */
-  palette?: PaletteKey;
   /**
    * Porta la camera su un punto, con la stessa animazione del click sulla
    * mappa. Usato dalla barra di ricerca e dal ripristino da deep link.
@@ -106,7 +105,6 @@ export default function Map3D({
   dataUrl = "/dati",
   lodThreshold = LOD_THRESHOLD,
   scale = "robust",
-  palette = "health",
   flyTo = null,
 }: Map3DProps) {
   // undefined sul server (non influisce sull'HTML), la promessa nel browser
@@ -168,11 +166,10 @@ export default function Map3D({
     (p: any) => {
       const v = metricValue(p, colorMetric, perCapita);
       if (!Number.isFinite(v)) return [100, 108, 120, 150] as [number, number, number, number]; // dato mancante: grigio
-      let t = norm(txC(v), colorDomain);
-      if (!HIGHER_IS_WORSE[colorMetric]) t = 1 - t; // metriche "alto = buono" invertono la rampa
-      return rampColor(RAMPS[palette], t);
+      const t = norm(txC(v), colorDomain);
+      return rampColor(RAMPA, t);
     },
-    [colorMetric, perCapita, colorDomain, txC, palette],
+    [colorMetric, perCapita, colorDomain, txC],
   );
 
   // ---- Livelli con transizioni animate ----
@@ -243,7 +240,7 @@ export default function Map3D({
         />
       </DeckGL>
 
-      <Legenda metrica={colorMetric} palette={palette} />
+      <Legenda metrica={colorMetric} />
       <StatoCaricamento anno={year} loading={loading} errore={errore} riprova={riprova} />
     </div>
   );

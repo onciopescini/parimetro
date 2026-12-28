@@ -13,7 +13,7 @@ export default function Fonti() {
   return (
     <>
       <div className="pointer-events-none absolute inset-x-0 bottom-0 z-30 flex justify-center px-2 pb-1">
-        <p className="pointer-events-auto rounded bg-crema px-2 py-0.5 text-center text-xs leading-tight text-grigio">
+        <p className="pointer-events-auto rounded bg-nebbia px-2 py-0.5 text-center text-xs leading-tight text-grigio">
           Dati ISTAT e BDAP/SIOPE (CC BY) · © OpenStreetMap · © CARTO ·{" "}
           <button
             onClick={() => setAperto(true)}
@@ -38,7 +38,7 @@ export default function Fonti() {
           aria-label="Fonti e metodo"
         >
           <div
-            className="max-h-[85vh] w-full max-w-xl overflow-y-auto rounded-[28px] border border-[var(--color-bordo)] bg-crema p-5 text-sm leading-relaxed text-inchiostro shadow-[0_12px_40px_rgba(27,26,46,0.16)]"
+            className="max-h-[85vh] w-full max-w-xl overflow-y-auto rounded-lg border border-bordo bg-nebbia p-5 text-sm leading-relaxed text-inchiostro shadow-[0_12px_40px_rgba(16,34,43,0.16)]"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="flex items-start justify-between gap-3">
@@ -46,7 +46,7 @@ export default function Fonti() {
               <button
                 onClick={() => setAperto(false)}
                 aria-label="Chiudi"
-                className="rounded-2xl p-1.5 text-grigio hover:bg-sabbia/30 hover:text-inchiostro"
+                className="rounded-md p-1.5 text-grigio hover:bg-bruma/30 hover:text-inchiostro"
               >
                 <X size={16} />
               </button>

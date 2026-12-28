@@ -7,7 +7,7 @@ export const TICK = { fill: "var(--color-grigio)", fontSize: 12 };
 export const TOOLTIP_STYLE = {
   backgroundColor: "var(--color-carta)",
   border: "1px solid var(--color-bordo)",
-  borderRadius: 16,
+  borderRadius: 6,
   color: "var(--color-inchiostro)",
   fontSize: 13,
 };

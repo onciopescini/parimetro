@@ -3,6 +3,8 @@ import Link from "next/link";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import Ricerca from "@/components/home/Ricerca";
+import PiePagina from "@/components/pagina/PiePagina";
+import Testata from "@/components/pagina/Testata";
 import Prova, { type ProvaDati } from "@/components/home/Prova";
 
 export const metadata: Metadata = {
@@ -12,26 +14,33 @@ export const metadata: Metadata = {
 };
 
 const H2 = "font-display text-2xl font-semibold leading-tight sm:text-3xl";
-const CARD = "rounded-lg border border-[var(--color-bordo)] bg-carta p-5";
+const CARD = "flex flex-col border-t-2 border-inchiostro pt-4";
 
 // La prova in home: un comune reale, letto a tempo di build dai file pubblicati (il sito resta statico)
 function provaReale(): ProvaDati {
   const leggi = <T,>(p: string) => JSON.parse(readFileSync(join(process.cwd(), "public", p), "utf8")) as T;
-  const indice = leggi<{ istat: string; name: string; province: string }[]>("dati/indice.json");
-  // In produzione c'e' sempre Milano (015146): la prima voce dell'indice serve
-  // solo alle fixture di sviluppo, per cui la build in CI non resta senza prova.
-  const voce = indice.find((v) => v.istat === "015146") ?? indice[0];
-  const d = leggi<{ history: { year: number; expenditure_pc: number; autonomia: number | null }[]; peers: Record<string, { expenditure_pc: number | null }> }>(
-    `dati/comune/${voce.istat}.json`,
-  );
+  const indice = leggi<{ istat: string; name: string; region: string; population: number }[]>("dati/indice.json");
+  // In produzione c'e' sempre Campobasso (070006), che sta in una fascia con piu' di 400 comuni: la prima voce
+  // dell'indice serve solo alle fixture di sviluppo, per cui la build in CI non resta senza prova.
+  const voce = indice.find((v) => v.istat === "070006") ?? indice[0];
+  const d = leggi<{
+    sagoma?: string | null;
+    history: { year: number; expenditure_pc: number; autonomia: number | null }[];
+    peers: Record<string, { n: number; expenditure_pc: number | null; pct_expenditure: number | null }>;
+  }>(`dati/comune/${voce.istat}.json`);
   const riga = d.history.find((r) => r.year === 2024)!;
+  const simili = d.peers["2024"];
   return {
     nome: voce.name,
-    provincia: voce.province,
+    regione: voce.region,
+    abitanti: voce.population,
     anno: 2024,
     spesa: Math.round(riga.expenditure_pc),
-    mediana: Math.round(d.peers["2024"].expenditure_pc!),
+    mediana: Math.round(simili.expenditure_pc!),
+    posizione: simili.pct_expenditure,
+    simili: simili.n,
     autonomia: riga.autonomia,
+    sagoma: d.sagoma ?? null,
     istat: voce.istat,
   };
 }
@@ -86,59 +95,44 @@ export default function Home() {
   const nComuni = (pub("indice.json") as unknown[]).length;
   const anni = pub("anni.json") as number[];
   return (
-    <main className="min-h-dvh bg-crema px-4 pb-16 font-testo text-base leading-relaxed text-inchiostro sm:px-6">
-      <div className="mx-auto max-w-4xl">
-        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(JSON_LD).replace(/</g, "\\u003c") }} />
-        {/* Intestazione */}
-        <header className="flex flex-wrap items-center justify-between gap-x-6 border-b border-[var(--color-bordo)] py-4">
-          <p className="flex items-center gap-2" aria-label="Parimetro">
-            <span className="h-3 w-9 rounded-sm bg-mirtillo" aria-hidden="true" />
-            <span className="font-display text-xl font-bold tracking-tight">Parimetro</span>
-            <span className="hidden text-sm text-grigio sm:inline">· finanza dei comuni italiani</span>
-          </p>
-          <nav aria-label="Principale" className="flex flex-wrap items-center gap-x-5 text-base font-semibold">
-            <Link href="/comuni" className="inline-flex min-h-11 items-center underline-offset-4 hover:underline">Comuni</Link>
-            <Link href="/mappa" className="inline-flex min-h-11 items-center underline-offset-4 hover:underline">Mappa e classifiche</Link>
-            <Link href="/confronta" className="inline-flex min-h-11 items-center underline-offset-4 hover:underline">Confronta</Link>
-            <Link href="/tabella" className="inline-flex min-h-11 items-center underline-offset-4 hover:underline">Tabella</Link>
-            <Link href="/territori" className="inline-flex min-h-11 items-center underline-offset-4 hover:underline">Regioni</Link>
-            <Link href="/note" className="inline-flex min-h-11 items-center underline-offset-4 hover:underline">Note</Link>
-            <Link href="/metodo" className="inline-flex min-h-11 items-center underline-offset-4 hover:underline">Metodo</Link>
-            <Link href="/stampa" className="inline-flex min-h-11 items-center underline-offset-4 hover:underline">Stampa</Link>
-            <Link href="/enti" className="inline-flex min-h-11 items-center underline-offset-4 hover:underline">Per enti</Link>
-          </nav>
-        </header>
-
-        {/* Ricerca: il primo gesto di chi arriva e' cercare il proprio ente */}
-        <section className="pt-12 sm:pt-16">
-          <h1 className="font-display text-3xl font-semibold leading-tight sm:text-4xl">Entrate e spese dei comuni italiani, confrontate con gli enti simili</h1>
-          <p className="mt-4 max-w-3xl text-lg text-grigio">
-            Dati di cassa SIOPE, redditi IRPEF, progetti PNRR e di coesione, appalti ANAC: per ogni comune, con la fonte accanto a ogni numero e il
-            confronto con i comuni della stessa fascia di popolazione. Parimetro non esprime giudizi sulle amministrazioni.
-          </p>
-          <div className="mt-8 rounded-lg border border-[var(--color-bordo)] bg-carta p-5 sm:p-6">
-            <Ricerca nComuni={nComuni} anni={`${anni[0]}–${anni[anni.length - 1]}`} />
-          </div>
-        </section>
+    <main className="min-h-dvh bg-nebbia pb-10 font-testo text-base leading-relaxed text-inchiostro">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(JSON_LD).replace(/</g, "\\u003c") }} />
+      {/* Ricerca: il primo gesto di chi arriva e' cercare il proprio ente */}
+      <div className="bg-petrolio px-4 text-white sm:px-6">
+        <div className="mx-auto max-w-5xl">
+          <Testata suScuro />
+          <section className="pb-10 pt-12 sm:pt-16">
+            <h1 className="max-w-3xl text-balance font-display text-4xl font-semibold leading-[1.08] sm:text-6xl">Ogni comune, misurato fra i suoi pari</h1>
+            <p className="mt-5 max-w-2xl text-lg">
+              Entrate, spese, redditi, PNRR e appalti dei comuni italiani, confrontati con gli enti della stessa dimensione. Con la fonte accanto a ogni
+              numero e nessun giudizio sulle amministrazioni.
+            </p>
+            <div className="mt-8 rounded-md bg-carta p-5 text-inchiostro sm:p-6">
+              <Ricerca nComuni={nComuni} anni={`${anni[0]}–${anni[anni.length - 1]}`} />
+            </div>
+          </section>
+        </div>
+      </div>
+      <div className="mx-auto max-w-[calc(64rem+2rem)] px-4 sm:max-w-[calc(64rem+3rem)] sm:px-6">
 
         {/* Tre accessi */}
         <section className="mt-12" aria-labelledby="strumenti">
           <h2 id="strumenti" className="sr-only">Strumenti</h2>
-          <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          <ul className="grid gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
             <li className={CARD}>
               <h3 className="text-lg font-semibold">Scheda del comune</h3>
               <p className="mt-1 text-base text-grigio">Indicatori, spesa per area, serie storica, investimenti e appalti, in testo e tabelle.</p>
-              <Link href="/comuni" className="mt-3 inline-flex min-h-11 items-center font-semibold text-mirtillo underline underline-offset-2">Elenco per regione</Link>
+              <Link href="/comuni" className="mt-auto inline-flex min-h-11 items-center pt-2 font-semibold text-petrolio underline underline-offset-2">Elenco per regione</Link>
             </li>
             <li className={CARD}>
               <h3 className="text-lg font-semibold">Mappa e classifiche</h3>
               <p className="mt-1 text-base text-grigio">Tutti i comuni su una mappa, con classifiche per indicatore, regione e fascia di popolazione.</p>
-              <Link href="/mappa" className="mt-3 inline-flex min-h-11 items-center font-semibold text-mirtillo underline underline-offset-2">Apri la mappa</Link>
+              <Link href="/mappa" className="mt-auto inline-flex min-h-11 items-center pt-2 font-semibold text-petrolio underline underline-offset-2">Apri la mappa</Link>
             </li>
             <li className={CARD}>
               <h3 className="text-lg font-semibold">Confronto libero</h3>
               <p className="mt-1 text-base text-grigio">Fino a 10 comuni a scelta, sullo stesso anno, in una tabella da scaricare in CSV.</p>
-              <Link href="/confronta" className="mt-3 inline-flex min-h-11 items-center font-semibold text-mirtillo underline underline-offset-2">Confronta</Link>
+              <Link href="/confronta" className="mt-auto inline-flex min-h-11 items-center pt-2 font-semibold text-petrolio underline underline-offset-2">Confronta</Link>
             </li>
             <li className={CARD}>
               <h3 className="text-lg font-semibold">Interroga i dati</h3>
@@ -146,7 +140,7 @@ export default function Home() {
                 Domande in linguaggio naturale. I numeri li calcola il codice dai dati pubblicati; il testo passa da fornitori esterni (
                 <Link href="/privacy" className="underline underline-offset-2">privacy</Link>).
               </p>
-              <Link href="/mappa" className="mt-3 inline-flex min-h-11 items-center font-semibold text-mirtillo underline underline-offset-2">Dalla mappa</Link>
+              <Link href="/mappa" className="mt-auto inline-flex min-h-11 items-center pt-2 font-semibold text-petrolio underline underline-offset-2">Dalla mappa</Link>
             </li>
           </ul>
         </section>
@@ -160,7 +154,7 @@ export default function Home() {
         </section>
 
         {/* Avvertenze di metodo */}
-        <section className="mt-14 border-l-4 border-mirtillo bg-carta p-5 sm:p-6" aria-labelledby="avvertenze">
+        <section className="mt-14 rounded-md bg-carta p-5 sm:p-8" aria-labelledby="avvertenze">
           <h2 id="avvertenze" className={H2}>Avvertenze di metodo</h2>
           <ul className="mt-4 list-disc space-y-3 pl-5">
             <li>
@@ -175,7 +169,7 @@ export default function Home() {
               <strong>Il dato mancante resta mancante.</strong> Non viene trattato come zero né stimato.
             </li>
           </ul>
-          <Link href="/metodo" className="mt-4 inline-flex min-h-11 items-center font-semibold text-mirtillo underline underline-offset-2">Metodo completo</Link>
+          <Link href="/metodo" className="mt-4 inline-flex min-h-11 items-center font-semibold text-petrolio underline underline-offset-2">Metodo completo</Link>
         </section>
 
         {/* Fonti */}
@@ -196,7 +190,7 @@ export default function Home() {
                 ["Italia Domani · OpenCoesione", "Progetti PNRR e delle politiche di coesione"],
                 ["ANAC", "Lotti di gara (CIG) banditi dai comuni, licenza CC BY-SA 4.0"],
               ].map(([nome, descrizione]) => (
-                <tr key={nome} className="border-b border-[var(--color-bordo)]">
+                <tr key={nome} className="border-b border-bordo">
                   <th scope="row" className="py-2 pr-4 font-semibold">{nome}</th>
                   <td className="py-2">{descrizione}</td>
                 </tr>
@@ -205,20 +199,7 @@ export default function Home() {
           </table>
         </section>
 
-        <footer className="mt-16 border-t border-[var(--color-bordo)] pt-6 text-sm text-grigio">
-          <p>
-            Per la divulgazione: <Link className="underline underline-offset-2" href="/scoperte">Scoperte dai bilanci</Link> ·{" "}
-            <Link className="underline underline-offset-2" href="/gioco">Quiz sulla spesa</Link>
-          </p>
-          <p className="mt-2">
-            Codice pubblicato con licenza MIT · dati pubblicati con licenza CC BY-SA 4.0 ·{" "}
-            <a className="inline-flex min-h-11 items-center font-semibold underline underline-offset-2" href="https://github.com/onciopescini/parimetro">GitHub</a> ·{" "}
-            <Link className="inline-flex min-h-11 items-center font-semibold underline underline-offset-2" href="/privacy">Privacy</Link> ·{" "}
-            <Link className="inline-flex min-h-11 items-center font-semibold underline underline-offset-2" href="/rettifiche">Correzioni</Link> ·{" "}
-            <Link className="inline-flex min-h-11 items-center font-semibold underline underline-offset-2" href="/ai">Uso dell&apos;AI</Link> ·{" "}
-            <Link className="inline-flex min-h-11 items-center font-semibold underline underline-offset-2" href="/accessibilita">Accessibilità</Link>
-          </p>
-        </footer>
+        <PiePagina />
       </div>
     </main>
   );

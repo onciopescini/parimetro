@@ -18,7 +18,7 @@ export default function SpesaPerCategoria({
 }) {
   if (!categorie) {
     return (
-      <p className="rounded-3xl border border-[var(--color-bordo)] bg-carta p-3 text-sm leading-relaxed text-grigio">
+      <p className="rounded-md border border-bordo bg-carta p-3 text-sm leading-relaxed text-grigio">
         Il dettaglio per voce di spesa non è disponibile per il {year}.
       </p>
     );
@@ -38,7 +38,7 @@ export default function SpesaPerCategoria({
   return (
     <div className="space-y-4">
       {concentrata && (
-        <p className="rounded-3xl border border-limone bg-limone/30 p-3 text-sm leading-relaxed text-inchiostro">
+        <p className="rounded-md border border-evidenza bg-evidenza/30 p-3 text-sm leading-relaxed text-inchiostro">
           Il {Math.round((100 * concentrata.importo) / totale)}% della spesa dell&apos;anno è una sola
           voce (&ldquo;{concentrata.descrizione}&rdquo;, {eur(concentrata.importo, true)}): un
           investimento isolato, non la spesa corrente. I confronti con i comuni simili
@@ -48,13 +48,13 @@ export default function SpesaPerCategoria({
       {/* Indice di spesa non classificata: quanto di cio' che il comune ha pagato si
           riesce a ricondurre a un servizio e quanto no. Dice quanto fidarsi delle
           barre qui sotto, e vale per tutti i comuni, non solo per i casi estremi. */}
-      <section className="rounded-3xl border border-[var(--color-bordo)] bg-carta p-3">
+      <section className="rounded-md border border-bordo bg-carta p-3">
         <div className="flex items-baseline justify-between text-xs">
           <span className="text-inchiostro">Spesa riconducibile a un servizio</span>
           <span className="font-semibold text-inchiostro">{(100 - quotaNa).toFixed(0)}%</span>
         </div>
-        <div className="mt-1.5 flex h-1.5 overflow-hidden rounded-full bg-sabbia/50">
-          <div className="h-full bg-menta" style={{ width: `${100 - quotaNa}%` }} />
+        <div className="mt-1.5 flex h-1.5 overflow-hidden rounded-xs bg-bruma/50">
+          <div className="h-full bg-conferma" style={{ width: `${100 - quotaNa}%` }} />
         </div>
         <p className="mt-1.5 text-xs leading-snug text-grigio">
           {quotaNa < 1
@@ -79,12 +79,12 @@ export default function SpesaPerCategoria({
                     {eur(a.importo, true)} · {eur(a.pc)}/ab
                   </span>
                 </div>
-                <div className="mt-1 h-2.5 overflow-hidden rounded-full bg-sabbia/50">
+                <div className="mt-1 h-2.5 overflow-hidden rounded-xs bg-bruma/50">
                   <div
-                    className="h-full rounded-full"
+                    className="h-full rounded-xs"
                     style={{
                       width: `${(100 * a.importo) / massimo}%`,
-                      backgroundColor: a.area === "non_attribuibile" ? "var(--color-sabbia)" : (COLORE_AREA[a.area] ?? "var(--color-mirtillo)"),
+                      backgroundColor: a.area === "non_attribuibile" ? "var(--color-bruma)" : (COLORE_AREA[a.area] ?? "var(--color-petrolio)"),
                     }}
                   />
                 </div>

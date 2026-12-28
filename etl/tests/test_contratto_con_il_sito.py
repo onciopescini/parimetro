@@ -49,3 +49,16 @@ def test_percorsi_diversi_non_collidono(esportatore):
     assert all(len(p) == 1 for p in per_regione.values())
     tutti = italia | set().union(*per_regione.values())
     assert len(tutti) == len(italia) + len(metriche) * len(regioni)
+
+
+def test_sagome_solo_quelle_presenti(esportatore):
+    """Un confine vuoto non diventa una stringa vuota nel JSON: il sito mostra la sagoma solo se c'e'."""
+
+    class Cursore:
+        def execute(self, sql):
+            assert "st_assvg" in sql.lower()
+
+        def fetchall(self):
+            return [("070006", "M0 0L10 0L10 10Z"), ("999999", None), ("999998", "")]
+
+    assert esportatore.sagome(Cursore()) == {"070006": "M0 0L10 0L10 10Z"}

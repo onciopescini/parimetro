@@ -8,8 +8,8 @@ import { slugComune } from "@/lib/pagina/comune";
 import { csvTabella, filtraOrdina, type Colonna, type Filtri, type RigaTabella } from "@/lib/tabella";
 
 const PER_PAGINA = 50;
-const CAMPO = "mt-1 block w-full rounded-lg border border-[var(--color-bordo)] bg-white px-3 py-2.5 text-base text-inchiostro";
-const BOTTONE = "inline-flex min-h-11 items-center rounded-lg border border-[var(--color-bordo)] bg-carta px-4 text-base font-semibold disabled:opacity-40";
+const CAMPO = "mt-1 block w-full rounded-lg border border-bordo bg-white px-3 py-2.5 text-base text-inchiostro";
+const BOTTONE = "inline-flex min-h-11 items-center rounded-lg border border-bordo bg-carta px-4 text-base font-semibold disabled:opacity-40";
 
 // useGrouping "always": in italiano Intl non metterebbe il punto nei numeri di quattro cifre (9834)
 const n0 = new Intl.NumberFormat("it-IT", { maximumFractionDigits: 0, useGrouping: "always" });
@@ -153,14 +153,14 @@ export default function Tabella() {
         </button>
       </div>
 
-      <div className="mt-3 overflow-x-auto rounded-lg border border-[var(--color-bordo)] bg-carta" tabIndex={0} aria-label="Tabella dei comuni, scorrevole">
+      <div className="mt-3 overflow-x-auto rounded-lg border border-bordo bg-carta" tabIndex={0} aria-label="Tabella dei comuni, scorrevole">
         <table className="w-full border-collapse text-base tabular-nums">
           <caption className="sr-only">
             Comuni {annoUsato}, ordinati per {COLONNE.find((c) => c.k === f.ordina)?.label} {f.verso === "asc" ? "crescente" : "decrescente"}. Le
             intestazioni sono pulsanti per cambiare ordinamento.
           </caption>
           <thead>
-            <tr className="border-b border-[var(--color-bordo)]">
+            <tr className="border-b border-bordo">
               {COLONNE.map((c) => (
                 <th
                   key={c.k}
@@ -178,7 +178,7 @@ export default function Tabella() {
           </thead>
           <tbody>
             {visibili.map((r) => (
-              <tr key={r.istat} className="border-b border-[var(--color-bordo)] last:border-0">
+              <tr key={r.istat} className="border-b border-bordo last:border-0">
                 {COLONNE.map((c) =>
                   c.k === "name" ? (
                     <th key={c.k} scope="row" className="px-3 py-2 text-left font-semibold">

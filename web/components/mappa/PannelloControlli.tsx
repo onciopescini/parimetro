@@ -5,6 +5,7 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { Trophy, UserRound } from "lucide-react";
+import Marchio from "@/components/Marchio";
 import { METRIC_LABELS, type MetricKey } from "@/components/map/metriche";
 
 // "debt" resta fuori: i dati SIOPE sono di cassa e non conoscono lo stock di indebitamento, quindi la metrica darebbe
@@ -16,9 +17,9 @@ export function metricaDa(v: string | null, predefinita: MetricKey): MetricKey {
   return v && (METRICS as string[]).includes(v) ? (v as MetricKey) : predefinita;
 }
 
-const bottone = "w-full rounded-xl border px-2 py-1.5 text-xs transition-colors";
-const acceso = "border-mirtillo bg-mirtillo text-white";
-const spento = "border-[var(--color-bordo)] bg-carta text-inchiostro hover:bg-sabbia/30";
+const bottone = "w-full rounded-md border px-2 py-1.5 text-xs transition-colors";
+const acceso = "border-petrolio bg-petrolio text-white";
+const spento = "border-bordo bg-carta text-inchiostro hover:bg-bruma/30";
 
 function SceltaMetrica({ id, etichetta, valore, onCambia, className }: { id: string; etichetta: string; valore: MetricKey; onCambia: (m: MetricKey) => void; className: string }) {
   return (
@@ -30,7 +31,7 @@ function SceltaMetrica({ id, etichetta, valore, onCambia, className }: { id: str
         id={id}
         value={valore}
         onChange={(e) => onCambia(e.target.value as MetricKey)}
-        className="mt-1 w-full rounded-xl border border-[var(--color-bordo)] bg-carta px-2 py-1 text-xs text-inchiostro"
+        className="mt-1 w-full rounded-md border border-bordo bg-carta px-2 py-1 text-xs text-inchiostro"
       >
         {METRICS.map((m) => (
           <option key={m} value={m}>
@@ -69,13 +70,15 @@ export interface PropsPannello {
 export default function PannelloControlli(p: PropsPannello) {
   return (
     <div
-      className={`pointer-events-auto absolute left-4 top-4 max-h-[calc(100dvh-9rem)] w-64 overflow-y-auto rounded-3xl border border-[var(--color-bordo)] bg-crema p-3 text-inchiostro ${
+      className={`pointer-events-auto absolute left-4 top-4 max-h-[calc(100dvh-9rem)] w-64 overflow-y-auto rounded-md border border-bordo bg-nebbia p-3 text-inchiostro ${
         p.nascosto ? "hidden" : p.drawerAperto ? "hidden md:block" : ""
       }`}
     >
-      <div className="flex items-baseline justify-between">
-        <h1 className="text-sm font-semibold">
-          <Link href="/" className="hover:underline">Parimetro</Link>
+      <div className="flex items-center justify-between">
+        <h1>
+          <Link href="/" className="inline-flex min-h-8 items-center" aria-label="Parimetro, torna alla home">
+            <Marchio piccolo />
+          </Link>
         </h1>
         <span className="text-xs uppercase tracking-wider text-grigio">3D</span>
       </div>
@@ -96,8 +99,8 @@ export default function PannelloControlli(p: PropsPannello) {
           <button
             key={y}
             onClick={() => p.setYear(y)}
-            className={`rounded-xl px-2 py-1 text-xs transition-colors ${
-              y === p.year ? "bg-mirtillo text-white" : "text-grigio hover:bg-sabbia/30 hover:text-inchiostro"
+            className={`rounded-md px-2 py-1 text-xs transition-colors ${
+              y === p.year ? "bg-petrolio text-white" : "text-grigio hover:bg-bruma/30 hover:text-inchiostro"
             }`}
           >
             {y}
@@ -128,7 +131,7 @@ export default function PannelloControlli(p: PropsPannello) {
       <button
         data-guida="classifiche"
         onClick={p.onClassifiche}
-        className="mt-1.5 flex w-full items-center justify-center gap-1.5 rounded-xl border border-[var(--color-bordo)] bg-carta px-2 py-1.5 text-xs text-inchiostro transition-colors hover:bg-sabbia/30"
+        className="mt-1.5 flex w-full items-center justify-center gap-1.5 rounded-md border border-bordo bg-carta px-2 py-1.5 text-xs text-inchiostro transition-colors hover:bg-bruma/30"
       >
         <Trophy size={12} /> Classifiche
       </button>
@@ -136,7 +139,7 @@ export default function PannelloControlli(p: PropsPannello) {
       {/* Alternativa accessibile alla mappa: gli stessi dati in una tabella ordinabile */}
       <a
         href={`/tabella?anno=${p.annoTabella}`}
-        className="mt-1.5 flex min-h-9 w-full items-center justify-center gap-1.5 rounded-xl border border-[var(--color-bordo)] bg-carta px-2 py-1.5 text-xs text-inchiostro transition-colors hover:bg-sabbia/30"
+        className="mt-1.5 flex min-h-9 w-full items-center justify-center gap-1.5 rounded-md border border-bordo bg-carta px-2 py-1.5 text-xs text-inchiostro transition-colors hover:bg-bruma/30"
       >
         Vista a tabella
       </a>
@@ -144,7 +147,7 @@ export default function PannelloControlli(p: PropsPannello) {
       {p.account && (
         <button
           onClick={p.account.onClick}
-          className="mt-1.5 flex w-full items-center justify-center gap-1.5 rounded-xl border border-[var(--color-bordo)] bg-carta px-2 py-2 text-sm font-semibold text-inchiostro transition-colors hover:bg-sabbia/30"
+          className="mt-1.5 flex w-full items-center justify-center gap-1.5 rounded-md border border-bordo bg-carta px-2 py-2 text-sm font-semibold text-inchiostro transition-colors hover:bg-bruma/30"
         >
           <UserRound size={14} /> {p.account.dentro ? "Il mio spazio" : "Accedi (facoltativo)"}
         </button>
@@ -152,7 +155,7 @@ export default function PannelloControlli(p: PropsPannello) {
 
       <button
         onClick={p.onGuida}
-        className="mt-1.5 w-full rounded-xl px-2 py-1.5 text-xs font-semibold text-mirtillo underline underline-offset-2 hover:bg-sabbia/30"
+        className="mt-1.5 w-full rounded-md px-2 py-1.5 text-xs font-semibold text-petrolio underline underline-offset-2 hover:bg-bruma/30"
       >
         Come si legge
       </button>

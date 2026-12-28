@@ -123,16 +123,16 @@ export default function RankingPanel({
   }, [q, caricaClassifica, chiave]);
 
   const sel =
-    "mt-1 w-full rounded-xl border border-[var(--color-bordo)] bg-crema px-2 py-1 text-xs text-inchiostro";
+    "mt-1 w-full rounded-md border border-bordo bg-nebbia px-2 py-1 text-xs text-inchiostro";
   const etichetta = "mt-2 block text-xs uppercase tracking-wider text-grigio";
 
   return (
-    <div className="pointer-events-auto absolute left-4 top-4 flex max-h-[calc(100dvh-2rem)] w-72 flex-col rounded-3xl border border-[var(--color-bordo)] bg-crema p-3 text-inchiostro">
+    <div className="pointer-events-auto absolute left-4 top-4 flex max-h-[calc(100dvh-2rem)] w-72 flex-col rounded-md border border-bordo bg-nebbia p-3 text-inchiostro">
       <div className="flex items-center gap-2">
         <button
           onClick={onClose}
           aria-label="Torna ai controlli"
-          className="rounded-xl p-1 text-grigio hover:bg-sabbia/30 hover:text-inchiostro"
+          className="rounded-md p-1 text-grigio hover:bg-bruma/30 hover:text-inchiostro"
         >
           <ArrowLeft size={14} />
         </button>
@@ -149,10 +149,10 @@ export default function RankingPanel({
           <button
             key={label}
             onClick={() => setQ((x) => ({ ...x, desc: v }))}
-            className={`flex-1 rounded-xl px-2 py-1 text-xs transition-colors ${
+            className={`flex-1 rounded-md px-2 py-1 text-xs transition-colors ${
               q.desc === v
-                ? "bg-mirtillo text-white"
-                : "text-grigio hover:bg-sabbia/30 hover:text-inchiostro"
+                ? "bg-petrolio text-white"
+                : "text-grigio hover:bg-bruma/30 hover:text-inchiostro"
             }`}
           >
             {label}
@@ -247,7 +247,7 @@ export default function RankingPanel({
             <button
               key={r.istat}
               onClick={() => onSelect(r)}
-              className="flex w-full items-baseline gap-2 rounded-xl px-1.5 py-1.5 text-left hover:bg-sabbia/30"
+              className="flex w-full items-baseline gap-2 rounded-md px-1.5 py-1.5 text-left hover:bg-bruma/30"
             >
               <span className="w-4 shrink-0 text-xs tabular-nums text-grigio">
                 {r.posizione}
@@ -258,7 +258,7 @@ export default function RankingPanel({
                   {eConcentrata(r.concentrata) && (
                     <span
                       title={`Il ${Math.round(Number(r.concentrata ?? 0))}% della spesa dell'anno è una sola voce: il pro capite non è confrontabile con i vicini.`}
-                      className="ml-1.5 rounded bg-limone/30 px-1 py-px text-xs font-medium text-inchiostro"
+                      className="ml-1.5 rounded bg-evidenza/30 px-1 py-px text-xs font-medium text-inchiostro"
                     >
                       spesa concentrata
                     </span>

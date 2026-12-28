@@ -6,6 +6,7 @@
 // simili, non un voto; sotto 100 contribuenti la media del reddito e' instabile; gli importi dei lotti sono a
 // base di gara). Niente giudizi.
 
+import { COLORI, MENU, righelloSvg, sagomaSvg, segnoSvg } from "../marchio";
 import { SCRIPT_MISURA } from "../misura";
 import { AREE } from "../categorie";
 import { senzaAccenti } from "../dati";
@@ -54,6 +55,8 @@ export interface DatiComune {
   /** Versione del metodo e data dell'export (05_esporta_statico.py) */
   metodo?: string;
   aggiornato?: string;
+  /** Confine come tracciato SVG, viewBox 0 0 1000 1000 */
+  sagoma?: string | null;
   history: RigaStorico[];
   peers?: Record<string, Simili | null>;
   categorie?: Record<string, { totale?: number; aree: AreaDati[]; voci?: { descrizione: string; importo: number }[] } | null>;
@@ -113,48 +116,55 @@ const ultimo = <T>(o: Record<string, T> | null | undefined): [string, T] | null 
 };
 
 // ---------------------------------------------------------------- aspetto (l'identita' di Parimetro)
-/** Il segno: due pillole di lunghezza diversa su un quadrato tondo. */
-export const SEGNO =
-  '<svg class="segno" viewBox="0 0 48 48" width="40" height="40" aria-hidden="true"><rect width="48" height="48" rx="15" fill="#3B3BD6"/>' +
-  '<rect x="10" y="15" width="20" height="8" rx="4" fill="#FFF6E5"/><rect x="10" y="26" width="29" height="8" rx="4" fill="#FFD23F"/></svg>';
+/** La testata delle pagine servite dalle Functions: stesso marchio e stesse voci delle pagine Next (Testata.tsx). */
+const testata = (origine: string) =>
+  `<header><a class="marchio" href="${esc(origine)}/" aria-label="Parimetro, torna alla home">${segnoSvg(28, "currentColor", "var(--tacca)")}<span>Parimetro</span></a>` +
+  `<nav aria-label="Principale">${MENU.map((v) => `<a href="${esc(origine)}${v.href}">${esc(v.nome)}</a>`).join("")}</nav></header>`;
 
 /**
- * I caratteri stanno sul nostro sito (public/fonts, licenza OFL): nessuna richiesta a terzi. Tono da strumento:
- * fondo neutro, tutto in Figtree, cifre tabellari, niente animazioni. In modalita' scura si inverte, senza cambiare voce.
+ * I caratteri stanno sul nostro sito (public/fonts, licenza OFL): nessuna richiesta a terzi. I colori sono quelli di
+ * lib/marchio.ts. In modalita' scura si inverte, senza cambiare voce.
  */
 export const STILE = `
-@font-face{font-family:"Figtree";src:url(/fonts/figtree-latin.woff2) format("woff2");font-weight:400 700;font-display:swap}
-:root{--fg:#1B1A2E;--bg:#F4F5F7;--carta:#FFFFFF;--mut:#555A6B;--line:#DFE2E8;--link:#3B3BD6;--acc:#3B3BD6}
-@media (prefers-color-scheme:dark){:root{--fg:#FFF6E5;--bg:#1B1A2E;--carta:#26243F;--mut:#B9B5D6;--line:#3A3860;--link:#B8A1FF;--acc:#B8A1FF}}
-body{margin:0;background:var(--bg);color:var(--fg);font:18px/1.65 Figtree,system-ui,sans-serif;font-variant-numeric:tabular-nums}
-main,header,footer{max-width:46rem;margin:0 auto;padding:0 1.25rem}
-header{padding-top:.6rem;display:flex;justify-content:space-between;align-items:center;font-weight:600}header a{display:inline-flex;align-items:center;min-height:44px}
-a{color:var(--link);text-underline-offset:3px}.marchio{display:flex;align-items:center;gap:.6rem;color:var(--fg);text-decoration:none;font:700 1.4rem/1 Figtree,system-ui,sans-serif;letter-spacing:-.01em}
-h1,h2{font-family:Figtree,system-ui,sans-serif;font-weight:700;letter-spacing:-.01em}
-h1{font-size:2rem;line-height:1.15;margin:1.4rem 0}h2{font-size:1.45rem;line-height:1.15;margin:2.6rem 0 .6rem}
+@font-face{font-family:"Plex";src:url(/fonts/ibm-plex-sans-latin-400.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Plex";src:url(/fonts/ibm-plex-sans-latin-600.woff2) format("woff2");font-weight:500 700;font-display:swap}
+@font-face{font-family:"Plex Condensed";src:url(/fonts/ibm-plex-sans-condensed-latin-600.woff2) format("woff2");font-weight:500 800;font-display:swap}
+:root{color-scheme:light dark;--fg:${COLORI.inchiostro};--bg:${COLORI.nebbia};--carta:${COLORI.carta};--mut:${COLORI.grigio};--line:${COLORI.bordo};--link:${COLORI.petrolio};--med:#8FA3AB;--tacca:${COLORI.segnale}}
+@media (prefers-color-scheme:dark){:root{--fg:#EDF2F4;--bg:#10222B;--carta:#18303B;--mut:#A9BCC4;--line:#2F4A56;--link:#8CC9D8;--med:#6F8790;--tacca:${COLORI.segnaleChiaro}}}
+body{margin:0;background:var(--bg);color:var(--fg);font:18px/1.6 Plex,system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main,header,footer{max-width:50rem;margin:0 auto;padding:0 1.25rem;box-sizing:border-box}
+header{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;column-gap:1.5rem;padding-top:.75rem}
+header::after{content:"";flex-basis:100%;border-bottom:2px solid var(--fg);margin-top:.5rem}
+header nav{display:flex;flex-wrap:wrap;column-gap:1.25rem;font-size:1rem;font-weight:600}header a{display:inline-flex;align-items:center;min-height:44px;color:var(--fg);text-decoration:none}header nav a:hover{text-decoration:underline}
+a{color:var(--link);text-underline-offset:3px}.marchio{gap:.55rem;font:600 1.5rem/1 "Plex Condensed",system-ui,sans-serif;letter-spacing:-.01em}
+h1,h2{font-family:"Plex Condensed",system-ui,sans-serif;font-weight:600;text-wrap:balance}
+h1{font-size:2.9rem;line-height:1.05;margin:0}h2{font-size:1.7rem;line-height:1.15;margin:2.8rem 0 .6rem}
+.capo{display:flex;align-items:center;gap:1.5rem;margin:2rem 0 1.2rem}.capo svg{flex:none;color:var(--link)}.capo p{margin:.4rem 0 0;color:var(--mut)}
+.dove{margin:1.4rem 0;font-size:1.15rem}.dove p{margin:0 0 .8rem}.dove svg{display:block;width:100%;height:auto;color:var(--mut)}.estremi{display:flex;justify-content:space-between;color:var(--mut);font-size:.88rem;margin-top:.2rem}
+@media (max-width:34rem){h1{font-size:2.2rem}.capo{gap:1rem}.capo svg{width:72px;height:72px}}
 table{border-collapse:collapse;width:100%;font-size:1rem;margin:1rem 0;background:var(--carta);border:1px solid var(--line)}
 caption{text-align:left;color:var(--mut);padding:.2rem .2rem .5rem;font-size:.92rem}
 th,td{border-bottom:1px solid var(--line);padding:.55rem .8rem;text-align:right}th[scope=row],thead th:first-child{text-align:left}
-thead th{color:var(--mut);font-size:.82rem;text-transform:uppercase;letter-spacing:.05em}
-.avviso{background:var(--carta);border-left:4px solid var(--acc);padding:.8rem 1.1rem}
+thead th{color:var(--mut);font-size:.9rem;font-weight:600;border-bottom-color:var(--fg)}
+.avviso{background:var(--carta);border:2px solid var(--tacca);padding:.8rem 1.1rem}
 .nota{color:var(--mut);font-size:.92rem}
 .barre{margin:1rem 0 1.4rem}.riga-barra{margin:.7rem 0}
 .etichetta{display:flex;justify-content:space-between;gap:1rem;font-size:1rem}.etichetta b{font-weight:700}
 .pista{height:.75rem;border-radius:2px;background:var(--line);overflow:hidden;margin-top:.35rem}
 .riempi{height:100%;width:var(--w);border-radius:2px}
-.riempi.comune{background:var(--link)}.riempi.mediana{background:#9AA0AE}
+.riempi.comune{background:var(--link)}.riempi.mediana{background:var(--med)}
 .breve,.avvertenze,.parole{border-radius:6px;padding:1rem 1.25rem;margin:1.2rem 0}
 .breve{background:var(--carta);border:1px solid var(--line)}.breve ul{margin:.4rem 0 0;padding-left:1.2rem}.breve li{margin:.35rem 0}
-.avvertenze{background:var(--carta);border:1px solid var(--line);border-left:4px solid var(--acc)}.avvertenze h2,.breve h2,.parole h2{margin:.2rem 0 .4rem;font-size:1.3rem}
+.avvertenze{background:var(--carta);border:1px solid var(--line)}.avvertenze h2,.breve h2,.parole h2{margin:.2rem 0 .4rem;font-size:1.3rem}
 .avvertenze ul{margin:0;padding-left:1.2rem}.avvertenze li{margin:.3rem 0}
 .faq dt{font-weight:700;margin-top:.8rem}.faq dd{margin:.2rem 0 0}
 .simili ul{margin:.4rem 0 0;padding-left:1.2rem}.simili li{margin:.3rem 0}
 .parole dt{font-weight:700;margin-top:.7rem}.parole dd{margin:.15rem 0 0;color:var(--mut)}
 .cta{display:inline-block;margin:.4rem 0 1rem;padding:.8rem 1.5rem;border-radius:6px;background:var(--link);color:#fff;text-decoration:none;font-weight:700}
-@media (prefers-color-scheme:dark){.cta{color:#1B1A2E}}
+@media (prefers-color-scheme:dark){.cta{color:#10222B}}
 footer{padding-bottom:3.5rem;color:var(--mut);font-size:.92rem}
 .azioni{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;margin:.4rem 0 1rem}.azioni .cta{margin:0}
-.sec{display:inline-flex;align-items:center;min-height:44px;padding:0 1rem;border:1px solid var(--line);border-radius:6px;background:var(--carta);color:var(--fg);font:600 1rem Figtree,system-ui,sans-serif;text-decoration:none;cursor:pointer}
+.sec{display:inline-flex;align-items:center;min-height:44px;padding:0 1rem;border:1px solid var(--line);border-radius:6px;background:var(--carta);color:var(--fg);font:600 1rem Plex,system-ui,sans-serif;text-decoration:none;cursor:pointer}
 .citare{background:var(--carta);border:1px solid var(--line);border-radius:6px;padding:1rem 1.25rem;margin:1.2rem 0}.citare h2{margin:.2rem 0 .4rem;font-size:1.3rem}
 .cit{font-family:ui-monospace,Consolas,monospace;font-size:.92rem;background:var(--bg);padding:.6rem .8rem;border-radius:4px;user-select:all;overflow-wrap:anywhere}
 @media print{
@@ -229,6 +239,15 @@ export function paginaComune(v: VoceComune, d: DatiComune, origine: string, comu
   // -------- in breve e avvertenze: la prima cosa che si legge
   if (ult) {
     const punti: string[] = [];
+    // La posizione sul righello del marchio: dove sta il comune fra i simili, senza colori di giudizio
+    if (simili?.pct_expenditure != null) {
+      const p = Math.round(simili.pct_expenditure);
+      sezioni.push(
+        `<div class="dove"><p>Spende per abitante più del <strong>${p}%</strong> dei ${n0(simili.n)} comuni simili.</p>` +
+          righelloSvg(p, { larghezza: 760, tacca: "var(--tacca)", etichetta: `Posizione ${p} su una scala da 0 a 100 fra i comuni simili` }) +
+          `<div class="estremi" aria-hidden="true"><span>0</span><span>50</span><span>100</span></div></div>`,
+      );
+    }
     if (simili) {
       const c = rispettoAllaMediana(ult.expenditure_pc, simili.expenditure_pc);
       if (c) punti.push(`La spesa per abitante nel ${ult.year} è ${c} dei comuni simili: ${eur(ult.expenditure_pc)}, contro una mediana di ${eur(simili.expenditure_pc)}.`);
@@ -562,9 +581,9 @@ export function paginaComune(v: VoceComune, d: DatiComune, origine: string, comu
 <style>${STILE}</style>
 </head>
 <body>
-<header><a class="marchio" href="${esc(origine)}/">${SEGNO}<span>Parimetro</span></a><a href="${esc(origine)}/comuni">Tutti i comuni</a><a href="${esc(origine)}/metodo">Metodo</a></header>
+${testata(origine)}
 <main data-url="${esc(url)}">
-<h1>Comune di ${esc(v.name)}${esc(prov)}: entrate e spese di cassa per abitante</h1>
+<div class="capo">${sagomaSvg(d.sagoma, 112)}<div><h1>${esc(v.name)}</h1><p>Entrate e spese di cassa del comune, per abitante. ${esc(v.province)}, ${esc(v.region)}, ${n0(v.population)} abitanti.</p></div></div>
 <p class="azioni"><a class="cta" href="${esc(mappa)}">Apri sulla mappa</a> <a class="sec" href="${esc(url)}.csv" download>Scarica CSV</a> <button class="sec" type="button" onclick="window.print()">Stampa o salva PDF</button> <a class="sec" href="${esc(origine)}/confronta?c=${esc(v.istat)}">Confronta con altri</a> <a class="sec" href="#citare">Come citare</a></p>
 ${sezioni.length ? sezioni.join("\n") : `<p>Per questo comune non ci sono ancora dati di bilancio nella banca dati.</p>`}
 </main>
@@ -607,9 +626,9 @@ export function paginaElenco(indice: VoceComune[], origine: string): string {
 <title>Tutti i comuni italiani: bilanci, spese e appalti | Parimetro</title>
 <meta name="description" content="Elenco dei ${indice.length} comuni italiani con i loro bilanci di cassa, la spesa per categoria, il reddito dei residenti, il PNRR e gli appalti.">
 <link rel="canonical" href="${esc(origine)}/comuni">
-<style>${STILE}main,header{max-width:62rem}.el{columns:3 15rem;list-style:none;padding:0;margin:0}.el li{padding:.15rem 0}</style>
+<style>${STILE}main,header{max-width:62rem}main h1{margin:2rem 0 1rem}.el{columns:3 15rem;list-style:none;padding:0;margin:0}.el li{padding:.15rem 0}</style>
 </head><body>
-<header><a class="marchio" href="${esc(origine)}/">${SEGNO}<span>Parimetro</span></a><a href="${esc(origine)}/comuni">Tutti i comuni</a></header>
+${testata(origine)}
 <main>
 <h1>Tutti i comuni italiani</h1>
 <p>Ogni scheda confronta il comune con quelli della sua fascia di popolazione: entrate e spese per abitante, spesa per categoria, reddito dei residenti, PNRR e appalti.</p>
@@ -628,8 +647,9 @@ export function sitemap(indice: VoceComune[], origine: string, pagineExtra: stri
   );
 }
 
+// /segnala e /mappa con i parametri sono la stessa pagina per 7.900 comuni: i crawler ci passavano le giornate.
 export const robots = (origine: string) =>
-  `User-agent: *\nAllow: /\nDisallow: /api/\n\nSitemap: ${origine}/sitemap.xml\n`;
+  `User-agent: *\nAllow: /\nDisallow: /api/\nDisallow: /segnala?\nDisallow: /mappa?\n\nSitemap: ${origine}/sitemap.xml\n`;
 
 export const llmsTxt = (origine: string, n: number) => `# Parimetro
 

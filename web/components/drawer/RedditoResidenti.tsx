@@ -26,7 +26,7 @@ export default function RedditoResidenti({
   const quota = spesaOgniCentoDiReddito(spesaPc, reddito.pc);
 
   return (
-    <section className="space-y-2 rounded-3xl border border-[var(--color-bordo)] bg-carta p-3">
+    <section className="space-y-2 rounded-md border border-bordo bg-carta p-3">
       <h3 className="text-xs uppercase tracking-wider text-grigio">
         Il reddito di chi vive qui · anno d&apos;imposta {anno}
       </h3>
@@ -57,8 +57,8 @@ export default function RedditoResidenti({
             <span className="text-inchiostro">Reddito medio</span>
             <span className="text-grigio">più alto del {reddito.rango}% dei simili</span>
           </div>
-          <div className="mt-1 h-1.5 overflow-hidden rounded-full bg-sabbia/50">
-            <div className="h-full rounded-full bg-menta/25" style={{ width: `${reddito.rango}%` }} />
+          <div className="mt-1 h-1.5 overflow-hidden rounded-xs bg-bruma/50">
+            <div className="h-full rounded-xs bg-conferma/25" style={{ width: `${reddito.rango}%` }} />
           </div>
         </div>
       )}
@@ -71,7 +71,7 @@ export default function RedditoResidenti({
       )}
 
       {pochiContribuenti(reddito.contribuenti) && (
-        <p className="rounded-2xl bg-limone/30 px-2 py-1.5 text-xs leading-snug text-inchiostro">
+        <p className="rounded-md bg-evidenza/30 px-2 py-1.5 text-xs leading-snug text-inchiostro">
           Solo {num(reddito.contribuenti)} contribuenti: la media dipende da poche persone ed è poco stabile
           da un anno all&apos;altro.
         </p>

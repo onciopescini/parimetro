@@ -2,16 +2,6 @@
 // tests/mappa-scale.test.ts.
 import type { MetricKey } from "./metriche";
 
-export const HIGHER_IS_WORSE: Record<MetricKey, boolean> = {
-  debt: true,
-  expenditure: true,
-  revenue: false,
-  surplus: false,
-  fhi: false,
-  // Non e' un giudizio: la rampa del reddito va dal basso (scuro) all'alto (chiaro), senza inversione
-  income: true,
-};
-
 const METRIC_KEYS: Record<"debt" | "revenue" | "expenditure", [string, string]> = {
   debt: ["debt_total", "debt_pc"],
   revenue: ["revenue_total", "revenue_pc"],
@@ -34,42 +24,16 @@ export function metricValue(p: any, metric: MetricKey, perCapita: boolean): numb
   return (perCapita ? p[pc] : p[abs]) ?? NaN;
 }
 
-// ---------------------------------------------------------- //
-// Color ramp divergente dark-friendly
-// #10B981 (stabilità) → #F59E0B (attenzione) → #EF4444 (criticità)
-// ---------------------------------------------------------- //
-export type PaletteKey = "health" | "cost" | "income";
-
-export const RAMPS: Record<PaletteKey, [number, number, number][]> = {
-  // Salute finanziaria: verde stabilità → ambra attenzione → rosso criticità
-  health: [
-    [16, 185, 129],
-    [245, 158, 11],
-    [239, 68, 68],
-  ],
-  // Grandezze monetarie: blu/verde in basso → rosso in alto
-  // Reddito: sequenziale, dal blu notte al giallo
-  income: [
-    [30, 41, 120],
-    [37, 99, 235],
-    [14, 165, 233],
-    [16, 185, 129],
-    [250, 204, 21],
-  ],
-  cost: [
-    [37, 99, 235],
-    [14, 165, 233],
-    [16, 185, 129],
-    [245, 158, 11],
-    [239, 68, 68],
-  ],
-};
-
-export const CSS_STOPS: Record<PaletteKey, string> = {
-  health: "#10B981,#F59E0B,#EF4444",
-  cost: "#2563EB,#0EA5E9,#10B981,#F59E0B,#EF4444",
-  income: "#1E2978,#2563EB,#0EA5E9,#10B981,#FACC15",
-};
+// Una rampa sola per tutte le metriche: dal petrolio scuro (basso) all'arancio chiaro (alto), con la luminosita' che
+// cresce sempre. Si legge anche senza distinguere i colori, e non dice "bene" o "male": spendere di piu' non e' un
+// voto. Prima c'era un semaforo verde-ambra-rosso, che un giudizio lo dava.
+export const RAMPA: [number, number, number][] = [
+  [26, 90, 107],
+  [47, 131, 148],
+  [109, 175, 184],
+  [169, 205, 207],
+  [255, 208, 176],
+];
 
 function mix(a: number[], b: number[], t: number): number[] {
   return a.map((v, i) => Math.round(v + (b[i] - v) * t));
@@ -104,11 +68,8 @@ export function norm(v: number, [lo, hi]: [number, number]): number {
   return Math.min(1, Math.max(0, (v - lo) / (hi - lo)));
 }
 
-/** Il gradiente CSS della legenda: per le metriche "alto = buono" la rampa va al contrario, come sulla mappa. */
-export function gradienteLegenda(metrica: MetricKey, palette: PaletteKey): string {
-  const stop = HIGHER_IS_WORSE[metrica] ? CSS_STOPS[palette] : CSS_STOPS[palette].split(",").reverse().join(",");
-  return `linear-gradient(90deg,${stop})`;
-}
+/** Il gradiente CSS della legenda: gli stessi colori della mappa, dal minimo al massimo. */
+export const GRADIENTE_LEGENDA = `linear-gradient(90deg,${RAMPA.map((c) => `rgb(${c.join(",")})`).join(",")})`;
 
 /** I quantili su cui tagliare la scala: 1-99 in log, 5-95 robusta, min-max in "full". Il reddito non va mai in log. */
 export type Scala = "robust" | "log" | "full";

@@ -144,6 +144,34 @@ def classifica_regione(cur, anno: int, metric: str, region: str) -> list[dict]:
     return [dict(zip(cols, r)) for r in cur.fetchall()]
 
 
+# La sagoma del comune come tracciato SVG in un riquadro 1000x1000 (viewBox "0 0 1000 1000"): serve alla scheda e
+# alle immagini social, non alle misure. In UTM 32 (metri), cosi' le proporzioni sono quelle vere; semplificata a
+# 7 millesimi del lato e a coordinate intere, pesa circa 300 byte. Le parti sotto il 2% dell'area (scogli, enclave
+# minute) si tolgono: a queste dimensioni sarebbero punti. Il contorno resta centrato nel riquadro.
+SQL_SAGOME = """
+    with parti as (
+        select istat_code, (st_dump(st_transform(geom, 32632))).geom as g from municipalities
+    ), pesate as (
+        select istat_code, g, st_area(g) as a, sum(st_area(g)) over (partition by istat_code) as tot from parti
+    ), unite as (
+        select istat_code, st_collect(g) as g from pesate where a >= 0.02 * tot group by istat_code
+    ), misure as (
+        select istat_code, g, greatest(st_xmax(g) - st_xmin(g), st_ymax(g) - st_ymin(g)) as lato,
+               (st_xmin(g) + st_xmax(g)) / 2 as cx, (st_ymin(g) + st_ymax(g)) / 2 as cy
+        from unite
+    )
+    select istat_code, st_assvg(st_snaptogrid(st_simplifypreservetopology(
+               st_translate(st_scale(st_translate(g, -cx, -cy), 1000 / lato, 1000 / lato), 500, -500), 7), 1), 1, 0)
+    from misure
+"""
+
+
+def sagome(cur) -> dict[str, str]:
+    """Il tracciato SVG del confine di ogni comune, per codice ISTAT."""
+    cur.execute(SQL_SAGOME)
+    return {istat: d for istat, d in cur.fetchall() if d}
+
+
 def main() -> None:
     ap = argparse.ArgumentParser(description="Esporta i dati come JSON statici")
     ap.add_argument("--dest", required=True, help="Cartella di destinazione (public/dati)")
@@ -200,6 +228,9 @@ def main() -> None:
         scrivi(f"{dest}/indice.json", indice)
         print(f"→ indice: {len(indice)} comuni")
 
+        contorni = sagome(cur)
+        print(f"→ sagome: {len(contorni)} comuni")
+
         # Classifiche: tutte le combinazioni che il pannello puo' chiedere
         n_cl = 0
         for y in anni:
@@ -227,6 +258,8 @@ def main() -> None:
                 "metodo": METODO["versione"],
                 # Data dell'export: entra nella citazione della scheda ("dati aggiornati al ...")
                 "aggiornato": AGGIORNATO,
+                # Confine come tracciato SVG (viewBox 0 0 1000 1000), per la scheda e le immagini social
+                "sagoma": contorni.get(istat),
                 "history": scalare(k, "get_municipality_history", istat),
                 "peers": {str(y): scalare(k, "get_peer_comparison", istat, y) for y in anni},
                 # Spesa per area/natura/voce; null per gli anni senza dettaglio

@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import PiePagina from "@/components/pagina/PiePagina";
+import Testata from "@/components/pagina/Testata";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/ai" },
@@ -9,23 +11,13 @@ export const metadata: Metadata = {
 };
 
 const H2 = "mt-12 font-display text-3xl font-semibold leading-tight";
-const CARD = "mt-4 rounded-lg border border-[var(--color-bordo)] bg-carta p-5 sm:p-6";
+const CARD = "mt-4 rounded-lg border border-bordo bg-carta p-5 sm:p-6";
 
 export default function Ai() {
   return (
-    <main className="min-h-dvh bg-crema px-4 pb-16 font-testo text-lg leading-relaxed text-inchiostro sm:px-6">
+    <main className="min-h-dvh bg-nebbia px-4 pb-16 font-testo text-lg leading-relaxed text-inchiostro sm:px-6">
       <div className="mx-auto max-w-2xl">
-        <header className="flex items-center justify-between pt-6">
-          <Link href="/" className="flex min-h-11 items-center gap-2" aria-label="Parimetro, torna alla home">
-            <span className="h-3.5 w-12 rounded-full bg-mirtillo" aria-hidden="true" />
-            <span className="h-3.5 w-7 rounded-full bg-limone" aria-hidden="true" />
-            <span className="ml-1 font-display text-xl font-bold">Parimetro</span>
-          </Link>
-          <nav className="flex items-center gap-4 text-base font-semibold">
-            <Link href="/metodo" className="inline-flex min-h-11 items-center underline-offset-4 hover:underline">Metodo</Link>
-            <Link href="/privacy" className="inline-flex min-h-11 items-center underline-offset-4 hover:underline">Privacy</Link>
-          </nav>
-        </header>
+        <Testata />
 
         <h1 className="mt-10 font-display text-4xl font-semibold leading-tight sm:text-5xl">Dove usiamo l&apos;intelligenza artificiale</h1>
         <p className="mt-4 text-xl leading-relaxed">
@@ -61,7 +53,7 @@ export default function Ai() {
           <p className="mt-3">
             La tabella accanto alla risposta è sempre la fonte di verità e si può scaricare. Le domande non vengono conservate (salvo che tu sia
             entrato e scelga di tenerle: vedi la{" "}
-            <Link className="font-semibold text-mirtillo underline underline-offset-2" href="/privacy">
+            <Link className="font-semibold text-petrolio underline underline-offset-2" href="/privacy">
               pagina privacy
             </Link>
             ). Non scrivere dati personali nella chat.
@@ -87,7 +79,7 @@ export default function Ai() {
           </ul>
           <p className="mt-3">
             Un lotto classificato male? Segnalalo con il codice CIG dalla pagina{" "}
-            <Link className="font-semibold text-mirtillo underline underline-offset-2" href="/segnala">
+            <Link className="font-semibold text-petrolio underline underline-offset-2" href="/segnala">
               Segnala un errore
             </Link>
             .
@@ -111,6 +103,7 @@ export default function Ai() {
           </a>
           . Ultimo aggiornamento: 21 dicembre 2026.
         </p>
+        <PiePagina />
       </div>
     </main>
   );

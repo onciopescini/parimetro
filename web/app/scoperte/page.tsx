@@ -5,6 +5,8 @@ import { join } from "node:path";
 import { slugComune } from "@/lib/pagina/comune";
 import type { ScopertaFatto } from "@/lib/viralita/genera";
 import Condividi from "@/components/viralita/Condividi";
+import PiePagina from "@/components/pagina/PiePagina";
+import Testata from "@/components/pagina/Testata";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/scoperte" },
@@ -29,16 +31,9 @@ export default function Scoperte() {
   const coppie = leggi<{ slug: string; a: string; b: string }[]>("viralita/confronti.json");
 
   return (
-    <main className="min-h-dvh bg-crema px-4 pb-16 font-testo text-lg leading-relaxed text-inchiostro sm:px-6">
+    <main className="min-h-dvh bg-nebbia px-4 pb-16 font-testo text-lg leading-relaxed text-inchiostro sm:px-6">
       <div className="mx-auto max-w-2xl">
-        <header className="flex items-center justify-between pt-6">
-          <Link href="/" className="flex min-h-11 items-center gap-2" aria-label="Parimetro, torna alla home">
-            <span className="h-3.5 w-12 rounded-full bg-mirtillo" aria-hidden="true" />
-            <span className="h-3.5 w-7 rounded-full bg-limone" aria-hidden="true" />
-            <span className="ml-1 font-display text-xl font-bold">Parimetro</span>
-          </Link>
-          <Link href="/gioco" className="inline-flex min-h-11 items-center text-base font-semibold underline-offset-4 hover:underline">Gioco</Link>
-        </header>
+        <Testata />
 
         <h1 className="mt-10 font-display text-4xl font-semibold leading-tight sm:text-5xl">Scoperte dai bilanci dei comuni</h1>
         <p className="mt-4 text-xl leading-relaxed">
@@ -50,12 +45,12 @@ export default function Scoperte() {
             const nome = f.istat ? nomePer.get(f.istat) : undefined;
             const url = `https://parimetro.it/${f.istat ? `comune/${slugComune(nomePer.get(f.istat) ?? "", f.istat)}` : "mappa"}`;
             return (
-              <li key={f.id} className="sale rounded-[28px] border border-[var(--color-bordo)] bg-carta p-6" style={{ animationDelay: `${n * 0.08}s` }}>
+              <li key={f.id} className="sale rounded-lg border border-bordo bg-carta p-6" style={{ animationDelay: `${n * 0.08}s` }}>
                 <h2 className="font-display text-2xl font-semibold">{f.titolo}</h2>
                 <p className="mt-2 text-lg">{f.testo}</p>
                 <div className="mt-4 flex flex-wrap items-center gap-3">
                   {f.istat && nome && (
-                    <Link href={`/comune/${slugComune(nome, f.istat)}`} className="font-semibold text-mirtillo underline underline-offset-2">
+                    <Link href={`/comune/${slugComune(nome, f.istat)}`} className="font-semibold text-petrolio underline underline-offset-2">
                       Scheda di {nome}
                     </Link>
                   )}
@@ -71,7 +66,7 @@ export default function Scoperte() {
           <ul className="mt-4 grid gap-2 sm:grid-cols-2">
             {coppie.map((c) => (
               <li key={c.slug}>
-                <Link href={`/confronto/${c.slug}`} className="block rounded-2xl border border-[var(--color-bordo)] bg-carta px-4 py-3 font-semibold hover:bg-sabbia/30">
+                <Link href={`/confronto/${c.slug}`} className="block rounded-md border border-bordo bg-carta px-4 py-3 font-semibold hover:bg-bruma/30">
                   {nomePer.get(c.a)} e {nomePer.get(c.b)}
                 </Link>
               </li>
@@ -81,8 +76,9 @@ export default function Scoperte() {
 
         <p className="mt-10 text-sm text-grigio">
           Dati di cassa (SIOPE), redditi IRPEF (MEF), popolazione ISTAT. Come sono calcolati i numeri:{" "}
-          <Link href="/metodo" className="font-semibold text-mirtillo underline underline-offset-2">metodo</Link>.
+          <Link href="/metodo" className="font-semibold text-petrolio underline underline-offset-2">metodo</Link>.
         </p>
+        <PiePagina />
       </div>
     </main>
   );

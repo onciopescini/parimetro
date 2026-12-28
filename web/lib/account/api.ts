@@ -59,16 +59,16 @@ const esc = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replac
 export function pagina(titolo: string, corpo: string, status = 200): Response {
   return new Response(
     `<!doctype html><html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>${esc(titolo)} · Parimetro</title></head>
-<body style="margin:0;background:#FFF6E5;color:#1B1A2E;font-family:Figtree,system-ui,sans-serif;font-size:18px;line-height:1.5">
-<main style="max-width:480px;margin:0 auto;padding:40px 20px"><p style="margin:0 0 24px"><span style="display:inline-block;width:44px;height:12px;border-radius:6px;background:#3B3BD6"></span> <span style="display:inline-block;width:26px;height:12px;border-radius:6px;background:#FFD23F"></span> <strong>Parimetro</strong></p>
-<div style="background:#FFFDF8;border:1px solid #E8DEC8;border-radius:28px;padding:28px">${corpo}</div>
-<p style="margin:20px 4px"><a href="/mappa" style="color:#3B3BD6">Torna alla mappa</a></p></main></body></html>`,
+<body style="margin:0;background:#EDF2F4;color:#10222B;font-family:'IBM Plex Sans',system-ui,sans-serif;font-size:18px;line-height:1.5">
+<main style="max-width:480px;margin:0 auto;padding:40px 20px"><p style="margin:0 0 24px"><strong>Parimetro</strong></p>
+<div style="background:#FFFFFF;border:1px solid #D3DDE1;border-radius:6px;padding:28px">${corpo}</div>
+<p style="margin:20px 4px"><a href="/mappa" style="color:#00576B">Torna alla mappa</a></p></main></body></html>`,
     { status, headers: { "Content-Type": "text/html; charset=utf-8", ...intestazioniBase } },
   );
 }
 
 export const bottonePieno = (testo: string) =>
-  `<button type="submit" style="min-height:48px;border:0;border-radius:999px;background:#3B3BD6;color:#fff;font:inherit;font-weight:700;padding:0 28px;cursor:pointer">${esc(testo)}</button>`;
+  `<button type="submit" style="min-height:48px;border:0;border-radius:6px;background:#00576B;color:#fff;font:inherit;font-weight:700;padding:0 28px;cursor:pointer">${esc(testo)}</button>`;
 
 // ------------------------------------------------------------------ cookie e origine
 const siCookie = (richiesta: Request) => new URL(richiesta.url).protocol === "https:";
@@ -151,10 +151,10 @@ export async function route(richiesta: Request, env: Ambiente, ora: number = ade
     const c = url.searchParams.get("c");
     if (metodo === "GET") {
       // Il solo aprire il link non spende il codice: i programmi che controllano le email aprono i link prima di te.
-      if (!c || c.length > 200) return pagina("Link non valido", `<h1 style="font-family:Georgia,serif;font-size:26px;margin:0 0 8px">Link non valido</h1><p style="margin:0">Chiedine uno nuovo dalla mappa.</p>`, 400);
+      if (!c || c.length > 200) return pagina("Link non valido", `<h1 style="font-family:'IBM Plex Sans Condensed',Arial Narrow,Arial,sans-serif;font-size:26px;margin:0 0 8px">Link non valido</h1><p style="margin:0">Chiedine uno nuovo dalla mappa.</p>`, 400);
       return pagina(
         "Entra",
-        `<h1 style="font-family:Georgia,serif;font-size:26px;margin:0 0 8px">Entra su Parimetro</h1><p style="margin:0 0 20px">Un ultimo tocco e sei dentro.</p>
+        `<h1 style="font-family:'IBM Plex Sans Condensed',Arial Narrow,Arial,sans-serif;font-size:26px;margin:0 0 8px">Entra su Parimetro</h1><p style="margin:0 0 20px">Un ultimo tocco e sei dentro.</p>
 <form method="post" action="/api/auth/entra?c=${encodeURIComponent(c)}">${bottonePieno("Entra")}</form>`,
       );
     }
@@ -164,7 +164,7 @@ export async function route(richiesta: Request, env: Ambiente, ora: number = ade
       if (!email) {
         return pagina(
           "Link scaduto",
-          `<h1 style="font-family:Georgia,serif;font-size:26px;margin:0 0 8px">Il link non vale più</h1><p style="margin:0">Può essere scaduto o già usato. Torna alla mappa e chiedine uno nuovo.</p>`,
+          `<h1 style="font-family:'IBM Plex Sans Condensed',Arial Narrow,Arial,sans-serif;font-size:26px;margin:0 0 8px">Il link non vale più</h1><p style="margin:0">Può essere scaduto o già usato. Torna alla mappa e chiedine uno nuovo.</p>`,
           400,
         );
       }
@@ -307,15 +307,15 @@ async function disiscrivi(richiesta: Request, env: Ambiente, db: D1, url: URL): 
   const uid = url.searchParams.get("u") ?? "";
   const f = url.searchParams.get("f") ?? "";
   if (!env.SEGRETO_ACCESSO || !uid || !f || !(await firmaValida(`disiscrivi:${uid}`, f, env.SEGRETO_ACCESSO))) {
-    return pagina("Link non valido", `<h1 style="font-family:Georgia,serif;font-size:26px;margin:0 0 8px">Link non valido</h1><p style="margin:0">Puoi cambiare gli avvisi anche dalla tua area, dopo aver fatto l'accesso.</p>`, 400);
+    return pagina("Link non valido", `<h1 style="font-family:'IBM Plex Sans Condensed',Arial Narrow,Arial,sans-serif;font-size:26px;margin:0 0 8px">Link non valido</h1><p style="margin:0">Puoi cambiare gli avvisi anche dalla tua area, dopo aver fatto l'accesso.</p>`, 400);
   }
   if (richiesta.method === "POST") {
     await impostaAvviso(db, uid, null, false);
-    return pagina("Fatto", `<h1 style="font-family:Georgia,serif;font-size:26px;margin:0 0 8px">Non riceverai più avvisi</h1><p style="margin:0">I tuoi comuni restano salvati. Se cambi idea puoi riattivare gli avvisi dalla tua area.</p>`);
+    return pagina("Fatto", `<h1 style="font-family:'IBM Plex Sans Condensed',Arial Narrow,Arial,sans-serif;font-size:26px;margin:0 0 8px">Non riceverai più avvisi</h1><p style="margin:0">I tuoi comuni restano salvati. Se cambi idea puoi riattivare gli avvisi dalla tua area.</p>`);
   }
   return pagina(
     "Smetti di ricevere avvisi",
-    `<h1 style="font-family:Georgia,serif;font-size:26px;margin:0 0 8px">Smetti di ricevere avvisi?</h1><p style="margin:0 0 20px">I tuoi comuni restano salvati: non ti scriviamo più quando escono nuovi dati.</p>
+    `<h1 style="font-family:'IBM Plex Sans Condensed',Arial Narrow,Arial,sans-serif;font-size:26px;margin:0 0 8px">Smetti di ricevere avvisi?</h1><p style="margin:0 0 20px">I tuoi comuni restano salvati: non ti scriviamo più quando escono nuovi dati.</p>
 <form method="post" action="${esc(url.pathname + url.search)}">${bottonePieno("Sì, smetti")}</form>`,
   );
 }

@@ -21,12 +21,12 @@ export default function KpiCard({
 }) {
   const pct = (x: number) => new Intl.NumberFormat("it-IT", { maximumFractionDigits: 1, minimumFractionDigits: 1 }).format(x);
   return (
-    <div className="rounded-lg border border-[var(--color-bordo)] bg-carta p-4">
+    <div className="rounded-lg border border-bordo bg-carta p-4">
       <div className="text-xs uppercase tracking-wide text-grigio">{label}</div>
       <div className="mt-1 font-display text-2xl font-semibold text-inchiostro">{value}</div>
       {diff != null && (
         <div
-          className="mt-2 inline-flex items-center gap-1 rounded-sm bg-crema px-2 py-0.5 text-xs font-medium text-inchiostro"
+          className="mt-2 inline-flex items-center gap-1 rounded-sm bg-nebbia px-2 py-0.5 text-xs font-medium text-inchiostro"
         >
           {diff >= 0 ? <TrendingUp size={12} /> : <TrendingDown size={12} />}
           {diff >= 0 ? "+" : "−"}{pct(Math.abs(diff))}% {baseline}

@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import PiePagina from "@/components/pagina/PiePagina";
+import Testata from "@/components/pagina/Testata";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/stampa" },
@@ -9,24 +11,14 @@ export const metadata: Metadata = {
 };
 
 const H2 = "mt-12 font-display text-3xl font-semibold leading-tight";
-const CARD = "mt-4 rounded-[28px] border border-[var(--color-bordo)] bg-carta p-5 sm:p-6";
-const LINK = "font-semibold text-mirtillo underline underline-offset-2";
+const CARD = "mt-4 rounded-lg border border-bordo bg-carta p-5 sm:p-6";
+const LINK = "font-semibold text-petrolio underline underline-offset-2";
 
 export default function Stampa() {
   return (
-    <main className="min-h-dvh bg-crema px-4 pb-16 font-testo text-lg leading-relaxed text-inchiostro sm:px-6">
+    <main className="min-h-dvh bg-nebbia px-4 pb-16 font-testo text-lg leading-relaxed text-inchiostro sm:px-6">
       <div className="mx-auto max-w-2xl">
-        <header className="flex items-center justify-between pt-6">
-          <Link href="/" className="flex min-h-11 items-center gap-2" aria-label="Parimetro, torna alla home">
-            <span className="h-3.5 w-12 rounded-full bg-mirtillo" aria-hidden="true" />
-            <span className="h-3.5 w-7 rounded-full bg-limone" aria-hidden="true" />
-            <span className="ml-1 font-display text-xl font-bold">Parimetro</span>
-          </Link>
-          <nav className="flex items-center gap-4 text-base font-semibold">
-            <Link href="/mappa" className="inline-flex min-h-11 items-center underline-offset-4 hover:underline">Mappa</Link>
-            <Link href="/comuni" className="inline-flex min-h-11 items-center underline-offset-4 hover:underline">Comuni</Link>
-          </nav>
-        </header>
+        <Testata />
 
         <h1 className="mt-10 font-display text-4xl font-semibold leading-tight sm:text-5xl">Per giornalisti e redazioni</h1>
         <p className="mt-4 text-xl leading-relaxed">
@@ -37,7 +29,7 @@ export default function Stampa() {
         <h2 className={H2}>Come citare</h2>
         <div className={CARD}>
           <p>Ogni comune ha una pagina con un indirizzo stabile, per esempio <Link className={LINK} href="/comune/campobasso-070006">/comune/campobasso-070006</Link>. Formula consigliata:</p>
-          <p className="mt-3 rounded-2xl bg-sabbia/40 p-4 font-mono text-base">
+          <p className="mt-3 rounded-md bg-bruma/40 p-4 font-mono text-base">
             Parimetro, dati SIOPE (cassa) 2024, https://parimetro.it/comune/campobasso-070006, consultato il [data]
           </p>
           <p className="mt-3">Le fonti originali sono SIOPE/BDAP, ISTAT, MEF, Italia Domani, OpenCoesione e ANAC. Quando puoi, cita anche loro.</p>
@@ -87,7 +79,7 @@ export default function Stampa() {
             Parimetro ha un server MCP in sola lettura: un assistente che supporta i connettori remoti (Claude, ChatGPT e altri) può interrogare i dati con il
             proprio account, e a noi non costa nulla. Indirizzo da aggiungere come connettore:
           </p>
-          <p className="mt-3 rounded-2xl bg-sabbia/40 p-4 font-mono text-base">https://parimetro.it/mcp</p>
+          <p className="mt-3 rounded-md bg-bruma/40 p-4 font-mono text-base">https://parimetro.it/mcp</p>
           <p className="mt-3">
             Gli strumenti sono sette: scheda di un comune, confronto tra comuni, classifica, spesa per area, storico, investimenti e appalti. Rispondono con
             le stesse cifre, note e cautele del sito. Non richiede registrazione; c&apos;è un limite di 300 richieste all&apos;ora per indirizzo.
@@ -114,10 +106,11 @@ export default function Stampa() {
         </div>
 
         <p className="mt-12">
-          <Link href="/mappa" className="inline-flex min-h-14 items-center rounded-full bg-mirtillo px-7 text-lg font-semibold text-white">
+          <Link href="/mappa" className="inline-flex min-h-14 items-center rounded-md bg-petrolio px-7 text-lg font-semibold text-white">
             Apri la mappa
           </Link>
         </p>
+        <PiePagina />
       </div>
     </main>
   );

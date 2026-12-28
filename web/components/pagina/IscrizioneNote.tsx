@@ -28,7 +28,7 @@ export default function IscrizioneNote() {
   }
 
   return (
-    <section aria-labelledby="iscrizione-note" className="mt-12 rounded-lg border border-[var(--color-bordo)] bg-carta p-5">
+    <section aria-labelledby="iscrizione-note" className="mt-12 rounded-lg border border-bordo bg-carta p-5">
       <h2 id="iscrizione-note" className="font-display text-2xl font-semibold">Ricevi le note per email</h2>
       {fase === "inviato" ? (
         <p role="status" className="mt-3">
@@ -48,14 +48,14 @@ export default function IscrizioneNote() {
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               placeholder="nome@esempio.it"
-              className="min-h-12 w-full rounded-md border border-[var(--color-bordo)] bg-crema px-4 text-lg text-inchiostro placeholder:text-grigio focus:border-mirtillo focus:outline-none sm:flex-1"
+              className="min-h-12 w-full rounded-md border border-bordo bg-nebbia px-4 text-lg text-inchiostro placeholder:text-grigio focus:border-petrolio focus:outline-none sm:flex-1"
             />
-            <button type="submit" disabled={fase === "invio"} className="min-h-12 rounded-md bg-mirtillo px-6 text-base font-semibold text-white disabled:opacity-60">
+            <button type="submit" disabled={fase === "invio"} className="min-h-12 rounded-md bg-petrolio px-6 text-base font-semibold text-white disabled:opacity-60">
               {fase === "invio" ? "Un attimo…" : "Iscrivimi"}
             </button>
           </div>
           {errore && (
-            <p role="alert" className="mt-3 rounded-md border border-pomodoro bg-pomodoro/15 px-4 py-2 text-base">
+            <p role="alert" className="mt-3 rounded-md border border-segnale bg-segnale/15 px-4 py-2 text-base">
               {errore}
             </p>
           )}

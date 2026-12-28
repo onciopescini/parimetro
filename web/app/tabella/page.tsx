@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
 import Tabella from "./Tabella";
+import PiePagina from "@/components/pagina/PiePagina";
+import Testata from "@/components/pagina/Testata";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/tabella" },
@@ -12,19 +14,9 @@ export const metadata: Metadata = {
 
 export default function PaginaTabella() {
   return (
-    <main className="min-h-dvh bg-crema px-4 pb-16 font-testo text-lg leading-relaxed text-inchiostro sm:px-6">
+    <main className="min-h-dvh bg-nebbia px-4 pb-16 font-testo text-lg leading-relaxed text-inchiostro sm:px-6">
       <div className="mx-auto max-w-6xl">
-        <header className="flex items-center justify-between pt-6">
-          <Link href="/" className="flex min-h-11 items-center gap-2" aria-label="Parimetro, torna alla home">
-            <span className="h-3.5 w-12 rounded-full bg-mirtillo" aria-hidden="true" />
-            <span className="h-3.5 w-7 rounded-full bg-limone" aria-hidden="true" />
-            <span className="ml-1 font-display text-xl font-bold">Parimetro</span>
-          </Link>
-          <nav className="flex items-center gap-4 text-base font-semibold">
-            <Link href="/mappa" className="inline-flex min-h-11 items-center underline-offset-4 hover:underline">Mappa</Link>
-            <Link href="/confronta" className="inline-flex min-h-11 items-center underline-offset-4 hover:underline">Confronta</Link>
-          </nav>
-        </header>
+        <Testata />
 
         <h1 className="mt-10 font-display text-4xl font-semibold leading-tight">Tutti i comuni in tabella</h1>
         <p className="mt-4 max-w-3xl text-xl leading-relaxed">
@@ -41,6 +33,7 @@ export default function PaginaTabella() {
           del rendiconto. «n.d.» vuol dire che la stima non si può fare, di solito perché gli incassi trasmessi sono incompleti.{" "}
           <Link href="/metodo" className="underline underline-offset-2">come sono calcolati i numeri</Link>.
         </p>
+        <PiePagina />
       </div>
     </main>
   );

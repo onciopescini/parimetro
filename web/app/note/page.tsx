@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import IscrizioneNote from "@/components/pagina/IscrizioneNote";
+import PiePagina from "@/components/pagina/PiePagina";
 import Testata from "@/components/pagina/Testata";
 import { notePubblicate } from "@/lib/note";
 
@@ -13,7 +14,7 @@ export const metadata: Metadata = {
 export default function Note() {
   const elenco = [...notePubblicate()].sort((a, b) => b.data.localeCompare(a.data));
   return (
-    <main className="min-h-dvh bg-crema px-4 pb-16 font-testo text-lg leading-relaxed text-inchiostro sm:px-6">
+    <main className="min-h-dvh bg-nebbia px-4 pb-16 font-testo text-lg leading-relaxed text-inchiostro sm:px-6">
       <div className="mx-auto max-w-3xl">
         <Testata />
         <h1 className="mt-10 font-display text-4xl font-semibold leading-tight">Note</h1>
@@ -35,6 +36,7 @@ export default function Note() {
           ))}
         </ol>
         <IscrizioneNote />
+        <PiePagina />
       </div>
     </main>
   );

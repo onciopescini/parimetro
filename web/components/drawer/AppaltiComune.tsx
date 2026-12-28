@@ -33,7 +33,7 @@ export default function AppaltiComune({
   const [scelto, setScelto] = useState<number | null>(null);
   if (!appalti) {
     return (
-      <p className="rounded-3xl border border-[var(--color-bordo)] bg-carta p-3 text-sm text-grigio">
+      <p className="rounded-md border border-bordo bg-carta p-3 text-sm text-grigio">
         Nessun appalto bandito direttamente da questo comune risulta nella banca dati ANAC.
       </p>
     );
@@ -49,18 +49,18 @@ export default function AppaltiComune({
   const vociInt = interventi ? vociInterventi(interventi) : [];
   // Cinque sfumature dello stesso colore: il colore delle AREE resta delle aree, qui conta solo l'ordine
   const SFUMATURE: Record<string, string> = {
-    nuova_opera: "var(--color-mirtillo)",
-    manutenzione: "#6E6EE0",
-    fornitura: "#9A9AEA",
-    servizio: "#BEBEF2",
-    incarico_tecnico: "#DCDCF8",
-    non_classificabile: "var(--color-sabbia)",
+    nuova_opera: "var(--color-petrolio)",
+    manutenzione: "#3F8595",
+    fornitura: "#7FB2BF",
+    servizio: "#B0D0D7",
+    incarico_tecnico: "#D9E8EB",
+    non_classificabile: "var(--color-bruma)",
   };
   const confrontabile = a.mediana_quota_diretti != null && a.quota_diretti != null && a.rango_diretti != null;
 
   return (
     <div className="space-y-4">
-      <section className="space-y-2 rounded-3xl border border-[var(--color-bordo)] bg-carta p-3">
+      <section className="space-y-2 rounded-md border border-bordo bg-carta p-3">
         <h3 className="text-xs uppercase tracking-wider text-grigio">
           Appalti banditi dal comune · {a_}
         </h3>
@@ -103,8 +103,8 @@ export default function AppaltiComune({
                 più alta del {a.rango_diretti}% dei {num(a.n_simili - 1)} simili
               </span>
             </div>
-            <div className="mt-1 h-1.5 overflow-hidden rounded-full bg-sabbia/50">
-              <div className="h-full rounded-full bg-pomodoro/15" style={{ width: `${a.rango_diretti}%` }} />
+            <div className="mt-1 h-1.5 overflow-hidden rounded-xs bg-bruma/50">
+              <div className="h-full rounded-xs bg-segnale/15" style={{ width: `${a.rango_diretti}%` }} />
             </div>
           </div>
         )}
@@ -128,7 +128,7 @@ export default function AppaltiComune({
         </ul>
 
         {nuovaRilevazione(a_) && (
-          <p className="rounded-2xl bg-limone/30 px-2 py-1.5 text-xs leading-snug text-inchiostro">
+          <p className="rounded-md bg-evidenza/30 px-2 py-1.5 text-xs leading-snug text-inchiostro">
             Dal 2024 cambia la rilevazione ANAC (nuovo codice dei contratti, CIG anche per i micro-affidamenti): il
             numero di lotti, la quota di affidamenti diretti e il valore mediano non sono confrontabili con gli anni
             prima. Il confronto con i comuni simili dello stesso anno resta valido.
@@ -137,17 +137,17 @@ export default function AppaltiComune({
       </section>
 
       {aree && voci.length > 0 && (
-        <section className="space-y-3 rounded-3xl border border-[var(--color-bordo)] bg-carta p-3">
+        <section className="space-y-3 rounded-md border border-bordo bg-carta p-3">
           <h3 className="text-xs uppercase tracking-wider text-grigio">A cosa servono le gare · {a_}</h3>
-          <div className="flex h-4 overflow-hidden rounded-full bg-sabbia/50" role="img" aria-label={`Lotti per area: ${voci.map((v) => `${v.area === "non_classificabile" ? "non classificabili" : nomeArea(v.area)} ${v.quota}%`).join(", ")}.`}>
+          <div className="flex h-4 overflow-hidden rounded-md bg-bruma/50" role="img" aria-label={`Lotti per area: ${voci.map((v) => `${v.area === "non_classificabile" ? "non classificabili" : nomeArea(v.area)} ${v.quota}%`).join(", ")}.`}>
             {voci.map((v) => (
-              <div key={v.area} style={{ width: `${v.quota}%`, backgroundColor: v.area === "non_classificabile" ? "var(--color-sabbia)" : (COLORE_AREA[v.area] ?? "var(--color-bordo)") }} />
+              <div key={v.area} style={{ width: `${v.quota}%`, backgroundColor: v.area === "non_classificabile" ? "var(--color-bruma)" : (COLORE_AREA[v.area] ?? "var(--color-bordo)") }} />
             ))}
           </div>
           <ul className="space-y-1.5">
             {voci.map((v) => (
               <li key={v.area} className="flex items-center gap-2 text-sm">
-                <i className="size-3 shrink-0 rounded-full" style={{ backgroundColor: v.area === "non_classificabile" ? "var(--color-sabbia)" : (COLORE_AREA[v.area] ?? "var(--color-bordo)") }} aria-hidden />
+                <i className="size-3 shrink-0 rounded-full" style={{ backgroundColor: v.area === "non_classificabile" ? "var(--color-bruma)" : (COLORE_AREA[v.area] ?? "var(--color-bordo)") }} aria-hidden />
                 <span className="min-w-0 flex-1 truncate text-inchiostro">{v.area === "non_classificabile" ? "Non classificabili" : nomeArea(v.area)}</span>
                 <span className="shrink-0 text-grigio">{num(v.n)} {v.n === 1 ? "lotto" : "lotti"} · {v.quota.toLocaleString("it-IT")}%</span>
                 <span className="w-16 shrink-0 text-right text-grigio">{v.area === "non_classificabile" ? "" : eurBreve(v.importo)}</span>
@@ -163,9 +163,9 @@ export default function AppaltiComune({
       )}
 
       {interventi && vociInt.length > 0 && (
-        <section className="space-y-3 rounded-3xl border border-[var(--color-bordo)] bg-carta p-3">
+        <section className="space-y-3 rounded-md border border-bordo bg-carta p-3">
           <h3 className="text-xs uppercase tracking-wider text-grigio">Che cosa si compra · {a_}</h3>
-          <div className="flex h-4 overflow-hidden rounded-full bg-sabbia/50" role="img" aria-label={`Lotti per tipo di intervento: ${vociInt.map((v) => `${NOME_INTERVENTO[v.area]} ${v.quota}%`).join(", ")}.`}>
+          <div className="flex h-4 overflow-hidden rounded-xs bg-bruma/50" role="img" aria-label={`Lotti per tipo di intervento: ${vociInt.map((v) => `${NOME_INTERVENTO[v.area]} ${v.quota}%`).join(", ")}.`}>
             {vociInt.map((v) => (
               <div key={v.area} style={{ width: `${v.quota}%`, backgroundColor: SFUMATURE[v.area] ?? "var(--color-bordo)" }} />
             ))}
@@ -173,7 +173,7 @@ export default function AppaltiComune({
           <ul className="space-y-1.5">
             {vociInt.map((v) => (
               <li key={v.area} className="flex items-center gap-2 text-sm">
-                <i className="size-3 shrink-0 rounded-full border border-[var(--color-bordo)]" style={{ backgroundColor: SFUMATURE[v.area] ?? "var(--color-bordo)" }} aria-hidden />
+                <i className="size-3 shrink-0 rounded-full border border-bordo" style={{ backgroundColor: SFUMATURE[v.area] ?? "var(--color-bordo)" }} aria-hidden />
                 <span className="min-w-0 flex-1 truncate text-inchiostro">{NOME_INTERVENTO[v.area]}</span>
                 <span className="shrink-0 text-grigio">{num(v.n)} {v.n === 1 ? "lotto" : "lotti"} · {v.quota.toLocaleString("it-IT")}%</span>
                 <span className="w-16 shrink-0 text-right text-grigio">{v.area === "non_classificabile" ? "" : eurBreve(v.importo)}</span>
@@ -188,7 +188,7 @@ export default function AppaltiComune({
       )}
 
       {conc && (
-        <section className="space-y-2 rounded-3xl border border-[var(--color-bordo)] bg-carta p-3">
+        <section className="space-y-2 rounded-md border border-bordo bg-carta p-3">
           <h3 className="text-xs uppercase tracking-wider text-grigio">Concorrenza nelle gare · {a_}</h3>
           <div className="grid grid-cols-2 gap-3">
             <div>
@@ -220,8 +220,8 @@ export default function AppaltiComune({
                   più alta del {conc.rango_offerta_unica}% dei {num(conc.n_simili - 1)} simili
                 </span>
               </div>
-              <div className="mt-1 h-1.5 overflow-hidden rounded-full bg-sabbia/50">
-                <div className="h-full rounded-full bg-pomodoro/15" style={{ width: `${conc.rango_offerta_unica}%` }} />
+              <div className="mt-1 h-1.5 overflow-hidden rounded-xs bg-bruma/50">
+                <div className="h-full rounded-xs bg-segnale/15" style={{ width: `${conc.rango_offerta_unica}%` }} />
               </div>
             </div>
           )}
@@ -234,7 +234,7 @@ export default function AppaltiComune({
       )}
 
       {serie.length > 1 && (
-        <section className="space-y-1 rounded-3xl border border-[var(--color-bordo)] bg-carta p-3">
+        <section className="space-y-1 rounded-md border border-bordo bg-carta p-3">
           <h3 className="text-xs uppercase tracking-wider text-grigio">Anno per anno · clicca per vedere un anno</h3>
           <table className="w-full text-xs">
             <thead>
@@ -249,7 +249,7 @@ export default function AppaltiComune({
               {serie.map(([y, v]) => (
                 <tr
                   key={y}
-                  className={`cursor-pointer border-t border-[var(--color-bordo)] hover:bg-sabbia/30 ${
+                  className={`cursor-pointer border-t border-bordo hover:bg-bruma/30 ${
                     Number(y) === a_ ? "text-inchiostro" : "text-inchiostro"
                   }`}
                   onClick={() => setScelto(Number(y))}
@@ -269,7 +269,7 @@ export default function AppaltiComune({
         </section>
       )}
 
-      <section className="space-y-2 rounded-3xl border border-[var(--color-bordo)] bg-carta p-3">
+      <section className="space-y-2 rounded-md border border-bordo bg-carta p-3">
         <h3 className="text-xs uppercase tracking-wider text-grigio">Come sono stati affidati ({serie[0][0]}-{serie[serie.length - 1][0]})</h3>
         <ul className="grid grid-cols-2 gap-x-3 gap-y-0.5 text-xs text-inchiostro">
           {Object.entries(appalti.famiglie)
@@ -283,7 +283,7 @@ export default function AppaltiComune({
         </ul>
         <div className="flex flex-wrap gap-1.5">
           {Object.entries(appalti.tipi).map(([t, n]) => (
-            <span key={t} className="rounded-full border border-[var(--color-bordo)] bg-carta px-2 py-0.5 text-xs text-inchiostro">
+            <span key={t} className="rounded-md border border-bordo bg-carta px-2 py-0.5 text-xs text-inchiostro">
               {t.toLowerCase()} · {num(n)}
             </span>
           ))}
@@ -291,7 +291,7 @@ export default function AppaltiComune({
       </section>
 
       {appalti.maggiori.length > 0 && (
-        <section className="space-y-2 rounded-3xl border border-[var(--color-bordo)] bg-carta p-3">
+        <section className="space-y-2 rounded-md border border-bordo bg-carta p-3">
           <h3 className="text-xs uppercase tracking-wider text-grigio">I lotti più grandi</h3>
           <ol className="space-y-1.5">
             {appalti.maggiori.slice(0, 5).map((m) => (

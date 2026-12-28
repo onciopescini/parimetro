@@ -63,7 +63,7 @@ export function RicercaComuni({
         onChange={(e) => setQuery(e.target.value)}
         placeholder="Cerca un comune…"
         aria-label="Cerca un comune per nome o codice ISTAT"
-        className="w-full rounded-xl border border-[var(--color-bordo)] bg-carta py-1.5 pl-7 pr-7 text-xs text-inchiostro placeholder:text-grigio focus:border-mirtillo focus:outline-none"
+        className="w-full rounded-md border border-bordo bg-carta py-1.5 pl-7 pr-7 text-xs text-inchiostro placeholder:text-grigio focus:border-petrolio focus:outline-none"
       />
       {query && (
         <button
@@ -76,10 +76,10 @@ export function RicercaComuni({
       )}
 
       {risultati.length > 0 && (
-        <ul className="absolute z-10 mt-1 max-h-64 w-full overflow-y-auto rounded-xl border border-[var(--color-bordo)] bg-crema py-1 shadow-[0_12px_40px_rgba(27,26,46,0.2)]">
+        <ul className="absolute z-10 mt-1 max-h-64 w-full overflow-y-auto rounded-md border border-bordo bg-nebbia py-1 shadow-[0_12px_40px_rgba(16,34,43,0.2)]">
           {risultati.map((r) => (
             <li key={r.istat}>
-              <button onClick={() => onScegli(r)} className="w-full px-2 py-1.5 text-left hover:bg-sabbia/30">
+              <button onClick={() => onScegli(r)} className="w-full px-2 py-1.5 text-left hover:bg-bruma/30">
                 <div className="text-xs text-inchiostro">{r.name}</div>
                 <div className="text-xs text-grigio">
                   {r.province} · {numero.format(r.population)} ab

@@ -33,7 +33,7 @@ const ChatPanel = dynamic(() => import("@/components/chat/ChatPanel"), { ssr: fa
 // senza rischio di idratazione sfasata.
 export default function Home() {
   return (
-    <Suspense fallback={<main className="h-dvh w-full bg-slate-950" />}>
+    <Suspense fallback={<main className="h-dvh w-full bg-inchiostro" />}>
       <Mappa />
     </Suspense>
   );
@@ -140,7 +140,7 @@ function Mappa() {
   });
 
   return (
-    <main className="relative h-dvh w-full bg-slate-950">
+    <main className="relative h-dvh w-full bg-inchiostro">
       {annoMappa !== null && (
         <Map3D
           year={annoMappa}
@@ -151,7 +151,6 @@ function Mappa() {
           dataUrl={URL_DATI}
           lodThreshold={comuniOvunque ? 0 : undefined}
           scale={perCapita ? "robust" : "log"}
-          palette={colorMetric === "fhi" ? "health" : colorMetric === "income" ? "income" : "cost"}
           flyTo={flyTo}
         />
       )}
@@ -209,16 +208,16 @@ function Mappa() {
       {accesso !== null && <AccessoModal motivo={accesso} onClose={() => setAccesso(null)} />}
       {spazio && <SpazioPersonale onClose={() => setSpazio(false)} onApri={apriDaChat} />}
       {sc.erroreScheda && (
-        <div role="alert" className="fixed left-1/2 top-4 z-[70] flex -translate-x-1/2 items-center gap-3 rounded-full border border-bordo bg-white px-5 py-3 text-sm font-semibold text-inchiostro shadow-[0_8px_24px_rgba(27,26,46,0.16)]">
+        <div role="alert" className="fixed left-1/2 top-4 z-[70] flex -translate-x-1/2 items-center gap-3 rounded-md border border-bordo bg-white px-5 py-3 text-sm font-semibold text-inchiostro shadow-[0_8px_24px_rgba(16,34,43,0.16)]">
           {sc.erroreScheda}
-          <button type="button" onClick={sc.chiudiErrore} aria-label="Chiudi l'avviso" className="rounded-full p-1 hover:bg-slate-100">
+          <button type="button" onClick={sc.chiudiErrore} aria-label="Chiudi l'avviso" className="rounded-full p-1 hover:bg-nebbia">
             <X className="h-4 w-4" />
           </button>
         </div>
       )}
 
       {benvenuto && (
-        <div role="status" className="pointer-events-none fixed left-1/2 top-4 z-[70] -translate-x-1/2 rounded-full border border-menta bg-menta px-6 py-3 text-base font-semibold text-inchiostro shadow-[0_8px_24px_rgba(27,26,46,0.16)]">
+        <div role="status" className="pointer-events-none fixed left-1/2 top-4 z-[70] -translate-x-1/2 rounded-md border border-conferma bg-conferma px-6 py-3 text-base font-semibold text-inchiostro shadow-[0_8px_24px_rgba(16,34,43,0.16)]">
           Sei dentro. Bentornato!
         </div>
       )}
@@ -235,6 +234,7 @@ function Mappa() {
         appalti={sc.dati?.appalti ?? null}
         notizie={sc.dati?.notizie ?? null}
         concorrenza={sc.dati?.concorrenza ?? null}
+        sagoma={sc.dati?.sagoma ?? null}
         open={open}
         onClose={() => setOpen(false)}
         onChiediAccesso={(m) => setAccesso(m)}

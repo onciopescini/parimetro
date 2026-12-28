@@ -39,6 +39,8 @@ export interface DatiCard {
   appalti: Appalti | null;
   concorrenza: Concorrenza | null;
   reddito: RedditoAnno | null;
+  /** Confine come tracciato SVG (viewBox 0 0 1000 1000) */
+  sagoma?: string | null;
 }
 
 // ---------------------------------------------------------------- formati (it-IT, come il resto del sito)
@@ -69,25 +71,26 @@ const NOME_CORTO: Record<string, string> = {
 
 /**
  * Un colore per area, sempre lo stesso: cosi' le card di comuni diversi si leggono allo stesso modo.
- * I colori dicono DI COSA si parla, non se e' bene o male (identita' di Parimetro).
+ * I colori dicono DI COSA si parla, non se e' bene o male. L'arancio del marchio (la tacca) resta fuori: indica una
+ * posizione, non una voce. Ogni colore ha sempre il nome accanto.
  */
 export const COLORE_AREA: Record<string, string> = {
-  funzionamento: "#B8A1FF", // lillà
-  non_attribuibile: "#CFC6B3", // sabbia: "non sappiamo"
-  personale: "#3B3BD6", // mirtillo
-  strade_trasporti: "#FFD23F", // limone
-  rifiuti: "#F0502D", // pomodoro
-  istruzione: "#2DBE8B", // menta
-  sociale_sanita: "#8FD3FF", // cielo
-  patrimonio: "#FFB88A", // pesca
-  cultura_sport_turismo: "#FF9EC4",
-  ambiente_territorio: "#9BE564",
-  utenze: "#E0C068",
-  trasferimenti_imposte: "#D8D2EA",
-  debito: "#9A92C9",
-  operazioni_finanziarie: "#B9B2A0",
+  funzionamento: "#00576B",
+  non_attribuibile: "#B9C8CE", // "non sappiamo"
+  personale: "#5FA8B5",
+  strade_trasporti: "#F2B04A",
+  rifiuti: "#8A5A3C",
+  istruzione: "#B63A6B",
+  sociale_sanita: "#6A5AA8",
+  patrimonio: "#D99A73",
+  cultura_sport_turismo: "#E79AB8",
+  ambiente_territorio: "#4F8F4A",
+  utenze: "#B9AE3C",
+  trasferimenti_imposte: "#9AAFD6",
+  debito: "#10222B",
+  operazioni_finanziarie: "#7A8B94",
 };
-export const COLORE_RESTO = "#E8DEC8";
+export const COLORE_RESTO = "#D3DDE1";
 
 export const nomeArea = (area: string) => NOME_CORTO[area] ?? AREE[area] ?? area;
 
@@ -231,6 +234,7 @@ export interface ContenutoCard {
   numeri?: Numero[];
   confronto?: Confronto;
   avvertenza: string;
+  sagoma?: string | null;
   /** Nome del file da scaricare, senza estensione */
   file: string;
   /** Testo alternativo, per chi non vede l'immagine */
@@ -244,6 +248,7 @@ const slug = (s: string) =>
 export function costruisci(d: DatiCard): Record<TipoCard, ContenutoCard | { motivo: string }> {
   const base = {
     anno: d.anno,
+    sagoma: d.sagoma ?? null,
     sottotitolo: `${d.voce.region} · ${nf.format(d.voce.population)} abitanti`,
   };
   const out = {} as Record<TipoCard, ContenutoCard | { motivo: string }>;

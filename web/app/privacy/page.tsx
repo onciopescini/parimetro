@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import PiePagina from "@/components/pagina/PiePagina";
+import Testata from "@/components/pagina/Testata";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/privacy" },
@@ -11,13 +13,9 @@ const H2 = "mt-10 font-display text-2xl font-semibold";
 
 export default function Privacy() {
   return (
-    <main className="min-h-dvh bg-crema px-5 py-10 font-testo text-lg leading-relaxed text-inchiostro">
+    <main className="min-h-dvh bg-nebbia px-5 py-10 font-testo text-lg leading-relaxed text-inchiostro">
       <div className="mx-auto max-w-2xl">
-        <p className="flex items-center gap-2" aria-hidden="true">
-          <span className="h-3.5 w-12 rounded-full bg-mirtillo" />
-          <span className="h-3.5 w-7 rounded-full bg-limone" />
-          <span className="ml-1 font-display text-xl font-bold">Parimetro</span>
-        </p>
+        <Testata />
         <h1 className="mt-6 font-display text-4xl font-semibold leading-tight">Come trattiamo i dati</h1>
         <p className="mt-4">
           Parimetro si usa senza entrare e senza lasciare niente di tuo. Se scegli di entrare, conserviamo il minimo che serve a ricordarti. Qui c&apos;è tutto,
@@ -131,7 +129,7 @@ export default function Privacy() {
         <h2 className={H2}>Chi risponde e come scrivere</h2>
         <p className="mt-3">
           Il titolare del trattamento è <strong>Alfonso Pescini</strong>. Per qualsiasi richiesta sui tuoi dati scrivi a{" "}
-          <a className="font-semibold text-mirtillo underline underline-offset-2" href="mailto:privacy@parimetro.it">
+          <a className="font-semibold text-petrolio underline underline-offset-2" href="mailto:privacy@parimetro.it">
             privacy@parimetro.it
           </a>
           : non serve un account e non è un canale pubblico. Rispondiamo entro un mese, come prevede il GDPR.
@@ -139,24 +137,25 @@ export default function Privacy() {
         <p className="mt-3">
           Hai diritto di accedere ai tuoi dati, averne una copia in un formato leggibile (portabilità), farli correggere o cancellare, limitarne il
           trattamento e opporti a quello basato sul legittimo interesse. Se ritieni che il trattamento non sia corretto puoi presentare reclamo al{" "}
-          <a className="font-semibold text-mirtillo underline underline-offset-2" href="https://www.garanteprivacy.it/">
+          <a className="font-semibold text-petrolio underline underline-offset-2" href="https://www.garanteprivacy.it/">
             Garante per la protezione dei dati personali
           </a>
           .
         </p>
         <p className="mt-3">
           Per segnalare un errore nei dati dei comuni (non nei tuoi dati personali) c&apos;è la pagina{" "}
-          <Link className="font-semibold text-mirtillo underline underline-offset-2" href="/segnala">
+          <Link className="font-semibold text-petrolio underline underline-offset-2" href="/segnala">
             Segnala un errore
           </Link>
           . Ultimo aggiornamento di questa pagina: 21 dicembre 2026.
         </p>
 
         <p className="mt-10">
-          <Link href="/mappa" className="inline-flex min-h-12 items-center rounded-full bg-mirtillo px-6 font-semibold text-white">
+          <Link href="/mappa" className="inline-flex min-h-12 items-center rounded-md bg-petrolio px-6 font-semibold text-white">
             Torna alla mappa
           </Link>
         </p>
+        <PiePagina />
       </div>
     </main>
   );

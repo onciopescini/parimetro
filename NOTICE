@@ -83,6 +83,6 @@ type of intervention) are produced automatically with Jev and are labelled as su
 
 Fonts
 -----
-Fraunces and Figtree are served from this site (web/public/fonts), under the SIL Open Font License 1.1, so that
-visitors' browsers do not contact a third party. DM Mono is bundled by Next.js at build time (also OFL 1.1).
+IBM Plex (Sans, Sans Condensed, Mono) is served from this site (web/public/fonts), under the SIL Open Font License 1.1,
+so that visitors' browsers do not contact a third party.
 See web/public/fonts/LICENZA-FONT.txt.

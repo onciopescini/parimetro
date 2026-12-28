@@ -11,9 +11,9 @@ const GraficoDebito = dynamic(() => import("./TabGrafici").then((m) => m.Grafico
 
 const TITOLO = "mb-2 text-sm font-medium uppercase tracking-wider text-grigio";
 const STILE: Record<Avviso["level"], string> = {
-  crit: "border-pomodoro bg-pomodoro/15",
-  warn: "border-limone bg-limone/30",
-  ok: "border-menta bg-menta/25",
+  crit: "border-segnale bg-segnale/15",
+  warn: "border-evidenza bg-evidenza/30",
+  ok: "border-conferma bg-conferma/25",
 };
 const LIVELLO: Record<Avviso["level"], string> = { crit: "Attenzione", warn: "Da osservare", ok: "Nella norma" };
 
@@ -28,7 +28,7 @@ export default function TabAvvisi({ storico, haDebito, avvisi }: { storico: Budg
           <GraficoDebito storico={storico} />
         </section>
       ) : (
-        <p className="rounded-3xl border border-[var(--color-bordo)] bg-carta p-3 text-sm leading-relaxed text-grigio">
+        <p className="rounded-md border border-bordo bg-carta p-3 text-sm leading-relaxed text-grigio">
           Il debito non è disponibile per questa sorgente: SIOPE registra incassi e pagamenti, non lo stock di indebitamento.
         </p>
       )}
@@ -39,7 +39,7 @@ export default function TabAvvisi({ storico, haDebito, avvisi }: { storico: Budg
         </h3>
         <ul className="space-y-2">
           {avvisi.map((a, i) => (
-            <li key={i} className={`flex items-start gap-2 rounded-3xl border p-3 text-sm leading-relaxed text-inchiostro ${STILE[a.level]}`}>
+            <li key={i} className={`flex items-start gap-2 rounded-md border p-3 text-sm leading-relaxed text-inchiostro ${STILE[a.level]}`}>
               {a.level === "ok" ? <ShieldCheck size={14} className="mt-0.5 shrink-0" aria-hidden /> : <AlertTriangle size={14} className="mt-0.5 shrink-0" aria-hidden />}
               {/* Il colore non basta: il livello e' detto anche a parole, per chi non lo vede */}
               <span>

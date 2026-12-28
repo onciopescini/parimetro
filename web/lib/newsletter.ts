@@ -11,7 +11,7 @@ export const DURATA_CONFERMA_S = 7 * 86_400;
 /** Un'iscrizione mai confermata si cancella dopo 30 giorni. */
 export const SCADENZA_ATTESA_S = 30 * 86_400;
 
-const h1 = (t: string) => `<h1 style="font-family:Georgia,serif;font-size:26px;margin:0 0 8px">${t}</h1>`;
+const h1 = (t: string) => `<h1 style="font-family:'IBM Plex Sans Condensed',Arial Narrow,Arial,sans-serif;font-size:26px;margin:0 0 8px">${t}</h1>`;
 
 export async function linkConferma(origine: string, email: string, t: number, segreto: string): Promise<string> {
   const f = await firma(`newsletter:conferma:${email}:${t}`, segreto);
@@ -31,7 +31,7 @@ export function messaggioConferma(a: string, url: string): Messaggio {
     html: cornice(
       `${h1("Conferma l'iscrizione")}
 <p style="font-size:16px;line-height:1.5;margin:0">Una nota al mese sui conti dei comuni, con i dati da scaricare. Niente altro.</p>${bottone(url, "Conferma")}
-<p style="font-size:14px;color:#5A5873;line-height:1.5;margin:0">Il link vale 7 giorni. Se non l'hai chiesto tu, ignora questa email: non riceverai niente.</p>`,
+<p style="font-size:14px;color:#4C616B;line-height:1.5;margin:0">Il link vale 7 giorni. Se non l'hai chiesto tu, ignora questa email: non riceverai niente.</p>`,
     ),
   };
 }
@@ -49,10 +49,10 @@ export function messaggioNota(a: string, n: NotaDaInviare, origine: string, urlV
     oggetto: n.titolo,
     testo: `${n.titolo}\n\n${n.sommario}\n\nLa nota, con il metodo e i dati da scaricare: ${url}\n\n—\nRicevi questa email perché ti sei iscritto alle note di Parimetro. Per non riceverle più: ${urlVia}`,
     html: cornice(
-      `<p style="font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:#5A5873;margin:0 0 8px">Nota di Parimetro</p>
+      `<p style="font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:#4C616B;margin:0 0 8px">Nota di Parimetro</p>
 ${h1(escEmail(n.titolo))}
 <p style="font-size:16px;line-height:1.5;margin:0">${escEmail(n.sommario)}</p>${bottone(url, "Leggi la nota")}
-<p style="font-size:14px;color:#5A5873;line-height:1.5;margin:0">Ricevi questa email perché ti sei iscritto alle note. <a href="${escEmail(urlVia)}" style="color:#3B3BD6">Non riceverle più</a>.</p>`,
+<p style="font-size:14px;color:#4C616B;line-height:1.5;margin:0">Ricevi questa email perché ti sei iscritto alle note. <a href="${escEmail(urlVia)}" style="color:#00576B">Non riceverle più</a>.</p>`,
     ),
     intestazioni: { "List-Unsubscribe": `<${urlVia}>`, "List-Unsubscribe-Post": "List-Unsubscribe=One-Click" },
   };

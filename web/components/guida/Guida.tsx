@@ -5,6 +5,7 @@
 // I passi puntano ai comandi con data-guida="..."; se un comando non c'e' (la chat puo' essere spenta) il passo salta.
 
 import { useCallback, useEffect, useLayoutEffect, useState, useSyncExternalStore } from "react";
+import Marchio from "@/components/Marchio";
 
 const CHIAVE = "parimetro-guida-vista";
 
@@ -125,11 +126,9 @@ export default function Guida({ aperta, onChiudi }: { aperta: boolean; onChiudi:
   if (fase === "benvenuto") {
     return (
       <div className="fixed inset-0 z-[60] grid place-items-center bg-inchiostro/50 p-4" role="dialog" aria-modal="true" aria-labelledby="guida-titolo">
-        <div className="max-h-[92dvh] w-full max-w-lg overflow-y-auto rounded-[32px] border border-[var(--color-bordo)] bg-crema p-6 text-inchiostro shadow-[0_12px_40px_rgba(27,26,46,0.3)] md:p-8">
+        <div className="max-h-[92dvh] w-full max-w-lg overflow-y-auto rounded-lg border border-bordo bg-nebbia p-6 text-inchiostro shadow-[0_12px_40px_rgba(16,34,43,0.3)] md:p-8">
           <div className="flex items-center gap-2" aria-hidden="true">
-            <span className="h-3.5 w-12 rounded-full bg-mirtillo" />
-            <span className="h-3.5 w-7 rounded-full bg-limone" />
-            <span className="ml-1 font-display text-xl font-bold">Parimetro</span>
+            <Marchio />
           </div>
           <h2 id="guida-titolo" className="mt-5 font-display text-3xl font-semibold leading-tight md:text-4xl">
             Dove vanno i soldi del tuo comune?
@@ -146,11 +145,11 @@ export default function Guida({ aperta, onChiudi }: { aperta: boolean; onChiudi:
                 setI(0);
                 setFase("giro");
               }}
-              className="min-h-12 rounded-full bg-mirtillo px-6 text-base font-semibold text-white shadow-[0_4px_0_var(--color-inchiostro)] transition active:translate-y-0.5 active:shadow-none"
+              className="min-h-12 rounded-md bg-petrolio px-6 text-base font-semibold text-white transition"
             >
               Facciamo un giro (1 minuto)
             </button>
-            <button onClick={chiudi} className="min-h-12 rounded-full border border-[var(--color-bordo)] bg-carta px-6 text-base font-semibold hover:bg-sabbia/30">
+            <button onClick={chiudi} className="min-h-12 rounded-md border border-bordo bg-carta px-6 text-base font-semibold hover:bg-bruma/30">
               Esploro da solo
             </button>
           </div>
@@ -170,37 +169,37 @@ export default function Guida({ aperta, onChiudi }: { aperta: boolean; onChiudi:
       {rettAttivo ? (
         // l'alone scuro e' l'ombra enorme di un riquadro trasparente sopra il comando
         <div
-          className="pointer-events-none fixed rounded-3xl ring-4 ring-limone"
+          className="pointer-events-none fixed rounded-md ring-4 ring-evidenza"
           style={{
             left: rettAttivo.left - R,
             top: rettAttivo.top - R,
             width: rettAttivo.width + 2 * R,
             height: rettAttivo.height + 2 * R,
-            boxShadow: "0 0 0 9999px rgba(27,26,46,0.55)",
+            boxShadow: "0 0 0 9999px rgba(16,34,43,0.55)",
           }}
         />
       ) : (
         <div className="absolute inset-0 bg-inchiostro/55" />
       )}
-      <div className={`fixed inset-x-3 ${inAlto ? "top-3 md:top-8" : "bottom-3 md:bottom-8"} mx-auto w-auto max-w-md rounded-[28px] border border-[var(--color-bordo)] bg-crema p-5 text-inchiostro shadow-[0_12px_40px_rgba(27,26,46,0.3)] md:inset-x-auto md:left-1/2 md:-translate-x-1/2`}>
+      <div className={`fixed inset-x-3 ${inAlto ? "top-3 md:top-8" : "bottom-3 md:bottom-8"} mx-auto w-auto max-w-md rounded-lg border border-bordo bg-nebbia p-5 text-inchiostro shadow-[0_12px_40px_rgba(16,34,43,0.3)] md:inset-x-auto md:left-1/2 md:-translate-x-1/2`}>
         <div className="text-sm font-semibold text-grigio">
           {i + 1} di {passi.length}
         </div>
         <h3 className="mt-1 font-display text-2xl font-semibold">{passo.titolo}</h3>
         <p className="mt-2 text-base leading-relaxed">{passo.testo}</p>
         <div className="mt-4 flex items-center justify-between gap-2">
-          <button onClick={chiudi} className="min-h-12 rounded-full px-4 text-sm font-semibold text-grigio hover:text-inchiostro">
+          <button onClick={chiudi} className="min-h-12 rounded-md px-4 text-sm font-semibold text-grigio hover:text-inchiostro">
             Salta
           </button>
           <div className="flex gap-2">
             {i > 0 && (
-              <button onClick={() => setI(i - 1)} className="min-h-12 rounded-full border border-[var(--color-bordo)] bg-carta px-5 text-sm font-semibold hover:bg-sabbia/30">
+              <button onClick={() => setI(i - 1)} className="min-h-12 rounded-md border border-bordo bg-carta px-5 text-sm font-semibold hover:bg-bruma/30">
                 Indietro
               </button>
             )}
             <button
               onClick={() => (ultimo ? chiudi() : setI(i + 1))}
-              className="min-h-12 rounded-full bg-mirtillo px-6 text-sm font-semibold text-white"
+              className="min-h-12 rounded-md bg-petrolio px-6 text-sm font-semibold text-white"
             >
               {ultimo ? "Ho capito" : "Avanti"}
             </button>

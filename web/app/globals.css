@@ -1,34 +1,32 @@
 @import "tailwindcss";
 
 @theme inline {
-  /* L'identita' di Parimetro: colori chiave piatti, tondi, senza sfumature (vedi la tela di design) */
-  --color-mirtillo: #3b3bd6;
-  --color-limone: #ffd23f;
-  --color-pomodoro: #f0502d;
-  --color-menta: #2dbe8b;
-  --color-lilla: #b8a1ff;
-  --color-cielo: #8fd3ff;
-  --color-pesca: #ffb88a;
-  /* Tono "strumento" (dicembre 2026): fondi neutri e freddi al posto di crema/carta calde.
-     I nomi restano per non toccare centinaia di classi; i colori accesi (limone, menta, pomodoro...)
-     restano per i dati e per le card social, non per l'interfaccia. */
-  --color-sabbia: #d4d8df;
-  --color-inchiostro: #1b1a2e;
-  --color-crema: #f4f5f7;
+  /* L'identita' "Il metro" (dicembre 2026), regole in docs/brand.md. Gli stessi valori stanno in lib/marchio.ts per
+     cio' che non legge i CSS (pagine delle Functions, card, immagini social, email). */
+  --color-petrolio: #00576b; /* azioni, link, il comune che si guarda */
+  --color-inchiostro: #10222b; /* testo e fondi scuri */
+  --color-segnale: #e4501b; /* la tacca: una posizione da indicare, o un errore. Mai "male" riferito a un dato */
+  --color-nebbia: #edf2f4; /* fondo delle pagine */
   --color-carta: #ffffff;
-  --color-grigio: #555a6b;
-  /* Il bordo su carta/crema: e' quasi ovunque, da qui il token (era scritto a mano in 111 punti) */
-  --color-bordo: #dfe2e8;
-  /* Titoli e cifre con lo stesso sans del testo: Fraunces resta solo nelle card (il canvas legge --f-display) */
-  --font-display: var(--f-testo), system-ui, sans-serif;
+  --color-bruma: #b9c8ce; /* piste delle barre, "non attribuibile" */
+  --color-grigio: #4c616b; /* testo secondario */
+  --color-bordo: #d3dde1;
+  --color-evidenza: #ffc98f; /* fondo delle avvertenze di lettura */
+  --color-conferma: #7cc4b4; /* esito riuscito */
+  --font-display: var(--f-display), system-ui, sans-serif;
   --font-testo: var(--f-testo), system-ui, sans-serif;
   --font-codice: var(--f-codice), ui-monospace, monospace;
 }
 
-/* Il sito e' light-first (crema/carta): la dark mode "a meta'" dello
+/* Il sito e' light-first (nebbia/carta): la dark mode "a meta'" dello
    scaffolding e' stata tolta. Se un giorno si disegna, si fa per bene,
    con i token qui. Giu' anche i font Geist dello scaffolding: non erano
    usati da nessuno e si scaricavano per niente. */
+/* Indirizzi e codici lunghi vanno a capo invece di allargare la pagina sul telefono */
+main {
+  overflow-wrap: break-word;
+}
+
 body {
   background: var(--color-carta);
   color: var(--color-inchiostro);
@@ -38,9 +36,9 @@ body {
 }
 
 /* Chi naviga da tastiera deve vedere sempre dov'e': un solo anello per tutto il sito.
-   L'outline segue il raggio del bordo dell'elemento, quindi funziona anche con le pillole. */
+   L'outline segue il raggio del bordo dell'elemento, quindi funziona anche con gli angoli tondi. */
 :focus-visible {
-  outline: 3px solid var(--color-mirtillo);
+  outline: 3px solid var(--color-petrolio);
   outline-offset: 2px;
 }
 

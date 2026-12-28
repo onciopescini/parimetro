@@ -58,6 +58,8 @@ interface BudgetDrawerProps {
   notizie?: NotizieDati | null;
   /** Offerte e ribasso nelle gare, anno per anno */
   concorrenza?: Concorrenza | null;
+  /** Confine del comune come tracciato SVG */
+  sagoma?: string | null;
   open: boolean;
   onClose: () => void;
   /** Chiede di entrare (la stella lo usa quando non si e' dentro) */
@@ -78,6 +80,7 @@ export default function BudgetDrawer({
   appalti,
   notizie,
   concorrenza,
+  sagoma,
   open,
   onClose,
   onChiediAccesso,
@@ -115,8 +118,9 @@ export default function BudgetDrawer({
       appalti: appalti ?? null,
       concorrenza: concorrenza ?? null,
       reddito: coerente ? (reddito ?? null) : null,
+      sagoma: sagoma ?? null,
     };
-  }, [data, corrente, year, peerAvg, categorie, investimenti, appalti, concorrenza, reddito]);
+  }, [data, corrente, year, peerAvg, categorie, investimenti, appalti, concorrenza, reddito, sagoma]);
 
   /** La sorgente porta il debito? Con SIOPE (cassa) no: e' NULL su tutta la serie. */
   const haDebito = useMemo(() => (data?.history ?? []).some((h) => h.debt_total != null), [data]);
@@ -193,13 +197,14 @@ export default function BudgetDrawer({
             animate={{ x: 0 }}
             exit={{ x: "100%" }}
             transition={{ type: "spring", stiffness: 280, damping: 32 }}
-            className="fixed inset-x-0 bottom-0 z-40 flex max-h-[84vh] flex-col rounded-t-[32px] border-t border-[var(--color-bordo)] bg-crema text-inchiostro shadow-[0_12px_40px_rgba(27,26,46,0.16)] md:inset-y-0 md:left-auto md:right-0 md:h-full md:max-h-none md:w-[440px] md:rounded-l-[32px] md:rounded-tr-none md:border-l md:border-t-0"
+            className="fixed inset-x-0 bottom-0 z-40 flex max-h-[84vh] flex-col rounded-t-lg border-t border-bordo bg-nebbia text-inchiostro shadow-[0_12px_40px_rgba(16,34,43,0.16)] md:inset-y-0 md:left-auto md:right-0 md:h-full md:max-h-none md:w-[440px] md:rounded-none md:rounded-tr-none md:border-l md:border-t-0"
           >
             <TestataComune
               data={data}
               corrente={corrente}
               peerAvg={peerAvg}
               gruppo={gruppo}
+              sagoma={sagoma}
               idTitolo={idTitolo}
               refTitolo={titolo}
               onClose={onClose}
@@ -207,7 +212,7 @@ export default function BudgetDrawer({
               onCreaCard={datiCard ? () => setCreaCard(true) : undefined}
             />
 
-            <div role="tablist" aria-label={`Sezioni della scheda di ${data.name}`} onKeyDown={frecce} className="flex shrink-0 gap-1.5 overflow-x-auto border-b border-[var(--color-bordo)] p-2.5">
+            <div role="tablist" aria-label={`Sezioni della scheda di ${data.name}`} onKeyDown={frecce} className="flex shrink-0 gap-1.5 overflow-x-auto border-b border-bordo p-2.5">
               {elenco.map(([t, label]) => (
                 <button
                   key={t}
@@ -222,8 +227,8 @@ export default function BudgetDrawer({
                   aria-controls={`${id}-pannello`}
                   tabIndex={tab === t ? 0 : -1}
                   onClick={() => setTab(t)}
-                  className={`inline-flex min-h-11 shrink-0 items-center whitespace-nowrap rounded-full px-4 text-sm font-semibold transition ${
-                    tab === t ? "bg-mirtillo text-white" : "text-grigio hover:bg-sabbia/30 hover:text-inchiostro"
+                  className={`inline-flex min-h-11 shrink-0 items-center whitespace-nowrap rounded-md px-4 text-sm font-semibold transition ${
+                    tab === t ? "bg-petrolio text-white" : "text-grigio hover:bg-bruma/30 hover:text-inchiostro"
                   }`}
                 >
                   {label}

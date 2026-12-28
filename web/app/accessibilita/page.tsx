@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import PiePagina from "@/components/pagina/PiePagina";
+import Testata from "@/components/pagina/Testata";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/accessibilita" },
@@ -14,13 +16,9 @@ const VERIFICA = "21 dicembre 2026";
 
 export default function Accessibilita() {
   return (
-    <main className="min-h-dvh bg-crema px-5 py-10 font-testo text-lg leading-relaxed text-inchiostro">
+    <main className="min-h-dvh bg-nebbia px-5 py-10 font-testo text-lg leading-relaxed text-inchiostro">
       <div className="mx-auto max-w-2xl">
-        <Link href="/" className="flex min-h-11 items-center gap-2" aria-label="Parimetro, torna alla home">
-          <span className="h-3.5 w-12 rounded-full bg-mirtillo" aria-hidden="true" />
-          <span className="h-3.5 w-7 rounded-full bg-limone" aria-hidden="true" />
-          <span className="ml-1 font-display text-xl font-bold">Parimetro</span>
-        </Link>
+        <Testata />
         <h1 className="mt-6 font-display text-4xl font-semibold leading-tight">Dichiarazione di accessibilità</h1>
         <p className="mt-4">
           Parimetro vuole essere usabile da tutti, anche da chi naviga con la tastiera, con un lettore di schermo o con l&apos;ingrandimento. Il riferimento è
@@ -92,6 +90,7 @@ export default function Accessibilita() {
           Se la risposta non ti soddisfa, per i siti pubblici esiste la procedura di attuazione presso AgID; Parimetro, non essendo un ente pubblico, non vi è
           soggetto, ma terremo conto di ogni indicazione.
         </p>
+        <PiePagina />
       </div>
     </main>
   );

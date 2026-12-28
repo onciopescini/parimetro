@@ -1,22 +1,38 @@
 import type { Metadata } from "next";
-import { DM_Mono, Figtree } from "next/font/google";
 import localFont from "next/font/local";
 import "./globals.css";
 import { TOKEN_MISURA } from "@/lib/misura";
 
-// L'identita' di Parimetro: Fraunces "morbida" per titoli e numeri, Figtree per il testo, DM Mono per fonti e anni.
-// Fraunces e' servita dal nostro sito (public/fonts, licenza OFL) con l'asse SOFT fissato a 100, perche' un <canvas>
-// non puo' impostarlo: cosi' le card hanno lo stesso carattere del sito. Il canvas legge le famiglie da queste variabili.
-const display = localFont({ src: "../public/fonts/fraunces-morbida-latin.woff2", variable: "--f-display", weight: "100 900", style: "normal", display: "swap" });
-const testo = Figtree({ variable: "--f-testo", subsets: ["latin"], weight: ["400", "500", "600", "700"] });
-const codice = DM_Mono({ variable: "--f-codice", subsets: ["latin"], weight: ["400", "500"] });
+// I caratteri di Parimetro: IBM Plex Sans Condensed per titoli e marchio, Plex Sans per il testo, Plex Mono per codici
+// e colonne di cifre. Stanno sul nostro sito (public/fonts, licenza OFL): nessuna richiesta a terzi, nemmeno nella
+// build. Il canvas delle card legge le famiglie da queste variabili.
+const display = localFont({ src: "../public/fonts/ibm-plex-sans-condensed-latin-600.woff2", variable: "--f-display", weight: "500 800", style: "normal", display: "swap" });
+const testo = localFont({
+  src: [
+    { path: "../public/fonts/ibm-plex-sans-latin-400.woff2", weight: "400", style: "normal" },
+    { path: "../public/fonts/ibm-plex-sans-latin-500.woff2", weight: "500", style: "normal" },
+    { path: "../public/fonts/ibm-plex-sans-latin-600.woff2", weight: "600", style: "normal" },
+    { path: "../public/fonts/ibm-plex-sans-latin-700.woff2", weight: "700", style: "normal" },
+  ],
+  variable: "--f-testo",
+  display: "swap",
+});
+const codice = localFont({
+  src: [
+    { path: "../public/fonts/ibm-plex-mono-latin-400.woff2", weight: "400", style: "normal" },
+    { path: "../public/fonts/ibm-plex-mono-latin-500.woff2", weight: "500", style: "normal" },
+  ],
+  variable: "--f-codice",
+  display: "swap",
+  preload: false,
+});
 
 export const metadata: Metadata = {
   // Base degli indirizzi assoluti (canonical, og:url): le pagine dichiarano solo il percorso
   metadataBase: new URL("https://parimetro.it"),
   title: "Parimetro · i bilanci dei comuni italiani",
   description:
-    "Mappa 3D interattiva di entrate e spese di quasi 8.000 comuni italiani, 2020-2024: in cosa spende ogni comune e come si colloca rispetto ai comuni simili. Dati aperti ISTAT e SIOPE.",
+    "Entrate e spese di quasi 8.000 comuni italiani, 2020-2024: in cosa spende ogni comune e dove si colloca fra i comuni simili. Dati aperti, con la fonte accanto a ogni numero.",
   openGraph: {
     title: "Parimetro · i bilanci dei comuni italiani",
     description: "In cosa spende il tuo comune, e come si colloca rispetto ai comuni simili.",

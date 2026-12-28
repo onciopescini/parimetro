@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import PiePagina from "@/components/pagina/PiePagina";
 import Testata from "@/components/pagina/Testata";
 import GraficoBarre from "@/components/pagina/GraficoBarre";
 import { num } from "@/components/drawer/formato";
@@ -28,11 +29,11 @@ const giorno = (iso: string) => new Date(iso).toLocaleDateString("it-IT", { day:
 
 function Tabella({ righe, didascalia, intestazione }: { righe: RigaParametri[]; didascalia: string; intestazione: string }) {
   return (
-    <div className="mt-4 overflow-x-auto rounded-lg border border-[var(--color-bordo)] bg-carta">
+    <div className="mt-4 overflow-x-auto rounded-lg border border-bordo bg-carta">
       <table className="w-full text-base tabular-nums">
         <caption className="sr-only">{didascalia}</caption>
         <thead>
-          <tr className="border-b border-[var(--color-bordo)] text-sm uppercase tracking-wide text-grigio">
+          <tr className="border-b border-bordo text-sm uppercase tracking-wide text-grigio">
             <th scope="col" className="px-3 py-2 text-left">{intestazione}</th>
             <th scope="col" className="px-3 py-2 text-right">Comuni</th>
             <th scope="col" className="px-3 py-2 text-right">Spese rigide, mediana</th>
@@ -43,7 +44,7 @@ function Tabella({ righe, didascalia, intestazione }: { righe: RigaParametri[]; 
         </thead>
         <tbody>
           {righe.map((r) => (
-            <tr key={r.gruppo} className={`border-b border-[var(--color-bordo)] last:border-0 ${r.gruppo === "Italia" ? "font-semibold" : ""}`}>
+            <tr key={r.gruppo} className={`border-b border-bordo last:border-0 ${r.gruppo === "Italia" ? "font-semibold" : ""}`}>
               <th scope="row" className="px-3 py-2 text-left">{r.gruppo}</th>
               <td className="px-3 py-2 text-right">{num(r.comuni)}</td>
               <td className="px-3 py-2 text-right">{pct(r.medianaRigide)}</td>
@@ -71,11 +72,11 @@ export default function Nota() {
   const grandiOltre = perFascia.filter((f) => f.gruppo === FASCE[4] || f.gruppo === FASCE[5]).reduce((s, f) => s + f.oltreRigide, 0);
 
   return (
-    <main className="min-h-dvh bg-crema px-4 pb-16 font-testo text-lg leading-relaxed text-inchiostro sm:px-6">
+    <main className="min-h-dvh bg-nebbia px-4 pb-16 font-testo text-lg leading-relaxed text-inchiostro sm:px-6">
       <article className="mx-auto max-w-3xl">
         <Testata />
         {NOTA.bozza && (
-          <p role="note" className="mt-6 rounded-md border border-pomodoro bg-pomodoro/15 px-4 py-2 text-base">
+          <p role="note" className="mt-6 rounded-md border border-segnale bg-segnale/15 px-4 py-2 text-base">
             Bozza non pubblicata: non compare fra le note e i motori di ricerca non la indicizzano.
           </p>
         )}
@@ -156,7 +157,7 @@ export default function Nota() {
         </p>
 
         <h2 className="mt-10 font-display text-2xl font-semibold">Come citare</h2>
-        <p className="mt-3 rounded-lg border border-[var(--color-bordo)] bg-carta p-4 text-base">
+        <p className="mt-3 rounded-lg border border-bordo bg-carta p-4 text-base">
           Parimetro ({NOTA.data.slice(0, 4)}). {NOTA.titolo}. Nota del {giorno(NOTA.data)}, dati SIOPE {ANNO}. {URL}
         </p>
         <p className="mt-6 text-base text-grigio">
@@ -165,6 +166,7 @@ export default function Nota() {
           abitanti. Se i dati di origine vengono corretti, i numeri di questa pagina si aggiornano e la correzione finisce nel{" "}
           <Link href="/rettifiche" className="underline underline-offset-2">registro</Link>.
         </p>
+        <PiePagina />
       </article>
     </main>
   );

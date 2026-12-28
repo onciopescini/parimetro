@@ -31,6 +31,8 @@ export type SchedaComune = {
   appalti?: Appalti | null;
   notizie?: NotizieComune | null;
   concorrenza?: Concorrenza | null;
+  /** Confine come tracciato SVG */
+  sagoma?: string | null;
 };
 
 export function useSchedaComune(anno: number) {

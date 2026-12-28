@@ -6,8 +6,8 @@ import { anniDisponibili, csvConfronto, leggiScelta, MAX_COMUNI, righeConfronto,
 import { cerca, leggi, URL_DATI, type VoceIndice } from "@/lib/dati";
 import { slugComune, type DatiComune } from "@/lib/pagina/comune";
 
-const CAMPO = "mt-1 w-full rounded-lg border border-[var(--color-bordo)] bg-white px-4 py-3 text-lg text-inchiostro";
-const BOTTONE = "inline-flex min-h-11 items-center rounded-lg border border-[var(--color-bordo)] bg-carta px-4 text-base font-semibold";
+const CAMPO = "mt-1 w-full rounded-lg border border-bordo bg-white px-4 py-3 text-lg text-inchiostro";
+const BOTTONE = "inline-flex min-h-11 items-center rounded-lg border border-bordo bg-carta px-4 text-base font-semibold";
 
 const n0 = new Intl.NumberFormat("it-IT", { maximumFractionDigits: 0 });
 const n1 = new Intl.NumberFormat("it-IT", { maximumFractionDigits: 1 });
@@ -128,10 +128,10 @@ export default function Confronta() {
           aria-controls={`${idCerca}-lista`}
         />
         {visibili.length > 0 && (
-          <ul id={`${idCerca}-lista`} role="listbox" className="absolute z-10 mt-1 w-full overflow-hidden rounded-lg border border-[var(--color-bordo)] bg-white shadow-lg">
+          <ul id={`${idCerca}-lista`} role="listbox" className="absolute z-10 mt-1 w-full overflow-hidden rounded-lg border border-bordo bg-white shadow-lg">
             {visibili.map((v) => (
               <li key={v.istat} role="option" aria-selected={false}>
-                <button type="button" className="flex min-h-11 w-full items-center justify-between px-4 text-left hover:bg-crema" onClick={() => aggiungi(v)}>
+                <button type="button" className="flex min-h-11 w-full items-center justify-between px-4 text-left hover:bg-nebbia" onClick={() => aggiungi(v)}>
                   <span className="font-semibold">{v.name}</span>
                   <span className="text-sm text-grigio">
                     {v.province}, {n0.format(v.population)} ab.
@@ -148,9 +148,9 @@ export default function Confronta() {
           {scelti.map((i) => {
             const s = schede.get(i);
             return (
-              <li key={i} className="inline-flex min-h-11 items-center gap-2 rounded-lg border border-[var(--color-bordo)] bg-carta pl-3 pr-1 text-base">
+              <li key={i} className="inline-flex min-h-11 items-center gap-2 rounded-lg border border-bordo bg-carta pl-3 pr-1 text-base">
                 {s ? s.voce.name : i}
-                <button type="button" onClick={() => togli(i)} className="inline-flex size-9 items-center justify-center rounded-md hover:bg-crema" aria-label={`Togli ${s?.voce.name ?? i}`}>
+                <button type="button" onClick={() => togli(i)} className="inline-flex size-9 items-center justify-center rounded-md hover:bg-nebbia" aria-label={`Togli ${s?.voce.name ?? i}`}>
                   ×
                 </button>
               </li>
@@ -191,13 +191,13 @@ export default function Confronta() {
             </button>
           </div>
 
-          <div className="mt-4 overflow-x-auto rounded-lg border border-[var(--color-bordo)] bg-carta" tabIndex={0} aria-label="Tabella del confronto, scorrevole">
+          <div className="mt-4 overflow-x-auto rounded-lg border border-bordo bg-carta" tabIndex={0} aria-label="Tabella del confronto, scorrevole">
             <table className="w-full border-collapse text-base tabular-nums">
               <caption className="px-4 py-3 text-left text-sm text-grigio">
                 Confronto {annoUsato}: dati di cassa SIOPE (incassi e pagamenti). «n.d.» vuol dire che il dato non c&apos;è.
               </caption>
               <thead>
-                <tr className="border-b border-[var(--color-bordo)]">
+                <tr className="border-b border-bordo">
                   <th scope="col" className="sticky left-0 bg-carta px-4 py-3 text-left text-sm font-semibold uppercase tracking-wide text-grigio">
                     Indicatore
                   </th>
@@ -213,7 +213,7 @@ export default function Confronta() {
               </thead>
               <tbody>
                 {righe.map((r) => (
-                  <tr key={r.id} className="border-b border-[var(--color-bordo)] last:border-0">
+                  <tr key={r.id} className="border-b border-bordo last:border-0">
                     <th scope="row" className="sticky left-0 bg-carta px-4 py-2 text-left font-normal">
                       {r.etichetta}
                       {r.nota && <span className="block text-sm text-grigio">{r.nota}</span>}

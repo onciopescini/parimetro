@@ -1,7 +1,8 @@
-// Disegno delle card su un <canvas> nell'identita' di Parimetro: fondo crema o mirtillo, colori piatti, forme
-// tonde, numeri in Fraunces morbida. Riceve il contesto di disegno (non il canvas), cosi' si prova anche senza browser.
+// Disegno delle card su un <canvas> nell'identita' di Parimetro (docs/brand.md): fondo nebbia o petrolio, colori
+// piatti, angoli vivi, titoli in Plex Condensed. Riceve il contesto di disegno (non il canvas), cosi' si prova anche senza browser.
 // Misure: quadrata 1080x1080, verticale 1080x1920, larga 1200x630.
 
+import { COLORI, sagomaValida, TACCHE } from "../marchio";
 import { COLORE_RESTO, euro, type ContenutoCard, type TipoCard } from "./contenuto";
 
 export interface Ambiente {
@@ -19,16 +20,14 @@ export const DIMENSIONI: Record<TipoCard, { w: number; h: number }> = {
   confronto: { w: 1200, h: 630 },
 };
 
-const CREMA = "#FFF6E5";
-const INCHIOSTRO = "#1B1A2E";
-const MIRTILLO = "#3B3BD6";
-const LIMONE = "#FFD23F";
-const MENTA = "#2DBE8B";
-const LILLA = "#B8A1FF";
-const POMODORO = "#F0502D";
-const GRIGIO = "#5A5873";
-const TESTO2 = "#45435E";
-const LINEA = "#E8DEC8";
+const NEBBIA = COLORI.nebbia;
+const CARTA = COLORI.carta;
+const INCHIOSTRO = COLORI.inchiostro;
+const PETROLIO = COLORI.petrolio;
+const GRIGIO = COLORI.grigio;
+const LINEA = COLORI.bordo;
+/** Testo secondario sul petrolio */
+const TENUE = "#C4DBE1";
 
 type Ctx = CanvasRenderingContext2D;
 
@@ -136,44 +135,52 @@ function contorno(ctx: Ctx, x: number, y: number, w: number, h: number, r: numbe
   ctx.stroke();
 }
 
-/** Il segno di Parimetro: due pillole di lunghezza diversa, un confronto. */
-function segno(ctx: Ctx, x: number, y: number, lato: number, sfondo: string, barra1: string, barra2: string) {
-  rettangolo(ctx, x, y, lato, lato, lato * 0.32, sfondo);
-  const h = lato * 0.17;
-  const gap = lato * 0.12;
-  const top = y + (lato - (2 * h + gap)) / 2;
-  rettangolo(ctx, x + lato * 0.2, top, lato * 0.43, h, h / 2, barra1);
-  rettangolo(ctx, x + lato * 0.2, top + h + gap, lato * 0.6, h, h / 2, barra2);
+/** Il segno di Parimetro (lib/marchio.ts): il righello con la tacca. */
+function segno(ctx: Ctx, x: number, y: number, lato: number, colore: string, tacca: string = COLORI.segnale) {
+  const k = lato / 48;
+  for (const t of TACCHE) rettangolo(ctx, x + t.x * k, y + t.y * k, t.w * k, t.h * k, 0, t.tacca ? tacca : colore);
 }
 
-/** Una pillola con del testo dentro; restituisce la larghezza, cosi' si possono mettere in fila. */
+/** La sagoma del comune, dentro un quadrato di lato `lato`. Dove Path2D non c'e' la card resta senza. */
+function sagoma(ctx: Ctx, d: string | null | undefined, x: number, y: number, lato: number, colore: string) {
+  const t = sagomaValida(d);
+  if (!t || typeof Path2D === "undefined") return;
+  ctx.save();
+  ctx.translate(x, y);
+  ctx.scale(lato / 1000, lato / 1000);
+  ctx.fillStyle = colore;
+  ctx.fill(new Path2D(t), "evenodd");
+  ctx.restore();
+}
+
+/** Un'etichetta con del testo dentro; restituisce la larghezza, cosi' si possono mettere in fila. */
 function adesivo(ctx: Ctx, t: string, x: number, y: number, h: number, font: string, sfondo: string, colore: string, bordo?: string): number {
   const w = larghezzaTesto(ctx, t, font) + h * 0.9;
-  rettangolo(ctx, x, y, w, h, h / 2, sfondo);
-  if (bordo) contorno(ctx, x, y, w, h, h / 2, bordo, 3);
+  rettangolo(ctx, x, y, w, h, 4, sfondo);
+  if (bordo) contorno(ctx, x, y, w, h, 4, bordo, 2);
   testo(ctx, t, x + w / 2, y + h * 0.68, font, colore, "center");
   return w;
 }
 
-function pillolaUrl(ctx: Ctx, a: Ambiente, destra: number, y: number, h: number, corpo: number, sfondo: string, colore: string) {
+function targhettaUrl(ctx: Ctx, a: Ambiente, destra: number, y: number, h: number, corpo: number, sfondo: string, colore: string) {
   const font = `500 ${corpo}px ${a.codice}`;
   const w = larghezzaTesto(ctx, a.indirizzo, font) + h * 1.0;
-  rettangolo(ctx, destra - w, y, w, h, h / 2, sfondo);
+  rettangolo(ctx, destra - w, y, w, h, 4, sfondo);
   testo(ctx, a.indirizzo, destra - w / 2, y + h * 0.66, font, colore, "center");
 }
 
 // ---------------------------------------------------------------- ogni 100 euro
 function cento(ctx: Ctx, c: ContenutoCard, a: Ambiente) {
   const P = 64;
-  ctx.fillStyle = CREMA;
+  ctx.fillStyle = NEBBIA;
   ctx.fillRect(0, 0, 1080, 1080);
 
-  segno(ctx, P, P, 60, MIRTILLO, CREMA, LIMONE);
+  segno(ctx, P, P, 60, INCHIOSTRO);
   testo(ctx, "Parimetro", P + 76, P + 43, `700 38px ${a.display}`, INCHIOSTRO);
   const annoFont = `400 22px ${a.codice}`;
   const wAnno = larghezzaTesto(ctx, String(c.anno), annoFont) + 44;
-  rettangolo(ctx, 1080 - P - wAnno, P + 8, wAnno, 44, 22, INCHIOSTRO);
-  testo(ctx, String(c.anno), 1080 - P - wAnno / 2, P + 38, annoFont, CREMA, "center");
+  rettangolo(ctx, 1080 - P - wAnno, P + 8, wAnno, 44, 4, INCHIOSTRO);
+  testo(ctx, String(c.anno), 1080 - P - wAnno / 2, P + 38, annoFont, NEBBIA, "center");
 
   testo(ctx, "OGNI 100 € CHE SPENDE", P, 200, `400 24px ${a.codice}`, GRIGIO, "left", 1.5);
   const px = adatta(ctx, c.titolo, a.display, 700, 1080 - 2 * P, 132, 60);
@@ -187,79 +194,78 @@ function cento(ctx: Ctx, c: ContenutoCard, a: Ambiente) {
   let k = 0;
   for (const f of c.fette ?? []) {
     for (let i = 0; i < f.euro; i++, k++) {
-      rettangolo(ctx, P + (k % 10) * (lato + gap), y0 + Math.floor(k / 10) * (lato + gap), lato, lato, 15, f.colore);
+      rettangolo(ctx, P + (k % 10) * (lato + gap), y0 + Math.floor(k / 10) * (lato + gap), lato, lato, 0, f.colore);
     }
   }
   for (; k < 100; k++) {
-    rettangolo(ctx, P + (k % 10) * (lato + gap), y0 + Math.floor(k / 10) * (lato + gap), lato, lato, 15, COLORE_RESTO);
+    rettangolo(ctx, P + (k % 10) * (lato + gap), y0 + Math.floor(k / 10) * (lato + gap), lato, lato, 0, COLORE_RESTO);
   }
 
   // legenda
   const xl = P + 10 * lato + 9 * gap + 46;
   (c.fette ?? []).forEach((f, i) => {
     const y = y0 + 30 + i * 64;
-    rettangolo(ctx, xl, y - 26, 26, 26, 9, f.colore);
+    rettangolo(ctx, xl, y - 26, 26, 26, 0, f.colore);
     testo(ctx, `${f.euro} €`, xl + 128, y, `700 34px ${a.display}`, INCHIOSTRO, "right");
-    testo(ctx, f.nome, xl + 144, y - 2, `500 22px ${a.testo}`, TESTO2);
+    testo(ctx, f.nome, xl + 144, y - 2, `500 22px ${a.testo}`, GRIGIO);
   });
+
+  // la sagoma sta sotto la legenda, sopra l'indirizzo
+  sagoma(ctx, c.sagoma, 1080 - P - 140, 842, 140, PETROLIO);
 
   // fonte e avvertenze, sempre (mai tagliate, mai sotto l'indirizzo)
   const yPrima = avvertenzeInBasso(ctx, c.avvertenza, P, 1050, 640, a.testo, GRIGIO, 18, 14, 3);
   let x = P;
-  x += adesivo(ctx, `dati di cassa ${c.anno}`, x, yPrima - 56, 42, `700 20px ${a.testo}`, LIMONE, INCHIOSTRO) + 10;
-  adesivo(ctx, "fonte SIOPE", x, yPrima - 56, 42, `700 20px ${a.testo}`, MENTA, INCHIOSTRO);
-  pillolaUrl(ctx, a, 1080 - P, 1050 - 40, 52, 21, MIRTILLO, "#FFFFFF");
+  x += adesivo(ctx, `dati di cassa ${c.anno}`, x, yPrima - 56, 42, `700 20px ${a.testo}`, PETROLIO, CARTA) + 10;
+  adesivo(ctx, "fonte SIOPE", x, yPrima - 56, 42, `700 20px ${a.testo}`, CARTA, INCHIOSTRO, LINEA);
+  targhettaUrl(ctx, a, 1080 - P, 1050 - 40, 52, 21, PETROLIO, CARTA);
 }
 
 // ---------------------------------------------------------------- tre numeri
 function tre(ctx: Ctx, c: ContenutoCard, a: Ambiente) {
   const P = 72;
-  ctx.fillStyle = MIRTILLO;
+  ctx.fillStyle = PETROLIO;
   ctx.fillRect(0, 0, 1080, 1920);
+  // Tono su tono: si riconosce il comune senza disturbare il titolo, che ci passa sopra
+  sagoma(ctx, c.sagoma, 600, 130, 440, "#0E6A80");
 
-  segno(ctx, P, 84, 68, CREMA, MIRTILLO, POMODORO);
-  testo(ctx, "Parimetro", P + 86, 84 + 48, `700 44px ${a.display}`, "#FFFFFF");
+  segno(ctx, P, 84, 68, CARTA, COLORI.segnaleChiaro);
+  testo(ctx, "Parimetro", P + 86, 84 + 48, `700 44px ${a.display}`, CARTA);
   const annoFont = `400 26px ${a.codice}`;
   const wAnno = larghezzaTesto(ctx, String(c.anno), annoFont) + 48;
-  rettangolo(ctx, 1080 - P - wAnno, 84 + 9, wAnno, 50, 25, CREMA);
+  rettangolo(ctx, 1080 - P - wAnno, 84 + 9, wAnno, 50, 4, CARTA);
   testo(ctx, String(c.anno), 1080 - P - wAnno / 2, 84 + 43, annoFont, INCHIOSTRO, "center");
 
-  testo(ctx, "IL MIO COMUNE IN TRE NUMERI", P, 300, `400 26px ${a.codice}`, "#CFCFFF", "left", 1.5);
+  testo(ctx, "IL MIO COMUNE IN TRE NUMERI", P, 300, `400 26px ${a.codice}`, TENUE, "left", 1.5);
   const px = adatta(ctx, c.titolo, a.display, 700, 1080 - 2 * P, 176, 70);
-  testo(ctx, c.titolo, P, 300 + px * 0.95 + 8, `700 ${px}px ${a.display}`, "#FFFFFF");
-  testo(ctx, c.sottotitolo, P, 300 + px * 0.95 + 66, `400 30px ${a.testo}`, "#E4E4FF");
+  testo(ctx, c.titolo, P, 300 + px * 0.95 + 8, `700 ${px}px ${a.display}`, CARTA);
+  testo(ctx, c.sottotitolo, P, 300 + px * 0.95 + 66, `400 30px ${a.testo}`, TENUE);
 
-  const blocchi = [
-    { sf: LIMONE, sotto: "#3A2F00" },
-    { sf: MENTA, sotto: "#0B3B2B" },
-    { sf: LILLA, sotto: "#2A1A66" },
-  ];
   let y = 616;
-  (c.numeri ?? []).forEach((n, i) => {
-    const b = blocchi[i % blocchi.length];
-    rettangolo(ctx, P, y, 1080 - 2 * P, 318, 56, b.sf);
+  (c.numeri ?? []).forEach((n) => {
+    rettangolo(ctx, P, y, 1080 - 2 * P, 318, 0, CARTA);
     const vp = adatta(ctx, n.valore, a.display, 700, 1080 - 2 * P - 88, 124, 70);
     testo(ctx, n.valore, P + 44, y + 44 + vp * 0.82, `700 ${vp}px ${a.display}`, INCHIOSTRO);
     const yEt = paragrafo(ctx, n.etichetta, P + 44, y + 44 + vp * 0.82 + 56, 1080 - 2 * P - 88, `600 34px ${a.testo}`, INCHIOSTRO, 42, 2);
-    paragrafo(ctx, n.confronto, P + 44, yEt + 2, 1080 - 2 * P - 88, `400 26px ${a.testo}`, b.sotto, 34, 2);
+    paragrafo(ctx, n.confronto, P + 44, yEt + 2, 1080 - 2 * P - 88, `400 26px ${a.testo}`, GRIGIO, 34, 2);
     y += 318 + 22;
   });
 
   // fonte e avvertenze, sempre (mai tagliate)
-  const yPrima = avvertenzeInBasso(ctx, c.avvertenza, P, 1812, 1080 - 2 * P, a.testo, "#E4E4FF", 23, 17, 5);
+  const yPrima = avvertenzeInBasso(ctx, c.avvertenza, P, 1812, 1080 - 2 * P, a.testo, TENUE, 23, 17, 5);
   let x = P;
-  x += adesivo(ctx, `dati di cassa ${c.anno}`, x, yPrima - 62, 46, `700 22px ${a.testo}`, CREMA, INCHIOSTRO) + 10;
-  adesivo(ctx, "fonti SIOPE · ANAC", x, yPrima - 62, 46, `700 22px ${a.testo}`, CREMA, INCHIOSTRO);
-  pillolaUrl(ctx, a, 1080 - P, 1850, 54, 24, CREMA, MIRTILLO);
+  x += adesivo(ctx, `dati di cassa ${c.anno}`, x, yPrima - 62, 46, `700 22px ${a.testo}`, NEBBIA, INCHIOSTRO) + 10;
+  adesivo(ctx, "fonti SIOPE · ANAC", x, yPrima - 62, 46, `700 22px ${a.testo}`, NEBBIA, INCHIOSTRO);
+  targhettaUrl(ctx, a, 1080 - P, 1850, 54, 24, NEBBIA, PETROLIO);
 }
 
 // ---------------------------------------------------------------- larga: confronto
 function larga(ctx: Ctx, c: ContenutoCard, a: Ambiente) {
   const P = 56;
-  ctx.fillStyle = CREMA;
+  ctx.fillStyle = NEBBIA;
   ctx.fillRect(0, 0, 1200, 630);
 
-  segno(ctx, P, 40, 46, MIRTILLO, CREMA, LIMONE);
+  segno(ctx, P, 40, 46, INCHIOSTRO);
   testo(ctx, "Parimetro", P + 60, 40 + 33, `700 30px ${a.display}`, INCHIOSTRO);
   testo(ctx, `SPESA PER ABITANTE · ${c.anno}`, 1200 - P, 40 + 28, `400 17px ${a.codice}`, GRIGIO, "right", 1.2);
 
@@ -281,41 +287,37 @@ function larga(ctx: Ctx, c: ContenutoCard, a: Ambiente) {
   const w2 = Math.max(70, (wMax * v2) / max);
   const nomeComune = c.titolo.length > 14 ? c.titolo.slice(0, 13) + "…" : c.titolo;
   const H = 60;
-  // simili: pillola vuota col bordo; comune: pillola piena
+  // simili: barra vuota col bordo; comune: barra piena
   testo(ctx, "Comuni simili", P, yBarre + 38, `600 22px ${a.testo}`, GRIGIO);
-  contorno(ctx, P + 190, yBarre, w2, H, 30, MIRTILLO, 5);
+  contorno(ctx, P + 190, yBarre, w2, H, 0, PETROLIO, 4);
   testo(ctx, euro(v2), P + 190 + w2 + 18, yBarre + 42, `600 38px ${a.display}`, INCHIOSTRO);
   testo(ctx, nomeComune, P, yBarre + 82 + 38, `700 22px ${a.testo}`, INCHIOSTRO);
-  rettangolo(ctx, P + 190, yBarre + 82, w1, H, 30, MIRTILLO);
+  rettangolo(ctx, P + 190, yBarre + 82, w1, H, 0, PETROLIO);
   testo(ctx, euro(v1), P + 190 + w1 + 18, yBarre + 82 + 42, `700 38px ${a.display}`, INCHIOSTRO);
 
-  // adesivo con la differenza
+  // la differenza, in evidenza
   const diff = k.differenza;
   const segnoDiff = k.direzione === "più" ? "+" : k.direzione === "meno" ? "−" : "";
   const testoAdesivo = k.direzione === "in linea" ? "in linea" : `${segnoDiff}${euro(diff)}`;
   const fa = `700 42px ${a.display}`;
   const wa = larghezzaTesto(ctx, testoAdesivo, fa) + 52;
-  ctx.save();
-  ctx.translate(1200 - P - wa / 2 - 4, yBarre + 36);
-  ctx.rotate((4 * Math.PI) / 180);
-  ctx.shadowColor = "rgba(27,26,46,0.14)";
-  ctx.shadowBlur = 24;
-  ctx.shadowOffsetY = 10;
-  rettangolo(ctx, -wa / 2, -30, wa, 60, 30, LIMONE);
-  ctx.shadowColor = "transparent";
-  testo(ctx, testoAdesivo, 0, 14, fa, INCHIOSTRO, "center");
-  ctx.restore();
+  rettangolo(ctx, 1200 - P - wa, yBarre, wa, H, 4, INCHIOSTRO);
+  testo(ctx, testoAdesivo, 1200 - P - wa / 2, yBarre + 44, fa, CARTA, "center");
 
   const yDopo = yBarre + 82 + H + 34;
   // come si legge: serve a chi non conosce questo tipo di grafico
-  testo(ctx, "Pillola piena: il comune. Pillola vuota: la mediana dei comuni della sua dimensione.", P, yDopo + 10, `400 19px ${a.testo}`, TESTO2);
+  testo(ctx, "Barra piena: il comune. Barra vuota: la mediana dei comuni della sua dimensione.", P, yDopo + 10, `400 19px ${a.testo}`, GRIGIO);
+
+  // la sagoma riempie l'angolo fra le barre e l'indirizzo; con un titolo su due righe si riduce
+  const latoSagoma = Math.min(160, 526 - (yDopo - 16));
+  sagoma(ctx, c.sagoma, 1200 - P - latoSagoma, yDopo - 16, latoSagoma, PETROLIO);
 
   // fonte e avvertenze, sempre (mai tagliate, mai sotto l'indirizzo)
   const yPrima = avvertenzeInBasso(ctx, c.avvertenza, P, 604, 800, a.testo, GRIGIO, 14, 11, 3);
   let x = P;
-  x += adesivo(ctx, "fonte SIOPE", x, yPrima - 46, 34, `700 16px ${a.testo}`, MENTA, INCHIOSTRO) + 8;
-  adesivo(ctx, `dati di cassa ${c.anno}`, x, yPrima - 46, 34, `700 16px ${a.testo}`, "#FFFFFF", INCHIOSTRO, LINEA);
-  pillolaUrl(ctx, a, 1200 - P, 630 - 40 - 46, 46, 18, MIRTILLO, "#FFFFFF");
+  x += adesivo(ctx, "fonte SIOPE", x, yPrima - 46, 34, `700 16px ${a.testo}`, CARTA, INCHIOSTRO, LINEA) + 8;
+  adesivo(ctx, `dati di cassa ${c.anno}`, x, yPrima - 46, 34, `700 16px ${a.testo}`, CARTA, INCHIOSTRO, LINEA);
+  targhettaUrl(ctx, a, 1200 - P, 630 - 40 - 46, 46, 18, PETROLIO, CARTA);
 }
 
 export function disegna(ctx: Ctx, c: ContenutoCard, a: Ambiente) {

@@ -18,7 +18,7 @@ export default function GraficoBarre({ barre, riferimento, formato, titolo }: { 
         {/* Prima la linea di riferimento, poi le barre: le etichette restano sopra la linea */}
         {riferimento && (
           <g>
-            <line x1={x(riferimento.valore)} x2={x(riferimento.valore)} y1={2} y2={barre.length * R + 10} stroke="var(--color-pomodoro)" strokeDasharray="4 3" strokeWidth="1.5" />
+            <line x1={x(riferimento.valore)} x2={x(riferimento.valore)} y1={2} y2={barre.length * R + 10} stroke="var(--color-segnale)" strokeDasharray="4 3" strokeWidth="1.5" />
             <text x={x(riferimento.valore)} y={barre.length * R + 25} textAnchor="middle" fontSize="12" fill="var(--color-inchiostro)">
               {riferimento.etichetta} {formato(riferimento.valore)}
             </text>
@@ -29,7 +29,7 @@ export default function GraficoBarre({ barre, riferimento, formato, titolo }: { 
             <text x={SX - 8} y={R / 2 + 4} textAnchor="end" fontSize="13" fill="var(--color-inchiostro)">
               {b.etichetta.length > 30 ? `${b.etichetta.slice(0, 29)}…` : b.etichetta}
             </text>
-            <rect x={SX} y={4} width={x(b.valore) - SX} height={R - 8} rx="3" fill="var(--color-mirtillo)" />
+            <rect x={SX} y={4} width={x(b.valore) - SX} height={R - 8} rx="3" fill="var(--color-petrolio)" />
             <text x={x(b.valore) + 6} y={R / 2 + 4} fontSize="12" fill="var(--color-inchiostro)">
               {formato(b.valore)}
             </text>

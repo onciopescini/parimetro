@@ -19,8 +19,8 @@ function Riga({ nome, valore, soglia, mediana }: { nome: string; valore: number 
         <span className="font-semibold text-inchiostro">{num(v)}%</span>
       </div>
       {/* Barra su una scala fino al doppio della soglia, con la soglia segnata */}
-      <div className="relative mt-1 h-2.5 overflow-hidden rounded-full bg-sabbia/50" aria-hidden>
-        <div className="h-full rounded-full bg-mirtillo" style={{ width: `${Math.min(100, (v / (soglia * 2)) * 100)}%` }} />
+      <div className="relative mt-1 h-2.5 overflow-hidden rounded-xs bg-bruma/50" aria-hidden>
+        <div className="h-full rounded-xs bg-petrolio" style={{ width: `${Math.min(100, (v / (soglia * 2)) * 100)}%` }} />
         <div className="absolute inset-y-0 left-1/2 w-0.5 bg-inchiostro" />
       </div>
       <div className="mt-1 text-xs text-grigio">
@@ -37,7 +37,7 @@ export default function ParametriComune({ dati }: { dati: Dati | null }) {
   if (valori.spese_rigide == null && !valori.incassi_incompleti) return null;
 
   return (
-    <section className="space-y-2 rounded-3xl border border-[var(--color-bordo)] bg-carta p-3" aria-label="Parametri ministeriali stimati sulla cassa">
+    <section className="space-y-2 rounded-md border border-bordo bg-carta p-3" aria-label="Parametri ministeriali stimati sulla cassa">
       <h3 className="text-xs uppercase tracking-wider text-grigio">Spese rigide e debito · {anno}</h3>
       <p className="text-xs leading-snug text-grigio">
         Due degli otto parametri del {soglie.decreto} sugli enti strutturalmente deficitari, stimati sui pagamenti e
@@ -45,7 +45,7 @@ export default function ParametriComune({ dati }: { dati: Dati | null }) {
       </p>
 
       {valori.incassi_incompleti ? (
-        <p className="rounded-2xl bg-limone/30 px-2 py-1.5 text-xs leading-snug text-inchiostro">
+        <p className="rounded-md bg-evidenza/30 px-2 py-1.5 text-xs leading-snug text-inchiostro">
           Per il {anno} gli incassi correnti trasmessi a SIOPE sono incompleti: le spese rigide supererebbero tutte
           le entrate correnti. I due rapporti non sono calcolabili.
         </p>

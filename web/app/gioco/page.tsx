@@ -4,6 +4,8 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import { euro, type GiocoDomanda } from "@/lib/viralita/genera";
 import Condividi from "@/components/viralita/Condividi";
+import PiePagina from "@/components/pagina/PiePagina";
+import Testata from "@/components/pagina/Testata";
 
 const NUMERO = 5;
 const URL_GIOCO = "https://parimetro.it/gioco";
@@ -68,16 +70,9 @@ export default function Gioco() {
   const q = partita[i];
 
   return (
-    <main className="min-h-dvh bg-crema px-4 pb-16 font-testo text-lg leading-relaxed text-inchiostro sm:px-6">
+    <main className="min-h-dvh bg-nebbia px-4 pb-16 font-testo text-lg leading-relaxed text-inchiostro sm:px-6">
       <div className="mx-auto max-w-2xl">
-        <header className="flex items-center justify-between pt-6">
-          <Link href="/" className="flex min-h-11 items-center gap-2" aria-label="Parimetro, torna alla home">
-            <span className="h-3.5 w-12 rounded-full bg-mirtillo" aria-hidden="true" />
-            <span className="h-3.5 w-7 rounded-full bg-limone" aria-hidden="true" />
-            <span className="ml-1 font-display text-xl font-bold">Parimetro</span>
-          </Link>
-          <Link href="/mappa" className="inline-flex min-h-11 items-center text-base font-semibold underline-offset-4 hover:underline">Mappa</Link>
-        </header>
+        <Testata />
 
         <h1 className="mt-10 font-display text-4xl font-semibold leading-tight sm:text-5xl">Indovina quanto spende il tuo comune</h1>
         <p className="mt-4 text-xl leading-relaxed">
@@ -91,7 +86,7 @@ export default function Gioco() {
         )}
 
         {domande !== null && domande.length > 0 && !finita && q && (
-          <section className="mt-10 rounded-[32px] border border-[var(--color-bordo)] bg-carta p-5 sm:p-8" aria-live="polite">
+          <section className="mt-10 rounded-lg border border-bordo bg-carta p-5 sm:p-8" aria-live="polite">
             <p className="font-codice text-sm uppercase tracking-wide text-grigio">
               Domanda {i + 1} di {NUMERO}
             </p>
@@ -106,9 +101,9 @@ export default function Gioco() {
               {q.opzioni.map((o) => {
                 const giusta = o === q.vero;
                 const scelta_ = scelta === o;
-                let stile = "border-[var(--color-bordo)] bg-crema hover:bg-sabbia/30";
-                if (scelta !== null && giusta) stile = "border-menta bg-menta text-inchiostro";
-                else if (scelta_) stile = "border-pomodoro bg-pesca/40 text-inchiostro";
+                let stile = "border-bordo bg-nebbia hover:bg-bruma/30";
+                if (scelta !== null && giusta) stile = "border-conferma bg-conferma text-inchiostro";
+                else if (scelta_) stile = "border-segnale bg-segnale/15 text-inchiostro";
                 return (
                   <button
                     key={o}
@@ -118,7 +113,7 @@ export default function Gioco() {
                       setScelta(o);
                       if (o === q.vero) setPunti((p) => p + 1);
                     }}
-                    className={`min-h-14 rounded-2xl border px-3 font-display text-xl font-semibold transition disabled:cursor-default ${stile}`}
+                    className={`min-h-14 rounded-md border px-3 font-display text-xl font-semibold transition disabled:cursor-default ${stile}`}
                   >
                     {euro(o)}
                   </button>
@@ -127,7 +122,7 @@ export default function Gioco() {
             </div>
 
             {scelta !== null && (
-              <div className="esce mt-6 rounded-3xl bg-sabbia/30 p-5 text-base">
+              <div className="esce mt-6 rounded-md bg-bruma/30 p-5 text-base">
                 <p>
                   Il dato vero è <CountUp valore={q.vero} /> per abitante.{" "}
                   {scelta === q.vero
@@ -142,11 +137,11 @@ export default function Gioco() {
                       setScelta(null);
                       setI((x) => x + 1);
                     }}
-                    className="inline-flex min-h-12 items-center rounded-full bg-limone px-6 font-semibold text-inchiostro shadow-[0_4px_0_var(--color-inchiostro)] active:translate-y-0.5 active:shadow-none"
+                    className="inline-flex min-h-12 items-center rounded-md bg-petrolio px-6 font-semibold text-white"
                   >
                     {i + 1 < NUMERO ? "Domanda successiva" : "Vedi il risultato"}
                   </button>
-                  <Link href={`/mappa?comune=${q.istat}`} className="inline-flex min-h-12 items-center rounded-full border border-[var(--color-bordo)] bg-carta px-6 font-semibold">
+                  <Link href={`/mappa?comune=${q.istat}`} className="inline-flex min-h-12 items-center rounded-md border border-bordo bg-carta px-6 font-semibold">
                     Scheda di {q.nome}
                   </Link>
                 </div>
@@ -156,7 +151,7 @@ export default function Gioco() {
         )}
 
         {finita && (
-          <section className="esce mt-10 rounded-[32px] border border-[var(--color-bordo)] bg-carta p-5 text-center sm:p-8">
+          <section className="esce mt-10 rounded-lg border border-bordo bg-carta p-5 text-center sm:p-8">
             <p className="font-codice text-sm uppercase tracking-wide text-grigio">Risultato</p>
             <p className="sale mt-3 font-display text-5xl font-semibold">
               {punti} su {NUMERO}
@@ -169,7 +164,7 @@ export default function Gioco() {
               <button
                 type="button"
                 onClick={() => domande && avvia(domande)}
-                className="inline-flex min-h-14 items-center rounded-full border border-[var(--color-bordo)] bg-crema px-7 text-lg font-semibold"
+                className="inline-flex min-h-14 items-center rounded-md border border-bordo bg-nebbia px-7 text-lg font-semibold"
               >
                 Gioca ancora
               </button>
@@ -179,8 +174,9 @@ export default function Gioco() {
 
         <p className="mt-10 text-sm text-grigio">
           Le domande riguardano i comuni con almeno 10.000 abitanti e spesa non concentrata in una sola voce. Come sono calcolati i numeri:{" "}
-          <Link href="/metodo" className="font-semibold text-mirtillo underline underline-offset-2">metodo</Link>.
+          <Link href="/metodo" className="font-semibold text-petrolio underline underline-offset-2">metodo</Link>.
         </p>
+        <PiePagina />
       </div>
     </main>
   );

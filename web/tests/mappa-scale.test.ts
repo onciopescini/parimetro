@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { gradienteLegenda, metricValue, norm, quantiles, quantiliPer, rampColor, RAMPS, trasforma } from "@/components/map/scale";
+import { GRADIENTE_LEGENDA, metricValue, norm, quantiles, quantiliPer, rampColor, RAMPA, trasforma } from "@/components/map/scale";
 import { escapeHtml, htmlTooltip } from "@/components/map/tooltip";
 
 describe("scale della mappa", () => {
@@ -28,10 +28,10 @@ describe("scale della mappa", () => {
   });
 
   it("la rampa tiene i valori fuori scala e non finiti", () => {
-    expect(rampColor(RAMPS.health, 0)).toEqual([16, 185, 129, 205]);
-    expect(rampColor(RAMPS.health, 1)).toEqual([239, 68, 68, 205]);
-    expect(rampColor(RAMPS.health, NaN)).toEqual(rampColor(RAMPS.health, 0));
-    expect(rampColor(RAMPS.health, 7)).toEqual(rampColor(RAMPS.health, 1));
+    expect(rampColor(RAMPA, 0)).toEqual([26, 90, 107, 205]);
+    expect(rampColor(RAMPA, 1)).toEqual([255, 208, 176, 205]);
+    expect(rampColor(RAMPA, NaN)).toEqual(rampColor(RAMPA, 0));
+    expect(rampColor(RAMPA, 7)).toEqual(rampColor(RAMPA, 1));
   });
 
   it("il reddito non va mai in scala logaritmica; in log il segno resta", () => {
@@ -42,9 +42,11 @@ describe("scale della mappa", () => {
     expect(trasforma("income", "log")(999)).toBe(999);
   });
 
-  it("la legenda va al contrario per le metriche in cui alto e' meglio", () => {
-    expect(gradienteLegenda("debt", "cost")).toBe("linear-gradient(90deg,#2563EB,#0EA5E9,#10B981,#F59E0B,#EF4444)");
-    expect(gradienteLegenda("fhi", "health")).toBe("linear-gradient(90deg,#EF4444,#F59E0B,#10B981)");
+  it("una rampa sola, senza semaforo: la luminosita' cresce sempre dal basso all'alto", () => {
+    const luce = RAMPA.map(([r, g, b]) => 0.2126 * r + 0.7152 * g + 0.0722 * b);
+    expect(luce).toEqual([...luce].sort((a, b) => a - b));
+    expect(GRADIENTE_LEGENDA).toContain("90deg,rgb(26,90,107)");
+    expect(GRADIENTE_LEGENDA).toContain("rgb(255,208,176))");
   });
 });
 

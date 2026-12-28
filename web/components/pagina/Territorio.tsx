@@ -27,7 +27,7 @@ export function CifreChiave({ t, prima, anno }: { t: Totali; prima: Totali | nul
     <>
       <dl className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         {voci.map(([k, v, nota]) => (
-          <div key={k} className="rounded-lg border border-[var(--color-bordo)] bg-carta p-4">
+          <div key={k} className="rounded-lg border border-bordo bg-carta p-4">
             <dt className="text-sm font-semibold uppercase tracking-wide text-grigio">{k}</dt>
             <dd className="mt-1 font-display text-3xl font-semibold tabular-nums">{v}</dd>
             <dd className="mt-1 text-sm text-grigio">{nota}</dd>
@@ -53,11 +53,11 @@ export interface Parte {
 /** Tabella delle province di una regione. */
 export function TabellaParti({ parti, didascalia }: { parti: Parte[]; didascalia: string }) {
   return (
-    <div className="mt-4 overflow-x-auto rounded-lg border border-[var(--color-bordo)] bg-carta">
+    <div className="mt-4 overflow-x-auto rounded-lg border border-bordo bg-carta">
       <table className="w-full text-base tabular-nums">
         <caption className="sr-only">{didascalia}</caption>
         <thead>
-          <tr className="border-b border-[var(--color-bordo)] text-sm uppercase tracking-wide text-grigio">
+          <tr className="border-b border-bordo text-sm uppercase tracking-wide text-grigio">
             <th scope="col" className="px-3 py-2 text-left">Provincia</th>
             <th scope="col" className="px-3 py-2 text-right">Comuni</th>
             <th scope="col" className="px-3 py-2 text-right">Abitanti</th>
@@ -68,7 +68,7 @@ export function TabellaParti({ parti, didascalia }: { parti: Parte[]; didascalia
         </thead>
         <tbody>
           {parti.map((p) => (
-            <tr key={p.href} className="border-b border-[var(--color-bordo)] last:border-0">
+            <tr key={p.href} className="border-b border-bordo last:border-0">
               <th scope="row" className="px-3 py-2 text-left font-semibold">
                 <Link href={p.href} className="underline decoration-grigio underline-offset-2">{p.nome}</Link>
               </th>
@@ -89,11 +89,11 @@ export function TabellaParti({ parti, didascalia }: { parti: Parte[]; didascalia
 export function TabellaComuni({ righe, didascalia }: { righe: RigaTabella[]; didascalia: string }) {
   const ordinate = [...righe].sort((a, b) => a.name.localeCompare(b.name, "it"));
   return (
-    <div className="mt-4 overflow-x-auto rounded-lg border border-[var(--color-bordo)] bg-carta">
+    <div className="mt-4 overflow-x-auto rounded-lg border border-bordo bg-carta">
       <table className="w-full text-base tabular-nums">
         <caption className="sr-only">{didascalia}</caption>
         <thead>
-          <tr className="border-b border-[var(--color-bordo)] text-sm uppercase tracking-wide text-grigio">
+          <tr className="border-b border-bordo text-sm uppercase tracking-wide text-grigio">
             <th scope="col" className="px-3 py-2 text-left">Comune</th>
             <th scope="col" className="px-3 py-2 text-right">Abitanti</th>
             <th scope="col" className="px-3 py-2 text-right">Spesa per ab.</th>
@@ -103,7 +103,7 @@ export function TabellaComuni({ righe, didascalia }: { righe: RigaTabella[]; did
         </thead>
         <tbody>
           {ordinate.map((r) => (
-            <tr key={r.istat} className="border-b border-[var(--color-bordo)] last:border-0">
+            <tr key={r.istat} className="border-b border-bordo last:border-0">
               <th scope="row" className="px-3 py-2 text-left font-semibold">
                 {/* <a>: la scheda del comune e' una Pages Function, non una pagina di Next */}
                 <a href={`/comune/${slugComune(r.name, r.istat)}`} className="underline decoration-grigio underline-offset-2">{r.name}</a>

@@ -287,6 +287,7 @@ for (const c of COMUNI) {
     concorrenza: concorrenza(c),
     categorie: Object.fromEntries(ANNI.map((a) => [a,
       a === 2022 ? null : categorie(c, storico[c.istat].find((x) => x.year === a))])),
+    sagoma: "M100 200L800 100L900 700L400 900Z",
     history: storico[c.istat],
     reddito: redditi[c.istat],
     investimenti: investimenti(c),

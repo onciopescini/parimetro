@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import PiePagina from "@/components/pagina/PiePagina";
 import Testata from "@/components/pagina/Testata";
 
 export const metadata: Metadata = {
@@ -13,7 +14,7 @@ const H2 = "mt-12 font-display text-2xl font-semibold";
 
 export default function Enti() {
   return (
-    <main className="min-h-dvh bg-crema px-4 pb-16 font-testo text-lg leading-relaxed text-inchiostro sm:px-6">
+    <main className="min-h-dvh bg-nebbia px-4 pb-16 font-testo text-lg leading-relaxed text-inchiostro sm:px-6">
       <div className="mx-auto max-w-3xl">
         <Testata />
         <h1 className="mt-10 font-display text-4xl font-semibold leading-tight">Per enti e revisori</h1>
@@ -94,6 +95,7 @@ export default function Enti() {
           Se state valutando Parimetro per il vostro ufficio, o volete un confronto che il sito non fa ancora, scrivete a{" "}
           <a href="mailto:alfonso@pescini.org" className="underline underline-offset-2">alfonso@pescini.org</a>. Ci interessa sapere cosa vi serve davvero.
         </p>
+        <PiePagina />
       </div>
     </main>
   );

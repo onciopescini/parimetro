@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import PiePagina from "@/components/pagina/PiePagina";
 import Testata from "@/components/pagina/Testata";
 import { CifreChiave, PIE, TabellaParti } from "@/components/pagina/Territorio";
 import { aggiornato, anni, provinceDi, regioniDi, stessiComuni, ultimoAnno } from "@/lib/dati-build";
@@ -37,7 +38,7 @@ export default async function PaginaRegione({ params }: { params: Promise<{ slug
   const data = aggiornato();
 
   return (
-    <main className="min-h-dvh bg-crema px-4 pb-16 font-testo text-lg leading-relaxed text-inchiostro sm:px-6">
+    <main className="min-h-dvh bg-nebbia px-4 pb-16 font-testo text-lg leading-relaxed text-inchiostro sm:px-6">
       <div className="mx-auto max-w-5xl">
         <Testata />
         <nav aria-label="Percorso" className="mt-8 text-base text-grigio">
@@ -69,6 +70,7 @@ export default async function PaginaRegione({ params }: { params: Promise<{ slug
         <p className="mt-10 max-w-3xl text-base text-grigio">
           {PIE} {data ? `Dati aggiornati al ${new Date(data).toLocaleDateString("it-IT", { day: "numeric", month: "long", year: "numeric" })}.` : ""}
         </p>
+        <PiePagina />
       </div>
     </main>
   );

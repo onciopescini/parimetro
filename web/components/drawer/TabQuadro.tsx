@@ -1,6 +1,7 @@
 "use client";
 
 // Scheda "Quadro": indicatori principali confrontati con i comuni simili o con la media nazionale.
+import Righello from "@/components/Righello";
 import { useState } from "react";
 import KpiCard from "./KpiCard";
 import RedditoResidenti from "./RedditoResidenti";
@@ -34,7 +35,7 @@ export default function TabQuadro({ corrente, haDebito, nationalAvg, peerAvg, re
     <>
       {peerAvg && (
         <div>
-          <div role="group" aria-label="Base del confronto" className="flex gap-1 rounded-full border border-[var(--color-bordo)] bg-carta p-1">
+          <div role="group" aria-label="Base del confronto" className="flex gap-1 rounded-md border border-bordo bg-carta p-1">
             {(
               [
                 ["simili", "Comuni simili"],
@@ -46,8 +47,8 @@ export default function TabQuadro({ corrente, haDebito, nationalAvg, peerAvg, re
                 type="button"
                 aria-pressed={base === v}
                 onClick={() => setBase(v)}
-                className={`min-h-11 flex-1 rounded-full px-3 text-sm font-medium transition-colors ${
-                  base === v ? "bg-mirtillo text-white" : "text-grigio hover:text-inchiostro"
+                className={`min-h-11 flex-1 rounded-md px-3 text-sm font-medium transition-colors ${
+                  base === v ? "bg-petrolio text-white" : "text-grigio hover:text-inchiostro"
                 }`}
               >
                 {label}
@@ -77,7 +78,7 @@ export default function TabQuadro({ corrente, haDebito, nationalAvg, peerAvg, re
 
       {/* Posizione dentro la fascia: dice piu' della differenza in %, perche' tiene conto di quanto e' dispersa la fascia */}
       {usaSimili && peerAvg && (
-        <div className="space-y-2 rounded-3xl border border-[var(--color-bordo)] bg-carta p-3">
+        <div className="space-y-2 rounded-md border border-bordo bg-carta p-3">
           <h3 className="text-xs uppercase tracking-wider text-grigio">Posizione nella fascia</h3>
           {(
             [
@@ -91,23 +92,21 @@ export default function TabQuadro({ corrente, haDebito, nationalAvg, peerAvg, re
                   <span className="text-inchiostro">{label}</span>
                   <span className="text-grigio">più alto del {pct}% dei simili</span>
                 </div>
-                <div className="mt-1 h-2.5 overflow-hidden rounded-full bg-sabbia/50" aria-hidden>
-                  <div className="h-full rounded-full bg-mirtillo" style={{ width: `${pct}%` }} />
-                </div>
+                <Righello posizione={pct} className="mt-1 text-grigio" />
               </div>
             ),
           )}
         </div>
       )}
       {corrente.revenue_total == null && (
-        <p className="rounded-3xl border border-limone bg-limone/30 p-3 text-sm leading-relaxed text-inchiostro">
+        <p className="rounded-md border border-evidenza bg-evidenza/30 p-3 text-sm leading-relaxed text-inchiostro">
           Per il {corrente.year} SIOPE riporta i pagamenti di questo comune ma nessun incasso (di solito il tesoriere non ha trasmesso le riscossioni).
           Entrate, saldo e percentile non sono calcolabili: non sono zero, sono dati mancanti.
         </p>
       )}
       <ParametriComune dati={parametri ?? null} />
       <RedditoResidenti reddito={reddito ?? null} anno={corrente.year} spesaPc={corrente.expenditure_pc} />
-      <div className="rounded-3xl border border-[var(--color-bordo)] bg-carta p-3 text-sm leading-relaxed text-inchiostro">
+      <div className="rounded-md border border-bordo bg-carta p-3 text-sm leading-relaxed text-inchiostro">
         Totali {corrente.year}: entrate {eur(corrente.revenue_total, true)} · spese {eur(corrente.expenditure_total, true)}
         {haDebito ? ` · debito ${eur(corrente.debt_total, true)}` : ""}.
       </div>

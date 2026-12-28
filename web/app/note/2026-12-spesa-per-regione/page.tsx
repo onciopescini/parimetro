@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import PiePagina from "@/components/pagina/PiePagina";
 import Testata from "@/components/pagina/Testata";
 import GraficoBarre from "@/components/pagina/GraficoBarre";
 import { eur, num } from "@/components/drawer/formato";
@@ -27,7 +28,7 @@ export default function Nota() {
   const ultima = regioni[regioni.length - 1];
 
   return (
-    <main className="min-h-dvh bg-crema px-4 pb-16 font-testo text-lg leading-relaxed text-inchiostro sm:px-6">
+    <main className="min-h-dvh bg-nebbia px-4 pb-16 font-testo text-lg leading-relaxed text-inchiostro sm:px-6">
       <article className="mx-auto max-w-3xl">
         <Testata />
         <p className="mt-10 text-base text-grigio">
@@ -71,11 +72,11 @@ export default function Nota() {
         </ul>
 
         <h2 className="mt-10 font-display text-2xl font-semibold">La tabella</h2>
-        <div className="mt-4 overflow-x-auto rounded-lg border border-[var(--color-bordo)] bg-carta">
+        <div className="mt-4 overflow-x-auto rounded-lg border border-bordo bg-carta">
           <table className="w-full text-base tabular-nums">
             <caption className="sr-only">Spesa di cassa per abitante 2023 e 2024 per regione, stessi comuni, ordinata per variazione</caption>
             <thead>
-              <tr className="border-b border-[var(--color-bordo)] text-sm uppercase tracking-wide text-grigio">
+              <tr className="border-b border-bordo text-sm uppercase tracking-wide text-grigio">
                 <th scope="col" className="px-3 py-2 text-left">Regione</th>
                 <th scope="col" className="px-3 py-2 text-right">2023</th>
                 <th scope="col" className="px-3 py-2 text-right">2024</th>
@@ -85,7 +86,7 @@ export default function Nota() {
             </thead>
             <tbody>
               {[...regioni, italia].map((r) => (
-                <tr key={r.territorio} className={`border-b border-[var(--color-bordo)] last:border-0 ${r === italia ? "font-semibold" : ""}`}>
+                <tr key={r.territorio} className={`border-b border-bordo last:border-0 ${r === italia ? "font-semibold" : ""}`}>
                   <th scope="row" className="px-3 py-2 text-left">{r.territorio}</th>
                   <td className="px-3 py-2 text-right">{eur(r.primaPc)}</td>
                   <td className="px-3 py-2 text-right">{eur(r.dopoPc)}</td>
@@ -101,7 +102,7 @@ export default function Nota() {
         </p>
 
         <h2 className="mt-10 font-display text-2xl font-semibold">Come citare</h2>
-        <p className="mt-3 rounded-lg border border-[var(--color-bordo)] bg-carta p-4 text-base">
+        <p className="mt-3 rounded-lg border border-bordo bg-carta p-4 text-base">
           Parimetro ({NOTA.data.slice(0, 4)}). {NOTA.titolo}. Nota del {giorno(NOTA.data)}, dati SIOPE. {URL}
         </p>
         <p className="mt-6 text-base text-grigio">
@@ -109,6 +110,7 @@ export default function Nota() {
           origine vengono corretti, i numeri di questa pagina si aggiornano e la correzione finisce nel{" "}
           <Link href="/rettifiche" className="underline underline-offset-2">registro</Link>.
         </p>
+        <PiePagina />
       </article>
     </main>
   );

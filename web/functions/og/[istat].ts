@@ -3,6 +3,7 @@
 // (Cloudflare Pages ne accetta 20.000) e la risposta resta in cache per un giorno.
 import { ImageResponse } from "workers-og";
 import { type DatiComune, type VoceComune } from "../../lib/pagina/comune";
+import { COLORI, righelloSvg, sagomaSvg, sagomaValida, segnoSvg } from "../../lib/marchio";
 import type { Assets } from "../../lib/pagina/serve";
 
 interface Ctx {
@@ -10,6 +11,9 @@ interface Ctx {
   env: { ASSETS: Assets };
   params: { istat?: string | string[] };
 }
+
+/** Testo secondario sul petrolio (contrasto 5,9:1) */
+const TENUE = "#C4DBE1";
 
 const euro = (n: number) => `${Math.round(n).toLocaleString("it-IT", { useGrouping: "always" })} €`;
 
@@ -40,41 +44,62 @@ export const onRequest = async ({ request, env, params }: Ctx): Promise<Response
     const ultimo = generica || !dati ? undefined : [...dati.history].reverse().find((h) => h.expenditure_pc != null);
     const anno = ultimo?.year ?? null;
 
-    type No = { type: string; props: { style: Record<string, string | number>; children: No[] | string } };
+    type No = { type: string; props: Record<string, unknown> & { style: Record<string, string | number>; children?: No[] | string } };
     const d = (style: Record<string, string | number>, children: No[] | string): No => ({ type: "div", props: { style: { display: "flex", ...style }, children } });
-    const riga = (etichetta: string, valore: string) =>
-      d({ flexDirection: "column", marginRight: 56 }, [
-        d({ fontSize: 30, color: "#6B6880" }, etichetta),
-        d({ fontSize: 64, fontWeight: 700, color: "#1B1A2E" }, valore),
+    const svg = (codice: string, width: number, height: number): No => ({ type: "img", props: { src: `data:image/svg+xml;base64,${btoa(codice)}`, width, height, style: { width, height } } });
+    const marchio = (colore: string) =>
+      d({ alignItems: "center" }, [
+        svg(segnoSvg(48, colore, COLORI.segnaleChiaro), 48, 48),
+        d({ fontFamily: "Plex Condensed", fontSize: 44, marginLeft: 14, color: colore }, "Parimetro"),
       ]);
-    const numeri: No[] =
-      ultimo && anno
-        ? [riga(`Spesa per abitante, ${anno}`, euro(ultimo.expenditure_pc!)), ...(ultimo.revenue_pc != null ? [riga("Entrate per abitante", euro(ultimo.revenue_pc))] : [])]
-        : generica
-          ? [d({ fontSize: 40, color: "#1B1A2E" }, "Quanto spende il tuo comune? Entrate, spese, PNRR e appalti, con le fonti.")]
-          : [d({ fontSize: 36, color: "#6B6880" }, "Dati dei bilanci non disponibili")];
-    const html = d(
-      { flexDirection: "column", justifyContent: "space-between", width: 1200, height: 630, padding: 64, background: "#FBF5E6", fontFamily: "Figtree" },
-      [
-        d({ fontSize: 34, fontWeight: 700, color: "#3D3A8C" }, "Parimetro"),
-        d({ flexDirection: "column" }, [
-          d({ fontFamily: "Fraunces", fontSize: v.name.length > 18 ? 84 : 108, color: "#1B1A2E", lineHeight: 1.05 }, v.name),
-          ...(generica ? [] : [d({ fontSize: 34, color: "#6B6880", marginTop: 12 }, `${v.province} - ${v.region} - ${v.population.toLocaleString("it-IT", { useGrouping: "always" })} abitanti`)]),
-        ]),
-        d({}, numeri),
-        d({ fontSize: 26, color: "#6B6880" }, "parimetro.it - dati ufficiali SIOPE e ISTAT, dati di cassa"),
-      ],
-    );
+    const telaio = { flexDirection: "column", justifyContent: "space-between", width: 1200, height: 630, background: COLORI.petrolio, color: COLORI.carta, fontFamily: "Plex" };
+    const simili = anno ? dati?.peers?.[String(anno)] ?? null : null;
+    const posizione = simili?.pct_expenditure != null ? Math.round(simili.pct_expenditure) : null;
+    const numero = (etichetta: string, valore: string) =>
+      d({ flexDirection: "column", marginRight: 56 }, [d({ fontSize: 26, color: TENUE }, etichetta), d({ fontFamily: "Plex Condensed", fontSize: 72, lineHeight: 1.1 }, valore)]);
 
-    const [f400, f700, fr] = await Promise.all([font(env.ASSETS, origine, "figtree-400.ttf"), font(env.ASSETS, origine, "figtree-700.ttf"), font(env.ASSETS, origine, "fraunces-600.ttf")]);
+    const html = generica
+      ? d({ ...telaio, padding: "64px 64px 0" }, [
+          marchio(COLORI.carta),
+          d({ flexDirection: "column" }, [
+            d({ flexDirection: "column", fontFamily: "Plex Condensed", fontSize: 108, lineHeight: 1.02 }, [d({}, "Ogni comune,"), d({}, "misurato fra i suoi pari")]),
+            d({ fontSize: 32, color: TENUE, marginTop: 20 }, "Entrate, spese, PNRR e appalti dei comuni italiani, con le fonti."),
+          ]),
+          svg(righelloSvg(null, { larghezza: 1072, altezza: 80, colore: COLORI.petrolioChiaro, tacca: COLORI.segnaleChiaro }), 1072, 80),
+        ])
+      : d({ ...telaio, padding: "56px 64px 0" }, [
+          d({ justifyContent: "space-between", alignItems: "flex-start" }, [
+            d({ flexDirection: "column", width: 760 }, [
+              marchio(COLORI.carta),
+              d({ fontFamily: "Plex Condensed", fontSize: v.name.length > 24 ? 64 : v.name.length > 15 ? 80 : 112, lineHeight: 1.02, marginTop: 28 }, v.name),
+              d({ fontSize: 28, color: TENUE, marginTop: 10 }, `${v.province}, ${v.region}, ${v.population.toLocaleString("it-IT", { useGrouping: "always" })} abitanti`),
+            ]),
+            ...(sagomaValida(dati?.sagoma) ? [svg(sagomaSvg(dati!.sagoma, 270, COLORI.segnaleChiaro), 270, 270)] : []),
+          ]),
+          ultimo && anno
+            ? d({}, [
+                numero(`Spesa per abitante, ${anno}`, euro(ultimo.expenditure_pc!)),
+                ...(simili?.expenditure_pc != null ? [numero("Mediana dei comuni simili", euro(simili.expenditure_pc))] : []),
+              ])
+            : d({ fontSize: 34 }, "Dati dei bilanci non disponibili"),
+          d({ flexDirection: "column" }, [
+            d({ justifyContent: "space-between", fontSize: 24, marginBottom: 12 }, [
+              d({}, posizione != null ? `Spende più del ${posizione}% dei ${simili!.n} comuni simili` : "parimetro.it"),
+              d({ color: TENUE }, "Fonte: SIOPE, dati di cassa"),
+            ]),
+            ...(posizione != null ? [svg(righelloSvg(posizione, { larghezza: 1072, altezza: 60, colore: COLORI.petrolioChiaro, tacca: COLORI.segnaleChiaro }), 1072, 60)] : [d({ height: 40 }, "")]),
+          ]),
+        ]);
+
+    const [f400, f600, fr] = await Promise.all([font(env.ASSETS, origine, "ibm-plex-sans-latin-400.ttf"), font(env.ASSETS, origine, "ibm-plex-sans-latin-600.ttf"), font(env.ASSETS, origine, "ibm-plex-sans-condensed-latin-600.ttf")]);
     const img = new ImageResponse(html as unknown as string, {
       width: 1200,
       height: 630,
       format: "png",
       fonts: [
-        { name: "Figtree", data: f400, weight: 400, style: "normal" },
-        { name: "Figtree", data: f700, weight: 700, style: "normal" },
-        { name: "Fraunces", data: fr, weight: 400, style: "normal" },
+        { name: "Plex", data: f400, weight: 400, style: "normal" },
+        { name: "Plex", data: f600, weight: 600, style: "normal" },
+        { name: "Plex Condensed", data: fr, weight: 400, style: "normal" },
       ],
     });
     const corpo = await img.arrayBuffer();

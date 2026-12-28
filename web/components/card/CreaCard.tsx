@@ -39,7 +39,7 @@ function famiglie(): Pick<Ambiente, "display" | "testo" | "codice"> {
     return v ? `${v}, ${ripiego}` : ripiego;
   };
   return {
-    display: leggi("--f-display", "Georgia, serif"),
+    display: leggi("--f-display", "system-ui, sans-serif"),
     testo: leggi("--f-testo", "system-ui, sans-serif"),
     codice: leggi("--f-codice", "ui-monospace, monospace"),
   };
@@ -165,7 +165,7 @@ export default function CreaCard({ dati, onClose }: { dati: DatiCard; onClose: (
         role="dialog"
         aria-modal="true"
         aria-labelledby="crea-card-titolo"
-        className="font-testo flex max-h-[96vh] w-full max-w-5xl flex-col overflow-hidden rounded-t-[36px] bg-crema text-inchiostro shadow-2xl sm:rounded-[44px]"
+        className="font-testo flex max-h-[96vh] w-full max-w-5xl flex-col overflow-hidden rounded-t-lg bg-nebbia text-inchiostro shadow-2xl sm:rounded-lg"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="flex items-start justify-between gap-4 px-6 pb-2 pt-6 sm:px-9 sm:pt-8">
@@ -173,13 +173,13 @@ export default function CreaCard({ dati, onClose }: { dati: DatiCard; onClose: (
             <h2 id="crea-card-titolo" className="font-display text-3xl font-bold leading-[1.05] tracking-tight sm:text-4xl">
               Il post di {dati.voce.name} è già pronto.
             </h2>
-            <p className="mt-1 text-base text-[#45435E]">Cambialo come vuoi: la fonte viaggia con la card.</p>
+            <p className="mt-1 text-base text-grigio">Cambialo come vuoi: la fonte viaggia con la card.</p>
           </div>
           <button
             ref={chiudiRef}
             onClick={onClose}
             aria-label="Chiudi"
-            className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full border-2 border-[var(--color-bordo)] bg-white hover:bg-[#F4EEDF]"
+            className="flex h-12 w-12 shrink-0 items-center justify-center rounded-md border-2 border-bordo bg-white hover:bg-nebbia"
           >
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" aria-hidden="true">
               <path d="M6 6l12 12M18 6L6 18" />
@@ -190,12 +190,12 @@ export default function CreaCard({ dati, onClose }: { dati: DatiCard; onClose: (
         <div className="grid min-h-0 flex-1 gap-6 overflow-y-auto px-6 pb-6 pt-3 sm:px-9 md:grid-cols-[.9fr_1.1fr]">
           {/* ---- la card ---- */}
           <div className="flex flex-col gap-3">
-            <div className="flex min-h-[260px] items-center justify-center rounded-[32px] bg-[#F0E8D6] p-4">
+            <div className="flex min-h-[260px] items-center justify-center rounded-lg bg-bruma/40 p-4">
               {anteprima && contenuto ? (
                 // eslint-disable-next-line @next/next/no-img-element
-                <img src={anteprima} alt={contenuto.descrizione} className="max-h-[48vh] w-auto max-w-full rounded-[24px] shadow-[0_18px_40px_rgba(27,26,46,.18)]" />
+                <img src={anteprima} alt={contenuto.descrizione} className="max-h-[48vh] w-auto max-w-full rounded-lg shadow-[0_18px_40px_rgba(16,34,43,.18)]" />
               ) : errore ? (
-                <p className="text-center text-[15px] text-[#A83A22]">{errore}</p>
+                <p className="text-center text-[15px] text-[#B83A0E]">{errore}</p>
               ) : (
                 <p className="text-[15px] text-grigio">{contenuto ? "Preparo la card…" : "Scegli una card disponibile."}</p>
               )}
@@ -215,8 +215,8 @@ export default function CreaCard({ dati, onClose }: { dati: DatiCard; onClose: (
                       setTipo(s.tipo);
                       setModificato(null);
                     }}
-                    className={`min-h-12 rounded-full border-2 px-5 text-[15px] font-semibold transition ${
-                      attivo ? "border-mirtillo bg-mirtillo text-white" : ok ? "border-[var(--color-bordo)] bg-white hover:border-[var(--color-sabbia)]" : "cursor-not-allowed border-[var(--color-bordo)] bg-[#EFE7D6] text-grigio opacity-70"
+                    className={`min-h-12 rounded-md border-2 px-5 text-[15px] font-semibold transition ${
+                      attivo ? "border-petrolio bg-petrolio text-white" : ok ? "border-bordo bg-white hover:border-bruma" : "cursor-not-allowed border-bordo bg-nebbia text-grigio opacity-70"
                     }`}
                   >
                     {s.nome}
@@ -245,8 +245,8 @@ export default function CreaCard({ dati, onClose }: { dati: DatiCard; onClose: (
                       setTono(t.tono);
                       setModificato(null);
                     }}
-                    className={`min-h-12 rounded-full border-2 px-5 text-[15px] font-semibold ${
-                      tono === t.tono ? "border-mirtillo bg-mirtillo text-white" : "border-[var(--color-bordo)] bg-white hover:border-[var(--color-sabbia)]"
+                    className={`min-h-12 rounded-md border-2 px-5 text-[15px] font-semibold ${
+                      tono === t.tono ? "border-petrolio bg-petrolio text-white" : "border-bordo bg-white hover:border-bruma"
                     }`}
                   >
                     {t.nome}
@@ -264,10 +264,10 @@ export default function CreaCard({ dati, onClose }: { dati: DatiCard; onClose: (
                 value={testo}
                 onChange={(e) => setModificato(e.target.value)}
                 rows={6}
-                className="mt-2 w-full resize-y rounded-[24px] border-2 border-[var(--color-bordo)] bg-white p-4 text-[16px] leading-relaxed focus:border-mirtillo focus:outline-none"
+                className="mt-2 w-full resize-y rounded-lg border-2 border-bordo bg-white p-4 text-[16px] leading-relaxed focus:border-petrolio focus:outline-none"
               />
               {modificato != null && (
-                <button onClick={() => setModificato(null)} className="mt-1 min-h-11 text-sm font-semibold text-mirtillo underline underline-offset-2">
+                <button onClick={() => setModificato(null)} className="mt-1 min-h-11 text-sm font-semibold text-petrolio underline underline-offset-2">
                   Riscrivi il testo
                 </button>
               )}
@@ -277,8 +277,8 @@ export default function CreaCard({ dati, onClose }: { dati: DatiCard; onClose: (
               <div className="font-codice text-xs font-medium uppercase tracking-wider text-grigio">Le fonti che porti con te</div>
               <ul className="mt-2 flex flex-col gap-2">
                 {elencoFonti.map((f) => (
-                  <li key={f.nome} className="flex items-start gap-3 rounded-[20px] bg-white px-4 py-3">
-                    <span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-menta" aria-hidden="true">
+                  <li key={f.nome} className="flex items-start gap-3 rounded-lg bg-white px-4 py-3">
+                    <span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-conferma" aria-hidden="true">
                       <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="var(--color-inchiostro)" strokeWidth="3.4" strokeLinecap="round" strokeLinejoin="round">
                         <path d="M5 12l5 5 9-10" />
                       </svg>
@@ -286,7 +286,7 @@ export default function CreaCard({ dati, onClose }: { dati: DatiCard; onClose: (
                     <div className="text-[15px] leading-snug">
                       <strong>{f.nome}</strong> · {f.dettaglio}
                       <br />
-                      <a href={f.url} target="_blank" rel="noopener noreferrer" className="font-semibold text-mirtillo underline underline-offset-2">
+                      <a href={f.url} target="_blank" rel="noopener noreferrer" className="font-semibold text-petrolio underline underline-offset-2">
                         Apri il dato ↗
                       </a>
                     </div>
@@ -295,19 +295,19 @@ export default function CreaCard({ dati, onClose }: { dati: DatiCard; onClose: (
               </ul>
             </div>
 
-            <div className="flex items-center gap-3 rounded-[24px] bg-[#E8E4FF] px-4 py-3">
+            <div className="flex items-center gap-3 rounded-lg bg-petrolio/10 px-4 py-3">
               <div className="min-w-0 flex-1 text-sm leading-snug">
                 <strong>Come citarci</strong>
                 <div className="font-codice mt-0.5 break-words text-[13px]">{frase}</div>
               </div>
-              <button onClick={() => copia("citazione")} className="min-h-11 shrink-0 rounded-full border-2 border-inchiostro bg-white px-4 text-sm font-semibold" aria-live="polite">
+              <button onClick={() => copia("citazione")} className="min-h-11 shrink-0 rounded-md border-2 border-inchiostro bg-white px-4 text-sm font-semibold" aria-live="polite">
                 {copiato === "citazione" ? "Copiata ✓" : "Copia"}
               </button>
             </div>
 
             <div className="mt-auto grid gap-3 sm:grid-cols-[1.3fr_1fr_1fr]">
               {sharePossibile ? (
-                <button onClick={condividi} disabled={!anteprima} className="min-h-14 rounded-full bg-mirtillo text-lg font-bold text-white hover:opacity-90 disabled:opacity-50">
+                <button onClick={condividi} disabled={!anteprima} className="min-h-14 rounded-md bg-petrolio text-lg font-bold text-white hover:opacity-90 disabled:opacity-50">
                   Condividi…
                 </button>
               ) : (
@@ -315,15 +315,15 @@ export default function CreaCard({ dati, onClose }: { dati: DatiCard; onClose: (
                   href={`https://wa.me/?text=${encodeURIComponent(testo)}`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex min-h-14 items-center justify-center rounded-full bg-mirtillo text-lg font-bold text-white hover:opacity-90"
+                  className="flex min-h-14 items-center justify-center rounded-md bg-petrolio text-lg font-bold text-white hover:opacity-90"
                 >
                   Manda su WhatsApp
                 </a>
               )}
-              <button onClick={scarica} disabled={!anteprima} className="min-h-14 rounded-full border-2 border-inchiostro text-base font-bold hover:bg-white disabled:opacity-50">
+              <button onClick={scarica} disabled={!anteprima} className="min-h-14 rounded-md border-2 border-inchiostro text-base font-bold hover:bg-white disabled:opacity-50">
                 Scarica
               </button>
-              <button onClick={() => copia("testo")} className="min-h-14 rounded-full border-2 border-inchiostro text-base font-bold hover:bg-white" aria-live="polite">
+              <button onClick={() => copia("testo")} className="min-h-14 rounded-md border-2 border-inchiostro text-base font-bold hover:bg-white" aria-live="polite">
                 {copiato === "testo" ? "Copiato ✓" : "Copia il testo"}
               </button>
             </div>
