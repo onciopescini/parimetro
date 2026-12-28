@@ -144,3 +144,6 @@ export function csvParametri(righe: RigaParametri[], anno: number): string {
     "\r\n"
   );
 }
+
+/** Il modulo d'iscrizione compare solo quando la newsletter e' attiva: prima serve migrations/0003_newsletter.sql sul D1 vero. */
+export const ISCRIZIONE_ATTIVA: boolean = false;

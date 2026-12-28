@@ -3,7 +3,7 @@ import Link from "next/link";
 import IscrizioneNote from "@/components/pagina/IscrizioneNote";
 import PiePagina from "@/components/pagina/PiePagina";
 import Testata from "@/components/pagina/Testata";
-import { notePubblicate } from "@/lib/note";
+import { ISCRIZIONE_ATTIVA, notePubblicate } from "@/lib/note";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/note", types: { "application/rss+xml": "/feed.xml" } },
@@ -35,7 +35,7 @@ export default function Note() {
             </li>
           ))}
         </ol>
-        <IscrizioneNote />
+        {ISCRIZIONE_ATTIVA && <IscrizioneNote />}
         <PiePagina />
       </div>
     </main>
