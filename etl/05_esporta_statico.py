@@ -58,6 +58,8 @@ def sostituisci_cartella(nuova: str, dest: str) -> None:
     shutil.rmtree(vecchia, ignore_errors=True)
     if os.path.exists(dest):
         os.rename(dest, vecchia)
+    # Al primo export la cartella che la contiene puo' non esserci: senza, si perderebbe il lavoro all'ultimo passo
+    os.makedirs(os.path.dirname(os.path.abspath(dest)), exist_ok=True)
     os.rename(nuova, dest)
     shutil.rmtree(vecchia, ignore_errors=True)
 

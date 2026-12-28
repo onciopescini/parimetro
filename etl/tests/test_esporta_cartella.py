@@ -51,3 +51,12 @@ def test_la_tabella_porta_i_parametri_e_null_dove_mancano(esportatore):
     assert righe[0] == {"istat": "001272", "name": "Torino", "spese_rigide": 43.9, "servizio_debito": 18.4}
     assert righe[1]["spese_rigide"] is None and righe[1]["servizio_debito"] is None
     assert esportatore.righe_tabella(None, {}) == []
+
+
+def test_crea_la_cartella_che_la_contiene_se_manca(esportatore, tmp_path):
+    nuova = tmp_path / ".dati-in-corso"
+    nuova.mkdir()
+    (nuova / "a.json").write_text("nuovo", encoding="utf-8")
+    dest = tmp_path / "public" / "dati"
+    esportatore.sostituisci_cartella(str(nuova), str(dest))
+    assert (dest / "a.json").read_text(encoding="utf-8") == "nuovo"
