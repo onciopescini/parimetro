@@ -243,6 +243,14 @@ describe("elenco, sitemap, robots, llms.txt", () => {
     expect(s).toContain(`<loc>${O}/metodo</loc>`);
     expect((s.match(/<url>/g) ?? []).length).toBe(7);
   });
+  it("la sitemap data solo le pagine di dati, e ignora una data malformata", () => {
+    const s = sitemap(indice, O, [{ percorso: "/note" }, { percorso: "/note/x", data: "2026-12-21" }], "2026-12-28");
+    expect(s).toContain(`<loc>${O}/comune/castro-075099</loc><lastmod>2026-12-28</lastmod>`);
+    expect(s).toContain(`<loc>${O}/note/x</loc><lastmod>2026-12-21</lastmod>`);
+    expect(s).toContain(`<loc>${O}/note</loc></url>`);
+    expect(s).toContain(`<loc>${O}/privacy</loc></url>`);
+    expect(sitemap(indice, O, [], "ieri")).not.toContain("lastmod");
+  });
   it("robots indica la sitemap e tiene fuori l'API", () => {
     const r = robots(O);
     expect(r).toContain(`Sitemap: ${O}/sitemap.xml`);

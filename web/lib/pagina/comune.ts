@@ -637,12 +637,26 @@ ${corpo}
 ${SCRIPT_MISURA}</body></html>`;
 }
 
-export function sitemap(indice: VoceComune[], origine: string, pagineExtra: string[] = []): string {
-  const url = (p: string) => `<url><loc>${esc(origine)}${esc(p)}</loc></url>`;
+/** Una pagina della sitemap, con la data dell'ultimo aggiornamento quando la si conosce davvero. */
+export interface PaginaSitemap {
+  percorso: string;
+  data?: string;
+}
+
+/**
+ * `aggiornato` e' la data dell'ultimo export dei dati (metodo.json) e vale solo per le pagine fatte di dati:
+ * un lastmod messo a caso su tutte le pagine fa ignorare a Google anche quelli veri.
+ */
+export function sitemap(indice: VoceComune[], origine: string, pagineExtra: PaginaSitemap[] = [], aggiornato?: string): string {
+  const url = (p: string, data?: string) => {
+    const lastmod = data && /^\d{4}-\d{2}-\d{2}$/.test(data) ? `<lastmod>${data}</lastmod>` : "";
+    return `<url><loc>${esc(origine)}${esc(p)}</loc>${lastmod}</url>`;
+  };
   return (
     `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">` +
-    url("/") + url("/mappa") + url("/comuni") + url("/privacy") + url("/metodo")+pagineExtra.map(url).join("") +
-    indice.map((v) => url(`/comune/${slugComune(v.name, v.istat)}`)).join("") +
+    url("/") + url("/mappa", aggiornato) + url("/comuni") + url("/privacy") + url("/metodo") +
+    pagineExtra.map((p) => url(p.percorso, p.data)).join("") +
+    indice.map((v) => url(`/comune/${slugComune(v.name, v.istat)}`, aggiornato)).join("") +
     `</urlset>`
   );
 }

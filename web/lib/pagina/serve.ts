@@ -2,7 +2,7 @@
 // e risponde con HTML, sitemap, robots e llms.txt. Separato dalle funzioni di Cloudflare per poterlo provare in
 // locale con un finto ASSETS.
 import { csvComune } from "./csv";
-import { comuniSimili, esc, istatDaSlug, llmsTxt, paginaComune, paginaElenco, robots, sitemap, slugComune, type DatiComune, type VoceComune } from "./comune";
+import { comuniSimili, esc, istatDaSlug, llmsTxt, paginaComune, paginaElenco, robots, sitemap, slugComune, type DatiComune, type PaginaSitemap, type VoceComune } from "./comune";
 import { notePubblicate } from "../note";
 import { province, regioni } from "../territori";
 
@@ -114,16 +114,24 @@ export async function serviSitemap(request: Request, assets: Assets): Promise<Re
     .fetch(new Request(`${origine}/viralita/confronti.json`))
     .then((r) => (r.ok ? (r.json() as Promise<{ slug: string }[]>) : []))
     .catch(() => []);
+  const aggiornato = await assets
+    .fetch(new Request(`${origine}/dati/metodo.json`))
+    .then((r) => (r.ok ? (r.json() as Promise<{ aggiornato?: string }>) : {}))
+    .then((m: { aggiornato?: string }) => m.aggiornato)
+    .catch(() => undefined);
   const voci = await indice(assets, origine);
-  const extra = [
-    "/gioco", "/scoperte", "/stampa", "/segnala", "/rettifiche", "/ai", "/confronta", "/tabella", "/accessibilita", "/enti", "/territori", "/note",
-    ...notePubblicate().map((n) => `/note/${n.slug}`),
+  const extra: PaginaSitemap[] = [
+    ...["/gioco", "/scoperte", "/stampa", "/segnala", "/rettifiche", "/ai", "/confronta", "/accessibilita", "/enti", "/territori", "/note"].map(
+      (percorso) => ({ percorso }),
+    ),
+    { percorso: "/tabella", data: aggiornato },
+    ...notePubblicate().map((n) => ({ percorso: `/note/${n.slug}`, data: n.data })),
     // Gli stessi slug delle pagine statiche /regione e /provincia (stessa funzione di raggruppamento)
-    ...regioni(voci).map((r) => `/regione/${r.slug}`),
-    ...province(voci).map((p) => `/provincia/${p.slug}`),
-    ...confronti.map((c) => `/confronto/${c.slug}`),
+    ...regioni(voci).map((r) => ({ percorso: `/regione/${r.slug}`, data: aggiornato })),
+    ...province(voci).map((p) => ({ percorso: `/provincia/${p.slug}`, data: aggiornato })),
+    ...confronti.map((c) => ({ percorso: `/confronto/${c.slug}`, data: aggiornato })),
   ];
-  return risposta(sitemap(voci, origine, extra), "application/xml; charset=utf-8");
+  return risposta(sitemap(voci, origine, extra, aggiornato), "application/xml; charset=utf-8");
 }
 
 export async function serviRobots(request: Request): Promise<Response> {
