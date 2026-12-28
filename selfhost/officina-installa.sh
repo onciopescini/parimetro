@@ -25,7 +25,7 @@ fi
 apt-get update -q
 apt-get -yq upgrade
 apt-get install -yq sudo ufw unattended-upgrades postgresql-17 postgresql-17-postgis-3 \
-  git python3-venv curl ca-certificates
+  git python3-venv tmux curl ca-certificates
 
 # Utente di lavoro: entra con le stesse chiavi di root
 id "$UTENTE" >/dev/null 2>&1 || adduser --disabled-password --gecos "" "$UTENTE"

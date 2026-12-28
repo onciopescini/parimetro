@@ -3,6 +3,7 @@
 #
 #   ./pubblica.sh                esporta + controlli + build + deploy + tag
 #   ./pubblica.sh --solo-build   salta l'export (i JSON ci sono gia')
+#   OFFICINA=officina ./pubblica.sh   l'export gira sul server (alias SSH) e i JSON arrivano qui
 #
 # Prerequisiti (una volta sola):
 #   npm install -g wrangler && wrangler login
@@ -29,7 +30,18 @@ fi
 
 if [ "${1:-}" != "--solo-build" ]; then
   echo "=== export dei dati ==="
-  ( cd "$RADICE/etl" && PYTHONUTF8=1 python 05_esporta_statico.py --dest "$RADICE/web/public/dati" )
+  if [ -n "${OFFICINA:-}" ]; then
+    # Sul server deve girare lo stesso codice che si pubblica
+    git -C "$RADICE" push -q "ssh://$OFFICINA/~/parimetro" HEAD:main
+    ssh "$OFFICINA" 'cd ~/parimetro/etl && ~/venv/bin/python -u 05_esporta_statico.py --dest ~/export/public/dati --connessioni 4'
+    # Si scarica accanto (fuori da public/) e si scambia solo se e' arrivato tutto
+    rm -rf "$RADICE/web/.dati-scaricati" && mkdir -p "$RADICE/web/.dati-scaricati"
+    ssh "$OFFICINA" 'tar -C ~/export/public -czf - dati' | tar -C "$RADICE/web/.dati-scaricati" -xzf -
+    rm -rf "$RADICE/web/public/dati" && mv "$RADICE/web/.dati-scaricati/dati" "$RADICE/web/public/dati"
+    rmdir "$RADICE/web/.dati-scaricati"
+  else
+    ( cd "$RADICE/etl" && PYTHONUTF8=1 python 05_esporta_statico.py --dest "$RADICE/web/public/dati" )
+  fi
 fi
 
 cd "$RADICE/web"

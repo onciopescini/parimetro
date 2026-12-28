@@ -50,7 +50,7 @@ Questa è la lista degli accessi. **Non contiene password**: dice solo dove stan
 | Resend | Email degli avvisi | — | *da compilare* | *nessuno* |
 | Firecrawl | Raccolta delle notizie | — | *da compilare* | *nessuno* |
 | Zenodo | DOI dei dati | — | *da compilare* | *nessuno* |
-| Officina (Postgres) | Database di lavoro | — | macchina del manutentore | *nessuno* |
+| Hetzner Cloud, server `officina` | Database di lavoro (Postgres) e backup | canone mensile | account: *da compilare*; chiave SSH sul PC del manutentore | *nessuno* |
 
 **Il minimo da fare subito:**
 - un secondo membro sull'account Cloudflare;

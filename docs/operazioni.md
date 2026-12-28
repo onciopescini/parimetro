@@ -12,10 +12,39 @@ Parimetro ha tre pezzi:
   - `/mcp`: il server per gli assistenti;
   - `/api/csp`: rapporti della CSP.
   Account e avvisi usano il database D1 `parimetro`. Nessun altro database è online.
-- **L'officina.** Un Postgres 17 con PostGIS su una macchina di lavoro: oggi un cluster `mappabilanci` nella WSL Ubuntu, porta 5433. Lì si importano le fonti e si calcolano gli indicatori.
+- **L'officina.** Un Postgres 17 con PostGIS su un server Debian 13 (Hetzner, Helsinki, in UE), database `mappabilanci`. Lì si importano le fonti e si calcolano gli indicatori.
 - **Il ponte.** `etl/05_esporta_statico.py` trasforma il database in migliaia di file JSON in `web/public/dati/`. Questi file non stanno nel repository: li produce l'export e li pubblica il deploy.
 
-## Accendere l'officina (WSL)
+## L'officina sul server
+
+Si entra solo con chiave SSH, come utente `parimetro`. L'indirizzo non sta nel repository: va nel proprio `~/.ssh/config`, con l'alias `officina`.
+
+```
+Host officina
+  HostName INDIRIZZO
+  User parimetro
+  IdentityFile ~/.ssh/parimetro_officina
+  IdentitiesOnly yes
+```
+
+```bash
+ssh officina                                  # entrare
+ssh officina psql mappabilanci                # il database, senza password
+ssh -N -L 5434:localhost:5432 officina        # tunnel: il database risponde su localhost:5434
+git push ssh://officina/~/parimetro HEAD:main # portare sul server i commit locali
+```
+
+**Che cosa c'è sul server.**
+- Il codice in `~/parimetro`, Python in `~/venv` (`~/venv/bin/python`), i dump in `~/backup`.
+- Postgres sulla porta 5432, che ascolta solo in locale: da Internet passa solo SSH.
+- Gli import e l'export girano lì: `cd ~/parimetro/etl && ~/venv/bin/python controlla_anno.py --anno 2024`. Per i lavori lunghi usare `tmux` o `nohup`, così continuano anche se cade la connessione.
+- Gli aggiornamenti di sicurezza di Debian si installano da soli.
+
+**Rifarlo da zero.** Su un Debian 13 nuovo: `selfhost/officina-installa.sh`, ripristino dell'ultimo dump, `selfhost/officina-backup-automatico.sh`. Le istruzioni sono in testa agli script.
+
+## L'officina di riserva (WSL)
+
+Il cluster `mappabilanci` nella WSL Ubuntu del portatile, porta 5433, è la copia da cui è nato il server (28 dicembre 2026). **Non va più aggiornato**: gli import si fanno sul server, altrimenti le due copie divergono.
 
 ```bash
 wsl -d Ubuntu -u root -- pg_ctlcluster 17 mappabilanci start
@@ -26,7 +55,7 @@ wsl -d Ubuntu -u root -- sleep 3600
 
 **Avvertenze.**
 - **Non è l'unico Postgres della macchina.** Sulla 5432 di Windows ce n'è un altro, di un altro progetto. Nella stessa WSL c'è anche un cluster `17/main` con pgvector che non è nostro. Non vanno toccati.
-- **Credenziali.** Stanno in `etl/.env` (`DATABASE_URL`), che non è versionato.
+- **Credenziali.** Stanno in `etl/.env` (`DATABASE_URL`), che non è versionato. Sul server non c'è password: `postgresql:///mappabilanci`.
 - **Git Bash e WSL.** Per passare percorsi `/mnt/c/...` alla WSL serve `MSYS_NO_PATHCONV=1`.
 - **Python e i caratteri speciali.** Su Windows Python scrive i log rediretti in cp1252 e si ferma sui caratteri come "→": usare `PYTHONUTF8=1`.
 
@@ -44,7 +73,7 @@ L'ordine conta. Saltare un passo produce dati incoerenti. Con Claude Code, la sk
 6. **Test sul database:** `cd etl && TEST_DATABASE_URL=... python -m pytest -q`. Meglio su un database di prova con le migrazioni applicate, come fa la CI.
 7. **Test differenziale Lean** (`verifica/differenziale.sh`): 0 differenze fra il database e la specifica del percentile.
 8. **Nuovo backup e prova di ripristino** (vedi sotto).
-9. **Pubblicazione** con `selfhost/pubblica.sh`, che esporta, controlla, costruisce, pubblica e mette il tag.
+9. **Pubblicazione** con `selfhost/pubblica.sh`, che esporta, controlla, costruisce, pubblica e mette il tag. Con `OFFICINA=officina` l'export gira sul server e i JSON arrivano sul PC.
 
 Se cambia il **metodo del percentile**, servono anche:
 - la versione nuova in `METODO` dentro `etl/05_esporta_statico.py`;
@@ -52,6 +81,17 @@ Se cambia il **metodo del percentile**, servono anche:
 - l'aggiornamento della pagina `/metodo`.
 
 ## Backup e ripristino
+
+**In automatico.** Il server fa un dump ogni domenica alle 03:30 e subito dopo prova a ripristinarlo (`parimetro-backup.timer`). Com'è andata: `ssh officina sudo journalctl -u parimetro-backup.service -n 40`. In più Hetzner copia ogni giorno l'intero disco.
+
+**La copia fuori da Hetzner** (Cloudflare R2) si fa a mano dal PC, dopo ogni import:
+
+```bash
+scp officina:backup/parimetro-AAAAMMGG-HHMM.dump ../backup/
+./selfhost/backup.sh --carica ../backup/parimetro-AAAAMMGG-HHMM.dump
+```
+
+**Dalla WSL** (officina di riserva):
 
 ```bash
 cd selfhost

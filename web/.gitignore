@@ -58,3 +58,4 @@ next-env.d.ts
 
 # export in corso di etl/05_esporta_statico.py (fuori da public/ apposta)
 /.dati-in-corso*
+/.dati-scaricati/

@@ -4,6 +4,10 @@ Il **sito e' statico** su Cloudflare Pages: online non gira nessun database ne'
 nessun server. Questa cartella serve solo alla macchina che prepara i dati —
 un portatile vecchio va benissimo, e puo' restare spento quando non lavora.
 
+**Dal 28 dicembre 2026 l'officina e' un server Debian su Hetzner**: si prepara con
+`officina-installa.sh` e si usa come spiegato in `docs/operazioni.md`. Le istruzioni
+qui sotto restano valide per chi vuole rifarla in casa.
+
 Flusso: `docker compose up -d` → ETL → `pubblica.sh` → sito aggiornato.
 
 ---
