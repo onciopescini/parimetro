@@ -58,6 +58,7 @@ node -e '
   for (const istat of ["015146", "058091", "070006"]) {
     const c = leggi(`comune/${istat}.json`);
     if (c.metodo !== metodo.versione) errori.push(`comune/${istat}.json ha metodo ${c.metodo}, non ${metodo.versione}`);
+    if (!c.sagoma) errori.push(`comune/${istat}.json: manca la sagoma`);
     const p = c.peers?.[String(anni[anni.length - 1])];
     if (!p || p.gruppo_percentile == null) errori.push(`comune/${istat}.json: manca il gruppo del percentile`);
   }

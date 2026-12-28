@@ -206,3 +206,16 @@ def test_tipi_e_famiglie(k):
     s = k.scheda(c)
     assert s["tipi"] == {"LAVORI": 2, "SERVIZI": 1}
     assert s["famiglie"] == {"diretto": 2, "aperta": 1}
+
+
+def test_a_parita_di_importo_decide_il_cig(k):
+    # Venti lotti uguali inseriti dal CIG piu' alto al piu' basso: sempre gli stessi otto, nello stesso ordine
+    c = k.comune()
+    k.cig = 100
+    for _ in range(20):
+        k.lotto(c, 5000)
+        k.cig -= 2
+    k.ricalcola()
+    cig = [m["cig"] for m in k.scheda(c)["maggiori"]]
+    assert cig == sorted(cig)
+    assert cig[0] == "CIG000082" and len(cig) == 8
