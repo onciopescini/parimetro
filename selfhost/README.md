@@ -86,8 +86,8 @@ Da li' in avanti, dopo ogni import:
 ~/parimetro/selfhost/pubblica.sh
 ```
 
-Il sito e' su `parimetro.pages.dev`. Un dominio proprio si aggiunge dal
-pannello Pages in un minuto, quando vorrai.
+Il sito e' su https://parimetro.it; il vecchio indirizzo `parimetro.pages.dev`
+reindirizza li' (`web/functions/_middleware.ts`).
 
 ## 7 · Backup
 
