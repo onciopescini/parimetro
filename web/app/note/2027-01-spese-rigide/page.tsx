@@ -116,8 +116,8 @@ export default function Nota() {
           {grandiOltre === 0 && " Nessun comune sopra i 60.000 abitanti supera la soglia delle spese rigide."}
         </p>
         <p className="mt-3">
-          Di questi {num(italia.oltreRigide)}, {num(pocoOltre)} superano la soglia di non più di 5 punti: è lo scarto che la stima di cassa può avere dal valore
-          ufficiale, quindi per loro il superamento è incerto.
+          Di questi {num(italia.oltreRigide)}, {num(pocoOltre)} superano la soglia di non più di 5 punti. La stima di cassa può scostarsi
+          altrettanto dal valore ufficiale, e a volte di più: per loro il superamento è incerto.
         </p>
         <p className="mt-3">
           Per alcuni non è un caso isolato: {num(durata.anchePrima)} erano oltre la soglia anche nel {ANNO - 1} e <strong>{num(durata.sempre)}</strong> lo sono in
