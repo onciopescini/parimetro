@@ -99,3 +99,4 @@ procurement data, which is share-alike) — sources and attributions in [`NOTICE
 
 To cite the data, use the permanent archive on Zenodo:
 [10.5281/zenodo.25746460](https://doi.org/10.5281/zenodo.25746460) (always resolves to the latest version).
+To cite the code: [10.5281/zenodo.25746867](https://doi.org/10.5281/zenodo.25746867).

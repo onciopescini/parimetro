@@ -55,6 +55,8 @@ DOI che vale per tutte le versioni, da usare nelle citazioni: [10.5281/zenodo.25
 
 Il primo caricamento può dare un errore 504 quando Zenodo è lento: si salva la bozza, si ricarica la pagina e si riprova. Alla riapertura di una bozza controlla che alla domanda sul DOI sia scelto *No, I need one*.
 
+**Codice.** Il repository è collegato dal 29 dicembre 2026: ogni release su GitHub viene archiviata da sola. DOI di tutte le versioni: [10.5281/zenodo.25746867](https://doi.org/10.5281/zenodo.25746867); la v2.0.1 è [10.5281/zenodo.25746868](https://doi.org/10.5281/zenodo.25746868).
+
 ## Dove si cita il DOI
 
 - nel riquadro «Come citare» delle schede dei comuni;

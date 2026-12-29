@@ -8,6 +8,7 @@ authors:
 repository-code: "https://github.com/onciopescini/parimetro"
 url: "https://parimetro.it"
 license: MIT
+doi: "10.5281/zenodo.25746867"
 references:
   - type: data
     title: "Parimetro, dati dei bilanci comunali"
