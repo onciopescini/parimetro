@@ -12,7 +12,7 @@ wrote the change or have the right to submit it.
 
 ## What is most welcome
 
-Ten ready-to-pick tasks, with where to look and when they are done, are in
+Ready-to-pick tasks ([`good first issue`](https://github.com/onciopescini/parimetro/labels/good%20first%20issue)), with where to look and when they are done, are in
 [docs/issue-per-iniziare.md](docs/issue-per-iniziare.md). Roles, decisions and how to become a
 co-maintainer: [MANUTENZIONE.md](MANUTENZIONE.md).
 

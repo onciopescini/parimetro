@@ -37,7 +37,7 @@ Vuoi dare una mano? Le voci segnate **[aperta]** sono adatte a chi arriva da fuo
 - [ ] **Classificazione dei lotti ANAC** verificata su un campione etichettato da persone.
 - [ ] **Secondo manutentore**, con accessi d'emergenza. Ruoli, percorso e lista degli accessi in [MANUTENZIONE.md](MANUTENZIONE.md); manca la persona.
 - [ ] **Scheda per il catalogo del riuso** di Developers Italia: `publiccode.yml` scritto, da validare e segnalare al catalogo. **[aperta]**
-- [ ] **Dieci issue per chi arriva** ([docs/issue-per-iniziare.md](docs/issue-per-iniziare.md)), da aprire su GitHub. **[aperta]**
+- [x] **Issue per chi arriva** ([docs/issue-per-iniziare.md](docs/issue-per-iniziare.md)): cinque fatte, cinque aperte su GitHub.
 
 ## Che cosa non faremo
 

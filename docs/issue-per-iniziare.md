@@ -1,12 +1,12 @@
-# Dieci issue per iniziare
+# Issue per iniziare
 
-Lavori piccoli e utili, pensati per chi arriva da fuori. Ognuno dice dove guardare e quando è finito. Per ognuno va aperta una issue su GitHub con l'etichetta `good first issue`. Il testo qui sotto si può copiare così com'è.
+Lavori piccoli e utili, pensati per chi arriva da fuori. Ognuno dice dove guardare e quando è finito. Cinque sono fatti; gli altri cinque sono aperti su GitHub con l'etichetta [`good first issue`](https://github.com/onciopescini/parimetro/labels/good%20first%20issue).
 
 Prima di cominciare leggi [CONTRIBUTING.md](../CONTRIBUTING.md), soprattutto i quattro principi non negoziabili.
 
 ---
 
-### 1. Validare `publiccode.yml` nella CI
+### 1. Validare `publiccode.yml` nella CI ([issue 13](https://github.com/onciopescini/parimetro/issues/13))
 
 **Cosa.** Aggiungere al workflow `ci.yml` un passo che valida `publiccode.yml` con il parser ufficiale di Developers Italia (`publiccode-parser-go`, disponibile anche come GitHub Action).
 **Finito quando.** La CI fallisce se il file non è valido, e passa sul file attuale.
@@ -50,7 +50,7 @@ Il modello sono L5 in `verifica/Parimetro/Teoremi.lean` e il `verifica/README.md
 **Finito quando.** `lake build` passa senza `sorry` e `Assiomi.lean` elenca i nuovi teoremi.
 **Dove.** `verifica/`. Per seguire la CI basta Lean 4 core, senza Mathlib.
 
-### 6. Controllo axe su note e territori
+### 6. ~~Controllo axe su note e territori~~ (fatta)
 
 **Cosa.** Il test di accessibilità (`web/tests/accessibilita.test.ts`) controlla alcune pagine. Vanno aggiunte:
 - `/note`;
@@ -61,25 +61,25 @@ Il modello sono L5 in `verifica/Parimetro/Teoremi.lean` e il `verifica/README.md
 **Finito quando.** Il test copre le nuove pagine e passa, oppure gli errori trovati sono corretti.
 **Dove.** `web/tests/accessibilita.test.ts`.
 
-### 7. Un comune, tre fonti: confronto a campione con la fonte
+### 7. Tre comuni della tua provincia: confronto con il dato SIOPE originale ([issue 14](https://github.com/onciopescini/parimetro/issues/14))
 
 **Cosa.** Scegli tre comuni della tua provincia. Confronta il totale dei pagamenti dell'ultimo anno sulla scheda di Parimetro con il dato SIOPE originale. Il dato si trova sul sito SIOPE o sul catalogo della Ragioneria, quando è disponibile.
-**Finito quando.** Una issue riporta per ogni comune i due valori e la fonte. Se c'è una differenza, la issue dice anche il codice ISTAT e l'anno.
+**Finito quando.** Un commento alla issue riporta per ogni comune i due valori e la fonte. Se c'è una differenza, il commento dice anche il codice ISTAT e l'anno.
 **Dove.** Nessun codice: serve solo attenzione.
 
-### 8. Etichettare 50 lotti di appalto
+### 8. Etichettare 50 lotti di appalto ([issue 15](https://github.com/onciopescini/parimetro/issues/15))
 
 **Cosa.** La classificazione dei lotti ANAC per area di spesa è fatta da un modello e va verificata da persone. Leggi 50 lotti estratti a caso e per ciascuno scrivi l'area giusta.
 **Finito quando.** Un CSV con le colonne `cig`, `area` e `nota` è allegato alla issue. Il campione lo prepara il manutentore su richiesta.
-**Dove.** `etl/lotti_area.py` (le aree), `docs/` (il metodo).
+**Dove.** `etl/lotti_area.py` (le aree e come lavora il modello).
 
-### 9. Pagina `/metodo` in inglese
+### 9. Pagina `/metodo` in inglese ([issue 16](https://github.com/onciopescini/parimetro/issues/16))
 
 **Cosa.** Tradurre la pagina del metodo in inglese, come pagina statica `/en/method`. Va collegata dalla versione italiana.
 **Finito quando.** La pagina esiste, ha `lang="en"` e i link all'italiano e dall'italiano, e il test axe passa.
 **Dove.** `web/app/metodo/page.tsx` (fonte), `web/app/en/method/` (nuova).
 
-### 10. Script del confronto con gli indicatori ufficiali
+### 10. Script del confronto con gli indicatori ufficiali ([issue 17](https://github.com/onciopescini/parimetro/issues/17))
 
 **Cosa.** Preparare lo script che, quando il catalogo BDAP tornerà disponibile, confronta i parametri P1 e P4 stimati sulla cassa con gli indicatori ufficiali di un campione di comuni. Lo script:
 - scarica il dataset degli indicatori;
