@@ -7,6 +7,7 @@
 // base di gara). Niente giudizi.
 
 import { COLORI, MENU, righelloSvg, sagomaSvg, segnoSvg } from "../marchio";
+import { DOI_DATI, URL_DOI_DATI } from "../deposito";
 import { SCRIPT_MISURA } from "../misura";
 import { AREE } from "../categorie";
 import { senzaAccenti } from "../dati";
@@ -513,7 +514,8 @@ export function paginaComune(v: VoceComune, d: DatiComune, origine: string, comu
         `<p class="nota">Formato APA, da copiare:</p><p class="cit">${esc(testo)}</p>` +
         `<p class="nota">In un testo: «Fonte: elaborazione Parimetro su dati SIOPE${esc(metodo)}${esc(quando)}». ` +
         `Licenza CC BY-SA 4.0: si possono riusare i dati citando la fonte. Se il metodo cambia, il ` +
-        `<a href="${esc(origine)}/rettifiche">registro delle correzioni</a> dice quando e perché.</p></section>`,
+        `<a href="${esc(origine)}/rettifiche">registro delle correzioni</a> dice quando e perché.</p>` +
+        `<p class="nota">Per citare i dati di tutti i comuni c'è un archivio permanente su Zenodo: DOI <a href="${URL_DOI_DATI}">${DOI_DATI}</a>.</p></section>`,
     );
   }
 

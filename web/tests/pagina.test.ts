@@ -136,6 +136,7 @@ describe("pagina di un comune", () => {
     expect(html).toContain(`Parimetro (2026). Comune di Campobasso: entrate e spese di cassa 2023–2024 [dati, metodo 2.0]. ${O}/comune/campobasso-070006`);
     expect(html).toContain("dati aggiornati al 21 dicembre 2026");
     expect(html).toContain("@media print");
+    expect(html).toContain("https://doi.org/10.5281/zenodo.25746460");
   });
   it("rimanda alla mappa interattiva", () => {
     expect(p.html).toContain(`href="${O}/mappa?comune=070006"`);

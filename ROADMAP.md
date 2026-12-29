@@ -23,7 +23,7 @@ Vuoi dare una mano? Le voci segnate **[aperta]** sono adatte a chi arriva da fuo
 - [x] **Confronto libero fino a 10 enti**, con link condivisibile (`/confronta`).
 - [x] **Drawer della mappa accessibile:** ruolo dialog, focus, Escape, alternativa tabellare alla mappa (`/tabella`); test axe in CI; dichiarazione di accessibilità (`/accessibilita`).
 - [x] **Pagine per regione e provincia**, con collegamenti interni (`/territori`).
-- [ ] **Snapshot dei dati su Zenodo con DOI.** Pronti `CITATION.cff`, `.zenodo.json` e lo script dello snapshot: manca il deposito ([docs/zenodo.md](docs/zenodo.md)).
+- [x] **Snapshot dei dati su Zenodo con DOI:** [10.5281/zenodo.25746460](https://doi.org/10.5281/zenodo.25746460), primo deposito del 29 dicembre 2026. Resta da archiviare il codice ([docs/zenodo.md](docs/zenodo.md)).
 - [ ] **Una nota di analisi al mese**, datata, con grafico e CSV; RSS e newsletter. Prima nota, RSS e newsletter con doppia conferma fatti (`/note`, `/feed.xml`); la newsletter va attivata con la migrazione D1.
 - [x] **Pagina «Per enti e revisori»** (`/enti`).
 - [x] **Proprietà del calcolo dimostrate in Lean 4**, con un test che confronta la specifica con tutti i punteggi del database ([verifica/](verifica/README.md)). Il test ha portato al metodo 2.0.1.

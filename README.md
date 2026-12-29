@@ -96,3 +96,6 @@ what to replace and what to keep.
 Contributions are welcome — read [`CONTRIBUTING.md`](CONTRIBUTING.md). Security issues:
 [`SECURITY.md`](SECURITY.md). **Code: [MIT](LICENSE). Published data: CC BY-SA 4.0** (it includes ANAC
 procurement data, which is share-alike) — sources and attributions in [`NOTICE`](NOTICE).
+
+To cite the data, use the permanent archive on Zenodo:
+[10.5281/zenodo.25746460](https://doi.org/10.5281/zenodo.25746460) (always resolves to the latest version).
