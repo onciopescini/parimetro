@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { DOI_DATI, URL_DOI_DATI } from "@/lib/deposito";
 import { AREE } from "@/lib/categorie";
 import { FASCE } from "@/lib/chat/fasce";
 import PiePagina from "@/components/pagina/PiePagina";
@@ -87,6 +88,14 @@ export default function Metodo() {
               href="https://github.com/onciopescini/parimetro/blob/main/docs/metodo-versioni.md"
             >
               registro delle versioni del metodo
+            </a>
+            .
+          </p>
+          <p className="mt-3">
+            I percentili di tutti i comuni, con entrate e spese dal 2020, sono depositati su Zenodo, un archivio permanente, con la versione del
+            metodo usata. Per citarli: DOI{" "}
+            <a className="underline underline-offset-4" href={URL_DOI_DATI}>
+              {DOI_DATI}
             </a>
             .
           </p>

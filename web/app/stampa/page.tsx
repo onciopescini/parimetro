@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { DOI_DATI, URL_DOI_DATI } from "@/lib/deposito";
 import PiePagina from "@/components/pagina/PiePagina";
 import Testata from "@/components/pagina/Testata";
 
@@ -33,6 +34,10 @@ export default function Stampa() {
             Parimetro, dati SIOPE (cassa) 2024, https://parimetro.it/comune/campobasso-070006, consultato il [data]
           </p>
           <p className="mt-3">Le fonti originali sono SIOPE/BDAP, ISTAT, MEF, Italia Domani, OpenCoesione e ANAC. Quando puoi, cita anche loro.</p>
+          <p className="mt-3">
+            Per un&apos;analisi su molti comuni, cita l&apos;archivio permanente dei dati su Zenodo: DOI{" "}
+            <a className={LINK} href={URL_DOI_DATI}>{DOI_DATI}</a>.
+          </p>
         </div>
 
         <h2 className={H2}>Prima di scrivere: quattro cautele</h2>
