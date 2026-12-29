@@ -19,7 +19,7 @@ import { percorsoClassifica } from "../lib/dati.ts";
 import { AREE, NATURE } from "../lib/categorie.ts";
 
 const DEST = join(dirname(fileURLToPath(import.meta.url)), "..", "public", "dati");
-const ANNI = [2022, 2023, 2024];
+const ANNI = [2020, 2021, 2022, 2023, 2024];
 const METRICHE = ["fhi", "autonomia", "expenditure_pc", "revenue_pc", "reddito_medio", "pnrr_pc", "opere_pc"];
 
 // Generatore pseudo-casuale con seme: due esecuzioni danno gli stessi file
