@@ -122,7 +122,7 @@ export default function Home() {
             <li className={CARD}>
               <h3 className="text-lg font-semibold">Scheda del comune</h3>
               <p className="mt-1 text-base text-grigio">Indicatori, spesa per area, serie storica, investimenti e appalti, in testo e tabelle.</p>
-              <Link href="/comuni" className="mt-auto inline-flex min-h-11 items-center pt-2 font-semibold text-petrolio underline underline-offset-2">Elenco per regione</Link>
+              <a href="/comuni" className="mt-auto inline-flex min-h-11 items-center pt-2 font-semibold text-petrolio underline underline-offset-2">Elenco per regione</a>
             </li>
             <li className={CARD}>
               <h3 className="text-lg font-semibold">Mappa e classifiche</h3>

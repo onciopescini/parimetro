@@ -50,9 +50,9 @@ export default function Scoperte() {
                 <p className="mt-2 text-lg">{f.testo}</p>
                 <div className="mt-4 flex flex-wrap items-center gap-3">
                   {f.istat && nome && (
-                    <Link href={`/comune/${slugComune(nome, f.istat)}`} className="font-semibold text-petrolio underline underline-offset-2">
+                    <a href={`/comune/${slugComune(nome, f.istat)}`} className="font-semibold text-petrolio underline underline-offset-2">
                       Scheda di {nome}
-                    </Link>
+                    </a>
                   )}
                   <Condividi testo={`${f.titolo}: ${f.testo}`} url={url} etichetta="Condividi" />
                 </div>

@@ -106,12 +106,12 @@ export default async function Confronto({ params }: { params: Promise<{ coppia: 
         )}
 
         <div className="mt-8 flex flex-wrap gap-3">
-          <Link href={`/comune/${sa}`} className="inline-flex min-h-12 items-center rounded-md border border-bordo bg-carta px-6 font-semibold">
+          <a href={`/comune/${sa}`} className="inline-flex min-h-12 items-center rounded-md border border-bordo bg-carta px-6 font-semibold">
             Scheda di {a.name}
-          </Link>
-          <Link href={`/comune/${sb}`} className="inline-flex min-h-12 items-center rounded-md border border-bordo bg-carta px-6 font-semibold">
+          </a>
+          <a href={`/comune/${sb}`} className="inline-flex min-h-12 items-center rounded-md border border-bordo bg-carta px-6 font-semibold">
             Scheda di {b.name}
-          </Link>
+          </a>
         </div>
 
         <div className="mt-8">

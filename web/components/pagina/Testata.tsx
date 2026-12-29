@@ -10,11 +10,15 @@ export default function Testata({ suScuro = false }: { suScuro?: boolean }) {
         <Marchio suScuro={suScuro} />
       </Link>
       <nav aria-label="Principale" className="flex flex-wrap items-center gap-x-5 text-base font-medium">
-        {MENU.map((v) => (
-          <Link key={v.href} href={v.href} className="inline-flex min-h-11 items-center underline-offset-4 hover:underline">
-            {v.nome}
-          </Link>
-        ))}
+        {MENU.map((v) => {
+          // /comuni la serve una Function, non Next: con <Link> il router precaricherebbe file che non esistono
+          const Voce = v.href === "/comuni" ? "a" : Link;
+          return (
+            <Voce key={v.href} href={v.href} className="inline-flex min-h-11 items-center underline-offset-4 hover:underline">
+              {v.nome}
+            </Voce>
+          );
+        })}
       </nav>
     </header>
   );

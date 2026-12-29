@@ -55,7 +55,7 @@ export default function Accessibilita() {
           <li>
             <strong>La mappa 3D.</strong> Altezza e colore delle colonne non si possono percepire senza vista e la mappa non si comanda con la tastiera. Gli stessi
             dati sono nella <Link href="/tabella" className="underline underline-offset-2">tabella di tutti i comuni</Link> (ordinabile, filtrabile, con CSV) e
-            nella <Link href="/comuni" className="underline underline-offset-2">scheda di testo di ogni comune</Link>. Dalla mappa si arriva alla tabella con il
+            nella <a href="/comuni" className="underline underline-offset-2">scheda di testo di ogni comune</a>. Dalla mappa si arriva alla tabella con il
             pulsante «Vista a tabella».
           </li>
           <li>

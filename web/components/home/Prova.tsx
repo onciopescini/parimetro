@@ -1,4 +1,3 @@
-import Link from "next/link";
 import Righello, { Sagoma } from "@/components/Righello";
 import { euro } from "@/lib/viralita/genera";
 import { slugComune } from "@/lib/pagina/comune";
@@ -66,9 +65,9 @@ export default function Prova({ dati }: { dati: ProvaDati }) {
       </dl>
 
       <p className="mt-3 text-sm text-grigio">Fonte: SIOPE, dati di cassa. Incassi e pagamenti effettivi, non il bilancio approvato.</p>
-      <Link href={`/comune/${slugComune(dati.nome, dati.istat)}`} className="mt-3 inline-flex min-h-11 items-center font-semibold text-petrolio underline underline-offset-2">
+      <a href={`/comune/${slugComune(dati.nome, dati.istat)}`} className="mt-3 inline-flex min-h-11 items-center font-semibold text-petrolio underline underline-offset-2">
         Scheda completa di {dati.nome}
-      </Link>
+      </a>
     </div>
   );
 }

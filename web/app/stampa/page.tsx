@@ -29,7 +29,7 @@ export default function Stampa() {
 
         <h2 className={H2}>Come citare</h2>
         <div className={CARD}>
-          <p>Ogni comune ha una pagina con un indirizzo stabile, per esempio <Link className={LINK} href="/comune/campobasso-070006">/comune/campobasso-070006</Link>. Formula consigliata:</p>
+          <p>Ogni comune ha una pagina con un indirizzo stabile, per esempio <a className={LINK} href="/comune/campobasso-070006">/comune/campobasso-070006</a>. Formula consigliata:</p>
           <p className="mt-3 rounded-md bg-bruma/40 p-4 font-mono text-base">
             Parimetro, dati SIOPE (cassa) 2024, https://parimetro.it/comune/campobasso-070006, consultato il [data]
           </p>

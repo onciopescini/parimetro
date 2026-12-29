@@ -14,7 +14,7 @@ export default function NonTrovata() {
         <p className="mt-4">
           L&apos;indirizzo può essere cambiato o contenere un errore. Cerca il comune dalla{" "}
           <Link href="/" className="font-semibold text-petrolio underline underline-offset-2">home</Link> o dall&apos;
-          <Link href="/comuni" className="font-semibold text-petrolio underline underline-offset-2">elenco dei comuni</Link>.
+          <a href="/comuni" className="font-semibold text-petrolio underline underline-offset-2">elenco dei comuni</a>.
         </p>
         <PiePagina />
       </div>
