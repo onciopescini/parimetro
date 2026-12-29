@@ -14,7 +14,7 @@
     "viralita": "node scripts/genera-viralita.mjs"
   },
   "dependencies": {
-    "deck.gl": "^9.4.2",
+    "deck.gl": "^10.0.0",
     "framer-motion": "^15.0.3",
     "lucide-react": "^1.96.0",
     "maplibre-gl": "^6.23.1",
