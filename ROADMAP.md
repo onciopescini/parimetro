@@ -13,7 +13,7 @@ Vuoi dare una mano? Le voci segnate **[aperta]** sono adatte a chi arriva da fuo
 - [x] **Sicurezza:** CSP in osservazione, `security.txt`, origine obbligatoria per la chat, impronta degli IP non invertibile.
 - [x] **Operazioni:** prova di ripristino automatica, controllo di disponibilità ogni 30 minuti, [docs/operazioni.md](docs/operazioni.md).
 - [x] **Trasparenza:** informativa privacy completa, pagina `/ai`, registro delle correzioni `/rettifiche`.
-- [ ] Google Search Console e Bing Webmaster.
+- [x] Google Search Console e Bing Webmaster.
 - [ ] Rate Limiting di Cloudflare su `/api/*` e `/mcp`.
 
 ## Prossimo: diventare citabili (febbraio – marzo 2027)
