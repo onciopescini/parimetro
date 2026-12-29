@@ -14,7 +14,7 @@ Vuoi dare una mano? Le voci segnate **[aperta]** sono adatte a chi arriva da fuo
 - [x] **Operazioni:** prova di ripristino automatica, controllo di disponibilità ogni 30 minuti, [docs/operazioni.md](docs/operazioni.md).
 - [x] **Trasparenza:** informativa privacy completa, pagina `/ai`, registro delle correzioni `/rettifiche`.
 - [x] Google Search Console e Bing Webmaster.
-- [ ] Rate Limiting di Cloudflare su `/api/*` e `/mcp`.
+- [x] Rate Limiting di Cloudflare su `/api/*` e `/mcp`: attivo dal 28 dicembre 2026, provato il 29 ([docs/operazioni.md](docs/operazioni.md)).
 
 ## Prossimo: diventare citabili (febbraio – marzo 2027)
 

@@ -23,7 +23,7 @@ spese una tantum per ogni nuovo anno di dati. Cifre in dollari, **stime** da cal
 - **Tetto dei modelli:** `CHAT_MAX_GIORNO` domande al giorno possono usare OpenRouter (predefinito 2.000, al massimo una ventina
   di centesimi). Poi la chat risponde col riassunto scritto dal codice; contatore nella stessa tabella, e senza database i modelli restano spenti.
 - **Limite per indirizzo:** 15 domande all'ora, gia' presente. E' approssimativo (vale per datacenter): il tetto qui sopra e' quello che
-  conta per la spesa. Una regola di Rate Limiting di Cloudflare su `/api/*` e `/mcp` (gratis, dal pannello) lo rende piu' solido.
+  conta per la spesa. Una regola di Rate Limiting di Cloudflare su `/api/*` e `/mcp` (gratis, dal pannello), attiva dal 28 dicembre 2026, lo rende piu' solido.
 - **Limite di credito su OpenRouter:** dal pannello di OpenRouter, sulla chiave usata dal sito.
 - **Pagamento prepagato:** si ricarica una cifra piccola con la ricarica automatica spenta, cosi' la spesa massima e' decisa in anticipo.
 

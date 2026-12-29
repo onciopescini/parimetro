@@ -112,7 +112,7 @@ MSYS_NO_PATHCONV=1 wsl -d Ubuntu -u postgres -- bash /mnt/c/dev/mappabilanci/par
 ## Protezioni su Cloudflare
 
 Impostate a mano dal pannello il 28 dicembre 2026:
-- **Limite di richieste** (Security rules, «Limite API e MCP»): oltre 20 richieste in 10 secondi dallo stesso IP su `/api/*` e `/mcp`, blocco (429) per 10 secondi. Il piano gratuito ammette una sola regola, con questi tempi fissi. I limiti orari restano nel codice (`web/lib/limite.ts`).
+- **Limite di richieste** (Security rules, «Limite API e MCP»): oltre 20 richieste in 10 secondi dallo stesso IP su `/api/*` e `/mcp`, blocco (429) per 10 secondi. Il piano gratuito ammette una sola regola, con questi tempi fissi. I limiti orari restano nel codice (`web/lib/limite.ts`). Provato il 29 dicembre 2026 con 32 richieste ravvicinate per indirizzo: circa 20 passano, le altre ricevono 429; dopo una quindicina di secondi si torna alla normalità. La regola «MCP pubblico» (Skip) non lo scavalca.
 - **Avviso di spesa** (Notifications): email oltre 1 dollaro. Avvisa soltanto, non ferma la spesa.
 
 ## Pubblicare e tornare indietro
