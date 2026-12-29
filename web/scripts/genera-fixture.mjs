@@ -98,6 +98,7 @@ for (const c of COMUNI) {
 }
 
 scrivi("anni.json", ANNI);
+scrivi("metodo.json", { versione: "2.0.1", dal: "2026-12-21", percentile: "fixture", registro: "https://github.com/onciopescini/parimetro/blob/main/docs/metodo-versioni.md", aggiornato: "2026-12-28" });
 scrivi("nazionale.json", Object.fromEntries(ANNI.map((a) => [a,
   { revenue_pc: 1500 + (a - 2022) * 60, expenditure_pc: 1480 + (a - 2022) * 60, debt_pc: null, fhi: 50 }])));
 scrivi("indice.json", COMUNI.map(({ istat, name, region, province, population, lon, lat }) =>
@@ -129,7 +130,12 @@ for (const a of ANNI) {
   };
   scrivi(`comuni-${a}.json`, geo);
   // Le stesse righe senza confini, come l'esportatore vero (vista a tabella)
-  scrivi(`tabella-${a}.json`, geo.features.map((f) => f.properties));
+  // e con le stime P1/P4; Valle Finta senza stima, come i comuni con incassi incompleti
+  scrivi(`tabella-${a}.json`, geo.features.map(({ properties: p }, i) => ({
+    ...p,
+    spese_rigide: p.istat === "990007" ? null : 20 + i * 5.5,
+    servizio_debito: p.istat === "990007" ? null : 2 + i * 2.5,
+  })));
 
   scrivi(`province-${a}.json`, COMUNI.map(riga).map(({ c, b }) => ({
     province: c.province, region: c.region, lon: c.lon, lat: c.lat,

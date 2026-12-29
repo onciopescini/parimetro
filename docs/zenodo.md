@@ -45,11 +45,23 @@ Il titolo, gli autori e la licenza vengono da `.zenodo.json`. `CITATION.cff` fa 
    - descrizione: il testo di `LEGGIMI.md`.
 5. Per gli aggiornamenti successivi usa *New version* sullo stesso deposito, non un deposito nuovo: così il concept DOI resta lo stesso.
 
-## Dopo il primo deposito
+## Depositi fatti
 
-Il DOI va scritto:
+| Data | Versione dei dati | DOI della versione |
+|---|---|---|
+| 2026-12-29 | 2026-12-28, metodo 2.0.1 | [10.5281/zenodo.25746461](https://doi.org/10.5281/zenodo.25746461) |
+
+DOI che vale per tutte le versioni, da usare nelle citazioni: [10.5281/zenodo.25746460](https://doi.org/10.5281/zenodo.25746460). Nel sito sta in `web/lib/deposito.ts`.
+
+Il primo caricamento può dare un errore 504 quando Zenodo è lento: si salva la bozza, si ricarica la pagina e si riprova. Alla riapertura di una bozza controlla che alla domanda sul DOI sia scelto *No, I need one*.
+
+**Codice.** Il repository è collegato dal 29 dicembre 2026: ogni release su GitHub viene archiviata da sola. DOI di tutte le versioni: [10.5281/zenodo.25746867](https://doi.org/10.5281/zenodo.25746867); la v2.0.1 è [10.5281/zenodo.25746868](https://doi.org/10.5281/zenodo.25746868).
+
+## Dove si cita il DOI
+
 - nel riquadro «Come citare» delle schede dei comuni;
 - nella pagina `/metodo`;
-- in `README.md`.
+- nella pagina `/stampa`;
+- in `README.md` e `CITATION.cff`.
 
-Va scritto anche nella riga «Snapshot dei dati su Zenodo con DOI» di `ROADMAP.md`, che a quel punto si può spuntare. Finché non c'è il DOI, il sito cita l'URL della scheda con la data di consultazione.
+Le citazioni di un singolo comune usano ancora l'URL della scheda: il DOI serve per i dati nel loro insieme.

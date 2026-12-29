@@ -8,9 +8,19 @@ authors:
 repository-code: "https://github.com/onciopescini/parimetro"
 url: "https://parimetro.it"
 license: MIT
+doi: "10.5281/zenodo.25746867"
+references:
+  - type: data
+    title: "Parimetro, dati dei bilanci comunali"
+    authors:
+      - family-names: Pescini
+        given-names: Alfonso
+    doi: "10.5281/zenodo.25746460"
+    year: 2026
+    license: CC-BY-SA-4.0
 abstract: >-
   Parimetro raccoglie i bilanci di cassa (SIOPE) di tutti i comuni italiani dal 2020 e li rende
-  confrontabili: entrate, spese e debito per abitante, categorie di spesa, investimenti PNRR e
+  confrontabili: entrate e spese per abitante, categorie di spesa, investimenti PNRR e
   coesione, appalti ANAC, redditi IRPEF. Ogni comune ha un percentile nel suo gruppo di confronto
   (fascia di popolazione e regime regionale), con metodo versionato e proprietà verificate in Lean 4.
 keywords:
