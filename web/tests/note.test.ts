@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { crescitaSpesa, csvCrescita, csvParametri, mediana, NOTE, notePubblicate, parametriPer } from "../lib/note";
+import { crescitaSpesa, csvCrescita, csvParametri, mediana, NOTE, notePubblicate, parametriPer, persistenzaRigide } from "../lib/note";
 import type { RigaTabella } from "../lib/tabella";
 
 const r = (istat: string, region: string, population: number, expenditure_total: number | null): RigaTabella => ({
@@ -38,6 +38,12 @@ describe("spese rigide e servizio del debito", () => {
     const [a, b] = parametriPer(righe, (x) => x.region);
     expect(a).toEqual({ gruppo: "A", comuni: 3, medianaRigide: 49, oltreRigide: 2, medianaDebito: 16, oltreDebito: 1, entrambe: 1 });
     expect(b.comuni).toBe(1);
+  });
+
+  it("conta da quanti anni dura il superamento della soglia", () => {
+    const anno = (v: Record<string, number | null>) => Object.entries(v).map(([i, x]) => p(i, "A", x, x == null ? null : 0));
+    const tabelle = [anno({ a: 60, b: 48, c: 60, d: null }), anno({ a: 60, b: 60, c: 40, d: null }), anno({ a: 60, b: 60, c: 60, d: 60, e: 48 })];
+    expect(persistenzaRigide(tabelle)).toEqual({ perAnno: [2, 2, 4], anchePrima: 2, sempre: 1, soloUltimo: 1 });
   });
 
   it("il CSV ha intestazione, decimali con la virgola e BOM", () => {

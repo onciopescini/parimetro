@@ -8,11 +8,12 @@ import { tabella } from "@/lib/dati-build";
 import { slug } from "@/lib/dati";
 import { FASCE } from "@/lib/chat/fasce";
 import { fasciaDi } from "@/lib/tabella";
-import { notaDa, parametriPer, SOGLIA_DEBITO, SOGLIA_RIGIDE, type RigaParametri } from "@/lib/note";
+import { notaDa, parametriPer, persistenzaRigide, SOGLIA_DEBITO, SOGLIA_RIGIDE, type RigaParametri } from "@/lib/note";
 
 const NOTA = notaDa("2027-01-spese-rigide")!;
 const URL = `https://parimetro.it/note/${NOTA.slug}`;
 const ANNO = 2024;
+const ANNI = [2020, 2021, 2022, 2023, ANNO];
 
 export const metadata: Metadata = {
   title: `${NOTA.titolo} · Parimetro`,
@@ -67,6 +68,9 @@ export default function Nota() {
   const piccoli = perFascia.filter((f) => f.gruppo === FASCE[0] || f.gruppo === FASCE[1]);
   const oltrePiccoli = piccoli.reduce((s, f) => s + f.oltreRigide, 0);
   const vicini = t.filter((r) => r.spese_rigide != null && Math.abs(r.spese_rigide - SOGLIA_RIGIDE) <= 5).length;
+  const pocoOltre = t.filter((r) => r.spese_rigide != null && r.spese_rigide > SOGLIA_RIGIDE && r.spese_rigide <= SOGLIA_RIGIDE + 5).length;
+  const durata = persistenzaRigide(ANNI.map(tabella));
+  const minimo = durata.perAnno.slice(0, -1).every((n) => n > italia.oltreRigide);
   const senzaStima = t.length - italia.comuni;
   const prima = perRegione[0];
   const grandiOltre = perFascia.filter((f) => f.gruppo === FASCE[4] || f.gruppo === FASCE[5]).reduce((s, f) => s + f.oltreRigide, 0);
@@ -88,8 +92,8 @@ export default function Nota() {
 
         <h2 className="mt-10 font-display text-2xl font-semibold">Cosa misurano</h2>
         <p className="mt-3">
-          Il decreto del 28 dicembre 2018 fissa otto parametri per riconoscere i comuni in condizione strutturalmente deficitaria. Due si possono stimare dai
-          pagamenti SIOPE:
+          Il decreto del 28 dicembre 2018 fissa otto parametri per riconoscere i comuni in condizione strutturalmente deficitaria. Due si possono stimare dagli
+          incassi e dai pagamenti SIOPE:
         </p>
         <ul className="mt-3 list-disc space-y-2 pl-6">
           <li>
@@ -112,6 +116,16 @@ export default function Nota() {
           {grandiOltre === 0 && " Nessun comune sopra i 60.000 abitanti supera la soglia delle spese rigide."}
         </p>
         <p className="mt-3">
+          Di questi {num(italia.oltreRigide)}, {num(pocoOltre)} superano la soglia di non più di 5 punti: è lo scarto che la stima di cassa può avere dal valore
+          ufficiale, quindi per loro il superamento è incerto.
+        </p>
+        <p className="mt-3">
+          Per alcuni non è un caso isolato: {num(durata.anchePrima)} erano oltre la soglia anche nel {ANNO - 1} e <strong>{num(durata.sempre)}</strong> lo sono in
+          tutti e cinque gli anni dal {ANNI[0]}. Per {num(durata.soloUltimo)}, invece, il {ANNO} è l&apos;unico anno. Nel complesso i comuni oltre la soglia erano{" "}
+          {ANNI.slice(0, -1).map((a, i) => `${num(durata.perAnno[i])} nel ${a}`).join(", ")}
+          {minimo && `: i ${num(italia.oltreRigide)} del ${ANNO} sono il numero più basso dei cinque anni`}.
+        </p>
+        <p className="mt-3">
           La regione con la quota più alta di comuni oltre la soglia è{" "}
           <Link href={`/regione/${slug(prima.gruppo)}`} className="underline underline-offset-2">{prima.gruppo}</Link>: {num(prima.oltreRigide)} su{" "}
           {num(prima.comuni)} ({pct(quota(prima))}).
@@ -128,7 +142,8 @@ export default function Nota() {
         <ul className="mt-3 list-disc space-y-2 pl-6">
           <li>
             È una <strong>stima di cassa</strong>, non il parametro ufficiale, che si calcola sul rendiconto (competenza). Nei due capoluoghi in cui li abbiamo
-            confrontati, Palermo e Reggio Emilia, la stima di cassa è più alta del valore ufficiale: di 6 punti a Palermo, di meno di uno a Reggio Emilia.
+            confrontati, Palermo e Reggio Emilia, la stima di cassa è più alta del valore ufficiale: di oltre 6 punti a Palermo, di meno di uno a Reggio
+            Emilia. Sono solo due casi, e l&apos;anno a cui si riferiscono le tabelle pubblicate dai due comuni non è certo.
             Perché i due numeri differiscono è spiegato nel <Link href="/metodo" className="underline underline-offset-2">metodo</Link>.
           </li>
           <li>
@@ -136,10 +151,10 @@ export default function Nota() {
             si possono stimare dalla cassa.
           </li>
           <li>
-            {num(vicini)} comuni sono entro 5 punti dalla soglia delle spese rigide: per loro la stima non basta a dire da che parte stanno.
+            {num(vicini)} comuni sono entro 5 punti dalla soglia delle spese rigide, sopra o sotto: per loro la stima non basta a dire da che parte stanno.
           </li>
           <li>
-            Nei comuni piccoli basta poco per spostare il rapporto: un mutuo estinto in anticipo o un anno di entrate basse alzano la quota per un solo anno.
+            Nei comuni piccoli basta poco per spostare il rapporto: un mutuo estinto in anticipo o un anno di entrate basse possono alzare la quota per un solo anno.
           </li>
           <li>
             {num(senzaStima)} comuni non hanno la stima, quasi tutti perché gli incassi trasmessi sono incompleti e il rapporto verrebbe sopra il 100%.
@@ -161,8 +176,10 @@ export default function Nota() {
           Parimetro ({NOTA.data.slice(0, 4)}). {NOTA.titolo}. Nota del {giorno(NOTA.data)}, dati SIOPE {ANNO}. {URL}
         </p>
         <p className="mt-6 text-base text-grigio">
-          Metodo: spese rigide = (personale + interessi + rimborsi dei prestiti) / entrate correnti; servizio del debito = (interessi, esclusi quelli sulle
-          anticipazioni di tesoreria + rimborsi dei prestiti) / entrate correnti; tutto sui valori di cassa SIOPE. Le mediane sono sui comuni, non ponderate per
+          Metodo: spese rigide = (personale, IRAP compresa + interessi + rimborsi dei prestiti) / entrate correnti; servizio del debito = (interessi, esclusi
+          quelli di mora e sulle anticipazioni di tesoreria + rimborsi dei prestiti) / entrate correnti; tutto sui valori di cassa SIOPE. Il parametro
+          ufficiale delle spese rigide conta anche il ripiano del disavanzo, che nella cassa non c&apos;è; quello del debito toglie le estinzioni anticipate,
+          che qui restano comprese. Le mediane sono sui comuni, non ponderate per
           abitanti. Se i dati di origine vengono corretti, i numeri di questa pagina si aggiornano e la correzione finisce nel{" "}
           <Link href="/rettifiche" className="underline underline-offset-2">registro</Link>.
         </p>

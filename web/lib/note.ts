@@ -18,7 +18,7 @@ export const NOTE: Nota[] = [
     titolo: "Spese rigide oltre il 48%: 254 comuni nella stima di cassa 2024, 232 sotto i 5.000 abitanti",
     data: "2027-01-15",
     sommario:
-      "Personale, interessi e rimborsi dei prestiti assorbono la metà delle entrate correnti in 254 comuni su 7.855, quasi tutti piccoli. È una stima sulla cassa, non il parametro ufficiale del rendiconto.",
+      "Personale, interessi e rimborsi dei prestiti superano il 48% delle entrate correnti in 254 comuni su 7.855, quasi tutti piccoli. È una stima sulla cassa, non il parametro ufficiale del rendiconto.",
     bozza: true,
   },
   {
@@ -134,6 +134,30 @@ export function parametriPer(righe: RigaTabella[], chiave: (r: RigaTabella) => s
     oltreDebito: a.d.filter((v) => v > SOGLIA_DEBITO).length,
     entrambe: a.e,
   }));
+}
+
+export interface PersistenzaRigide {
+  /** Comuni oltre la soglia P1 in ogni anno, nell'ordine delle tabelle ricevute */
+  perAnno: number[];
+  /** Di quelli oltre la soglia nell'ultimo anno, quanti lo erano anche in quello prima */
+  anchePrima: number;
+  /** ... in tutti gli anni */
+  sempre: number;
+  /** ... in nessuno degli anni precedenti (un anno senza stima non conta come oltre) */
+  soloUltimo: number;
+}
+
+/** Quanto dura il superamento della soglia delle spese rigide. Le tabelle vanno dalla piu' vecchia alla piu' recente. */
+export function persistenzaRigide(tabelle: RigaTabella[][]): PersistenzaRigide {
+  const oltre = tabelle.map((t) => new Set(t.filter((x) => x.spese_rigide != null && x.spese_rigide > SOGLIA_RIGIDE).map((x) => x.istat)));
+  const precedenti = oltre.slice(0, -1);
+  const ultimi = [...(oltre.at(-1) ?? [])];
+  return {
+    perAnno: oltre.map((s) => s.size),
+    anchePrima: ultimi.filter((i) => precedenti.at(-1)?.has(i)).length,
+    sempre: ultimi.filter((i) => precedenti.every((s) => s.has(i))).length,
+    soloUltimo: ultimi.filter((i) => !precedenti.some((s) => s.has(i))).length,
+  };
 }
 
 export function csvParametri(righe: RigaParametri[], anno: number): string {
