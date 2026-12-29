@@ -48,20 +48,25 @@ def sha256(p: Path) -> str:
     return h.hexdigest()
 
 
-def scrivi_csv(righe: list[dict], dest: Path) -> int:
+def colonne_con_dati(tabelle: list[list[dict]]) -> list[tuple[str, str, str]]:
+    """Le colonne vuote in tutti gli esercizi (oggi il debito) restano fuori: un deposito e' permanente."""
+    return [c for c in COLONNE if any(r.get(c[0]) is not None for t in tabelle for r in t)]
+
+
+def scrivi_csv(righe: list[dict], dest: Path, elenco: list[tuple[str, str, str]]) -> int:
     righe = sorted(righe, key=lambda r: r.get("istat") or "")
     with dest.open("w", encoding="utf-8", newline="") as f:
         w = csv.writer(f)
-        w.writerow([c[1] for c in COLONNE])
+        w.writerow([c[1] for c in elenco])
         for r in righe:
             # None resta cella vuota: un dato mancante non e' uno zero
-            w.writerow(["" if r.get(k) is None else r.get(k) for k, _, _ in COLONNE])
+            w.writerow(["" if r.get(k) is None else r.get(k) for k, _, _ in elenco])
     return len(righe)
 
 
-def leggimi(metodo: dict, conteggi: dict[int, int]) -> str:
+def leggimi(metodo: dict, conteggi: dict[int, int], elenco: list[tuple[str, str, str]]) -> str:
     anni = ", ".join(f"{a} ({n} comuni)" for a, n in sorted(conteggi.items()))
-    colonne = "\n".join(f"- `{c[1]}`: {c[2]}" for c in COLONNE)
+    colonne = "\n".join(f"- `{c[1]}`: {c[2]}" for c in elenco)
     return f"""# Parimetro, dati dei bilanci comunali
 
 Snapshot dei dati pubblicati su https://parimetro.it, aggiornati al {metodo.get('aggiornato', '?')}.
@@ -114,18 +119,20 @@ def main() -> int:
         shutil.rmtree(lavoro)
     lavoro.mkdir(parents=True)
 
-    conteggi: dict[int, int] = {}
+    tabelle: dict[int, list[dict]] = {}
     for anno in sorted(int(x) for x in anni):
         sorgente = dati / f"tabella-{anno}.json"
         if not sorgente.exists():
             print(f"manca {sorgente}", file=sys.stderr)
             return 1
-        righe = json.loads(sorgente.read_text(encoding="utf-8"))
-        conteggi[anno] = scrivi_csv(righe, lavoro / f"comuni-{anno}.csv")
+        tabelle[anno] = json.loads(sorgente.read_text(encoding="utf-8"))
+
+    elenco = colonne_con_dati(list(tabelle.values()))
+    conteggi = {a: scrivi_csv(t, lavoro / f"comuni-{a}.csv", elenco) for a, t in tabelle.items()}
 
     shutil.copy(dati / "metodo.json", lavoro / "metodo.json")
     shutil.copy(RADICE / "NOTICE", lavoro / "NOTICE")
-    (lavoro / "LEGGIMI.md").write_text(leggimi(metodo, conteggi), encoding="utf-8", newline="\n")
+    (lavoro / "LEGGIMI.md").write_text(leggimi(metodo, conteggi, elenco), encoding="utf-8", newline="\n")
 
     file = sorted(p for p in lavoro.iterdir() if p.is_file())
     (lavoro / "SHA256SUMS").write_text(

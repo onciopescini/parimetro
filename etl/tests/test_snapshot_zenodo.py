@@ -42,7 +42,9 @@ def test_lo_snapshot_ha_un_csv_per_anno_e_impronte_giuste(tmp_path, monkeypatch)
     assert [r["codice_istat"] for r in righe] == ["015146", "070006"]
     # un dato mancante e' una cella vuota, non uno zero
     assert righe[0]["percentile"] == "" and righe[1]["percentile"] == "1"
-    assert righe[1]["debito_per_abitante"] == ""
+    # una colonna vuota in tutti gli esercizi non si deposita, ne' si descrive
+    assert "debito_per_abitante" not in righe[1]
+    assert "debito" not in (cartella / "LEGGIMI.md").read_text(encoding="utf-8")
 
     for riga in (cartella / "SHA256SUMS").read_text().splitlines():
         impronta, nome = riga.split("  ")

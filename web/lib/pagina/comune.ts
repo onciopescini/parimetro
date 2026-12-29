@@ -7,6 +7,7 @@
 // base di gara). Niente giudizi.
 
 import { COLORI, MENU, righelloSvg, sagomaSvg, segnoSvg } from "../marchio";
+import { DOI_DATI, URL_DOI_DATI } from "../deposito";
 import { SCRIPT_MISURA } from "../misura";
 import { AREE } from "../categorie";
 import { senzaAccenti } from "../dati";
@@ -513,7 +514,8 @@ export function paginaComune(v: VoceComune, d: DatiComune, origine: string, comu
         `<p class="nota">Formato APA, da copiare:</p><p class="cit">${esc(testo)}</p>` +
         `<p class="nota">In un testo: «Fonte: elaborazione Parimetro su dati SIOPE${esc(metodo)}${esc(quando)}». ` +
         `Licenza CC BY-SA 4.0: si possono riusare i dati citando la fonte. Se il metodo cambia, il ` +
-        `<a href="${esc(origine)}/rettifiche">registro delle correzioni</a> dice quando e perché.</p></section>`,
+        `<a href="${esc(origine)}/rettifiche">registro delle correzioni</a> dice quando e perché.</p>` +
+        `<p class="nota">Per citare i dati di tutti i comuni c'è un archivio permanente su Zenodo: DOI <a href="${URL_DOI_DATI}">${DOI_DATI}</a>.</p></section>`,
     );
   }
 
@@ -637,12 +639,26 @@ ${corpo}
 ${SCRIPT_MISURA}</body></html>`;
 }
 
-export function sitemap(indice: VoceComune[], origine: string, pagineExtra: string[] = []): string {
-  const url = (p: string) => `<url><loc>${esc(origine)}${esc(p)}</loc></url>`;
+/** Una pagina della sitemap, con la data dell'ultimo aggiornamento quando la si conosce davvero. */
+export interface PaginaSitemap {
+  percorso: string;
+  data?: string;
+}
+
+/**
+ * `aggiornato` e' la data dell'ultimo export dei dati (metodo.json) e vale solo per le pagine fatte di dati:
+ * un lastmod messo a caso su tutte le pagine fa ignorare a Google anche quelli veri.
+ */
+export function sitemap(indice: VoceComune[], origine: string, pagineExtra: PaginaSitemap[] = [], aggiornato?: string): string {
+  const url = (p: string, data?: string) => {
+    const lastmod = data && /^\d{4}-\d{2}-\d{2}$/.test(data) ? `<lastmod>${data}</lastmod>` : "";
+    return `<url><loc>${esc(origine)}${esc(p)}</loc>${lastmod}</url>`;
+  };
   return (
     `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">` +
-    url("/") + url("/mappa") + url("/comuni") + url("/privacy") + url("/metodo")+pagineExtra.map(url).join("") +
-    indice.map((v) => url(`/comune/${slugComune(v.name, v.istat)}`)).join("") +
+    url("/") + url("/mappa", aggiornato) + url("/comuni") + url("/privacy") + url("/metodo") +
+    pagineExtra.map((p) => url(p.percorso, p.data)).join("") +
+    indice.map((v) => url(`/comune/${slugComune(v.name, v.istat)}`, aggiornato)).join("") +
     `</urlset>`
   );
 }
